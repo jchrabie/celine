@@ -1,9 +1,9 @@
 ---
-title: Thyroïde et alimentation - faut-il tout changer ?
+title: "Hashimoto : Retrouver son énergie par l'assiette "
 description: Lorsque l'on rencontre un problème de thyroïde, l'alimentation
   devient souvent une source de nombreuses interrogations. Faut-il supprimer
   certains aliments ? Existe-t-il une alimentation idéale ?
-image: /assets/img/blog/fuji.jpg
+image: /assets/img/blog/assiette-site.png
 date: 23/09/2026
 ---
 ## Quand on parle de thyroïde, l'alimentation revient souvent
