@@ -1,0 +1,97 @@
+@if (isOpen()) {
+  <div class="christmas-backdrop" (click)="close()">
+    <section
+      class="christmas-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="christmas-title"
+      aria-describedby="christmas-description"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="christmas-snow" aria-hidden="true">
+        @for (flake of snowflakes(); track $index) {
+          <span
+            class="snowflake"
+            [style.left.%]="flake.left"
+            [style.animation-delay.s]="flake.delay"
+            [style.animation-duration.s]="flake.duration"
+            [style.font-size.px]="flake.size"
+            [style.opacity]="flake.opacity"
+          >✳</span>
+        }
+      </div>
+
+      <button
+        class="close-button"
+        type="button"
+        aria-label="Fermer le bon cadeau de Noël"
+        (click)="close()"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+
+      <div class="christmas-content">
+        <div class="botanical-mark" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 64 64" role="presentation">
+            <path d="M32 52C13 42 13 20 32 9c19 11 19 33 0 43Z" />
+            <path d="M32 54V15M32 34 21 24M32 42l12-12" />
+          </svg>
+          <span></span>
+        </div>
+
+        <p class="eyebrow">Une attention douce et naturelle</p>
+        <h2 id="christmas-title">Offrez du bien-être<br /><em>pour Noël</em></h2>
+
+        <div class="gift-label">Le bon cadeau</div>
+
+        <p id="christmas-description" class="description">
+          Et si cette année, vous offriez un moment pour prendre soin de soi,
+          se reconnecter à ses besoins et s’accorder une pause avec la réflexologie plantaire thaïlandaise?
+        </p>
+
+        <p class="signature">Une parenthèse rien que pour soi</p>
+
+        @if (giftUrl) {
+          <a class="gift-cta" [href]="giftUrl" target="_blank" rel="noopener noreferrer">
+            Découvrir le bon cadeau <span aria-hidden="true">→</span>
+          </a>
+        } @else {
+          @if (isMobile) {
+            <a class="gift-cta" href="tel:+33610830253">
+              Me contacter
+              <span aria-hidden="true">→</span>
+            </a>
+          } @else if (showPhoneNumber()) {
+            <span class="gift-cta">
+              06 10 83 02 53
+            </span>
+          } @else {
+            <button
+              class="gift-cta"
+              type="button"
+              (click)="showPhoneNumber.set(true)"
+            >
+              Me contacter
+            </button>
+          }
+        }
+      </div>
+
+      <span class="corner-note" aria-hidden="true">Naturellement</span>
+    </section>
+  </div>
+}
+
+<button
+  class="gift-fab"
+  type="button"
+  aria-label="Ouvrir le bon cadeau de Noël"
+  [attr.aria-expanded]="isOpen()"
+  (click)="open()"
+>
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M8 20h32v22H8zM5 14h38v8H5zM24 14v28" />
+    <path d="M24 14c-10 0-13-3-11-7 2-4 9-2 11 7Zm0 0c10 0 13-3 11-7-2-4-9-2-11 7Z" />
+  </svg>
+</button>

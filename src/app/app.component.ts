@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, signal } from '@angular/core';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NavigationEnd, Router, RouterModule, RouterOutlet } from '@angular/router';
@@ -8,6 +8,7 @@ import { getHeaderByType, getLinks } from './shared/constants/header.constants';
 import { TagService } from './shared/services/tag.service';
 import { CommonModule } from '@angular/common';
 import { FooterComponent, HeaderComponent } from './shared/layout';
+import { ChristmasGiftModalComponent } from './shared/components/christmas-gift-modal/christmas-gift-modal.component';
 
 @Component({
   selector: 'app-root',
@@ -18,8 +19,9 @@ import { FooterComponent, HeaderComponent } from './shared/layout';
     CommonModule,
     FooterComponent,
     HeaderComponent,
-    RouterModule
-  ],
+    RouterModule,
+    ChristmasGiftModalComponent
+],
   standalone: true,
 })
 export class AppComponent {

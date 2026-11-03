@@ -1,0 +1,334 @@
+ :host {
+  --christmas-green: #244b3b;
+  --christmas-green-light: #3d7661;
+  --christmas-red: #8f1824;
+  --christmas-gold: #d29e5b;
+  --christmas-cream: #fffbf6;
+  font-family: inherit;
+
+}
+
+.christmas-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 36px);
+  background: rgb(13 27 21 / 72%);
+  backdrop-filter: blur(7px);
+  animation: backdrop-in 240ms ease-out both;
+}
+
+.christmas-dialog {
+  position: relative;
+  isolation: isolate;
+  width: min(940px, 100%);
+  height: 70vh;
+  min-height: min(680px, calc(100dvh - 48px));
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 2px solid #e6c27f;
+  border-radius: 22px;
+  background-color: #244b3b;
+  background-image:
+    linear-gradient(180deg, rgb(20 54 41 / 24%), rgb(20 54 41 / 8%) 48%, rgb(255 251 246 / 92%) 100%),
+    url('/assets/img/christmas-botanical-bg.png');
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 28px 90px rgb(0 0 0 / 38%);
+  animation: dialog-in 420ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.christmas-content {
+  position: relative;
+  z-index: 2;
+  width: min(620px, 80%);
+  padding: 45px;
+  text-align: center;
+  color: var(--christmas-green);
+}
+
+.close-button {
+  position: absolute;
+  z-index: 5;
+  top: 14px;
+  right: 16px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  background: transparent;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+
+  span {
+    color: white;
+  }
+}
+
+.botanical-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 10px;
+  color: var(--christmas-gold);
+}
+
+.botanical-mark span {
+  width: 68px;
+  height: 2px;
+  background: white;
+}
+
+.botanical-mark svg {
+  width: 42px;
+  height: 42px;
+  fill: none;
+  stroke: var(--christmas-gold);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--christmas-gold);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0;
+  color: #f3d28f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.4rem, 6vw, 3.5rem);
+  font-weight: 400;
+  line-height: .98;
+  text-shadow: 0 2px 14px rgb(0 0 0 / 18%);
+  width: 100%;
+}
+
+h2 em {
+  font-size: 1.08em;
+  font-weight: 400;
+  color: rgb(37, 37, 37);
+}
+
+.gift-label {
+  display: inline-block;
+  margin: 20px 0;
+  color: white;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.7rem, 4vw, 2.45rem);
+  font-style: italic;
+}
+
+.description {
+  max-width: 510px;
+  margin: 0 auto;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  line-height: 1.55;
+}
+
+.signature {
+  margin: 20px 0 26px;
+  color: #96713f;
+  font-size: .88rem;
+  font-style: italic;
+  letter-spacing: .04em;
+}
+
+.gift-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 54px;
+  padding: 13px 28px;
+  border: 2px solid #e6c27f;
+  border-radius: 999px;
+  color: #fffaf1;
+  background: var(--christmas-red);
+  box-shadow: 0 8px 22px rgb(67 20 23 / 22%);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.gift-cta:not(.gift-cta-disabled):hover {
+  transform: translateY(-2px);
+  background: #74131d;
+  box-shadow: 0 12px 26px rgb(67 20 23 / 28%);
+}
+
+.gift-cta:focus-visible {
+  outline: 3px solid var(--christmas-green);
+  outline-offset: 4px;
+}
+
+.gift-cta-disabled {
+  opacity: .9;
+  cursor: default;
+}
+
+.corner-note {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  color: rgb(255 251 246 / 85%);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: .8rem;
+  font-style: italic;
+}
+
+.christmas-snow {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -24px;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 0 7px rgb(255 255 255 / 70%);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.gift-fab {
+  position: fixed;
+  z-index: 1199;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  display: grid;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  border: 2px solid #e6c27f;
+  border-radius: 50%;
+  color: #fffaf1;
+  background: var(--christmas-red);
+  box-shadow: 0 8px 26px rgb(0 0 0 / 25%);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.gift-fab:hover {
+  transform: translateY(-3px) rotate(-4deg);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 30%);
+}
+
+.gift-fab:focus-visible {
+  outline: 3px solid var(--christmas-gold);
+  outline-offset: 4px;
+}
+
+.gift-fab svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: white;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  animation: gift-dring 2.5s ease-in-out infinite;
+  transform-origin: 50% 35%;
+}
+
+@keyframes gift-dring {
+  0%, 100% {
+    transform: rotate(0) scale(1);
+  }
+
+  4% { transform: rotate(-12deg) scale(1.04); }
+  8% { transform: rotate(12deg) scale(1.04); }
+  12% { transform: rotate(-9deg) scale(1.02); }
+  16% { transform: rotate(8deg) scale(1.02); }
+  20% { transform: rotate(-4deg); }
+  24% { transform: rotate(3deg); }
+  28% { transform: rotate(0) scale(1); }
+}
+
+@keyframes snowfall {
+  from { transform: translate3d(0, -30px, 0) rotate(0deg); }
+  to { transform: translate3d(18px, 760px, 0) rotate(240deg); }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(18px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 640px) {
+  .christmas-backdrop {
+    padding: 10px;
+  }
+
+  .christmas-dialog {
+    min-height: min(690px, calc(100dvh - 20px));
+    border-radius: 16px;
+    background-position: center;
+  }
+
+  .christmas-content {
+    width: calc(100% - 20px);
+    padding: 62px 8px 42px;
+  }
+
+
+  .gift-label {
+    margin-top: 20px;
+    padding-inline: 24px;
+  }
+
+  .description {
+    max-width: 390px;
+  }
+
+  .gift-cta {
+    min-height: 50px;
+    padding-inline: 20px;
+    font-size: .92rem;
+  }
+
+  .corner-note {
+    display: none;
+  }
+
+  .gift-fab {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-backdrop,
+  .christmas-dialog,
+  .gift-fab svg,
+  .snowflake {
+    animation: none !important;
+  }
+
+  .gift-fab,
+  .gift-cta {
+    transition: none;
+  }
+}
