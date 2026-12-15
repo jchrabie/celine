@@ -13,6 +13,8 @@
   }
 
   &--img {
+    // width:auto : conserve le ratio malgré les attributs width/height (anti-CLS) du <img>.
+    width: auto;
     max-height: 250px;
     margin: auto;
   }

@@ -1,11 +1,14 @@
-import { AfterContentChecked, AfterViewInit, Component, inject } from '@angular/core';
+import { AfterContentChecked, Component, ElementRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { MatSnackBar } from "@angular/material/snack-bar";
-import { first, tap } from 'rxjs';
+import { Title } from '@angular/platform-browser';
 import { AbstractLayoutComponent } from '../shared/layout/abstract-layout.component';
 import { ContactService } from '../shared/services/contact.service';
-import { LayoutService } from "../shared/services/layout.service";
-import { Title } from '@angular/platform-browser';
+import { LayoutService } from '../shared/services/layout.service';
+
+type SendStatus = 'idle' | 'sending' | 'success' | 'error';
+
+const TITLE_ERROR_PREFIX = 'Erreur sur le formulaire | ';
 
 @Component({
   selector: 'app-contact',
@@ -16,8 +19,11 @@ export class ContactComponent extends AbstractLayoutComponent implements AfterCo
   #builder = inject(FormBuilder);
   #contact = inject(ContactService);
   #layoutService = inject(LayoutService);
-  #matSnackBar = inject(MatSnackBar);
   #titleService = inject(Title);
+  #host = inject(ElementRef<HTMLElement>);
+
+  readonly submitted = signal(false);
+  readonly status = signal<SendStatus>('idle');
 
   formData: FormGroup = this.#builder.group({
     fullname: new FormControl('', [Validators.required]),
@@ -25,38 +31,69 @@ export class ContactComponent extends AbstractLayoutComponent implements AfterCo
     phone: new FormControl(''),
     comment: new FormControl('', [Validators.required]),
     consent: new FormControl(false, [Validators.requiredTrue]),
-    recaptcha: new FormControl(false, [Validators.requiredTrue])
+    recaptcha: new FormControl(false, [Validators.requiredTrue]),
   });
+
+  constructor() {
+    super();
+    // Un seul abonnement, fermé à la destruction du composant.
+    // Le préfixe d'erreur dans le <title> (bonne pratique RGAA) n'apparaît qu'après une tentative d'envoi.
+    this.formData.statusChanges.pipe(takeUntilDestroyed()).subscribe(() => this.#syncTitle());
+  }
 
   ngAfterContentChecked() {
     this.#layoutService.updateConfig({
-      title: 'Contact',
+      title: 'Me <strong>contacter</strong>',
       backgroundImage: 'plage.webp',
       body: this.bodyLayout,
       subtitle: this.subtitleLayout,
     });
-
-    this.formData.statusChanges.subscribe(status => {
-      const errorMessage = 'Erreur sur le formulaire | ';
-      const title = status === 'INVALID' ? errorMessage + this.#titleService.getTitle() : this.#titleService.getTitle().replace(errorMessage, '')
-
-      if (status === 'INVALID' && !this.#titleService.getTitle().includes(errorMessage)) {
-        this.#titleService.setTitle(errorMessage + this.#titleService.getTitle())
-      } else if (status === 'VALID') {
-       this.#titleService.setTitle( this.#titleService.getTitle().replace(errorMessage, ''))
-      }
-    })
   }
 
-  onSubmit(value: any) {
-    this.#contact.postMessage(value)
+  /** Affiche l'erreur d'un champ après qu'il a été quitté ou après une tentative d'envoi. */
+  showError(name: string, error?: string): boolean {
+    const control = this.formData.controls[name];
+    if (!control || control.valid || !(control.touched || this.submitted())) {
+      return false;
+    }
+    return error ? control.hasError(error) : true;
+  }
+
+  onSubmit() {
+    this.submitted.set(true);
+    this.formData.markAllAsTouched();
+    this.#syncTitle();
+
+    if (this.formData.invalid) {
+      this.#focusFirstInvalid();
+      return;
+    }
+
+    this.status.set('sending');
+    this.#contact
+      .postMessage(this.formData.value)
       .then(() => {
-        this.formData.reset();
-        this.#matSnackBar.open('Votre message à bien été envoyé')
+        this.status.set('success');
+        this.submitted.set(false);
+        this.formData.reset({ consent: false, recaptcha: false });
       })
+      .catch(() => this.status.set('error'));
   }
 
   resolved(captchaResponse: boolean) {
     this.formData.controls['recaptcha'].setValue(captchaResponse);
+  }
+
+  #syncTitle() {
+    const current = this.#titleService.getTitle().replace(TITLE_ERROR_PREFIX, '');
+    const hasError = this.submitted() && this.formData.invalid;
+    this.#titleService.setTitle(hasError ? TITLE_ERROR_PREFIX + current : current);
+  }
+
+  #focusFirstInvalid() {
+    const first = (this.#host.nativeElement as HTMLElement).querySelector<HTMLElement>(
+      'input.ng-invalid, textarea.ng-invalid'
+    );
+    first?.focus();
   }
 }

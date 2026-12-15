@@ -10,7 +10,8 @@
   personnalisée selon votre situation, votre alimentation, votre mode de vie
   et vos objectifs, toujours
   <strong>en complément de votre suivi médical</strong>.
-
+  Le cabinet propose également des séances de
+  <strong>réflexologie plantaire thaïlandaise</strong>.
   <br />
 
   <a
@@ -19,12 +20,108 @@
     target="_blank"
     rel="noopener noreferrer"
   >
-    Prendre rendez-vous
+    Prendre rendez-vous<span class="sr-only"> (nouvelle fenêtre)</span>
   </a>
 </app-layout>
 
 
-<section class="white-section mt-8">
+<section id="cabinet" class="white-section pt-10">
+  <article class="w-4/5 mx-auto">
+
+    <dl class="key-facts">
+      <div class="key-fact">
+        <mat-icon aria-hidden="true">event</mat-icon>
+        <dt>Jour de consultation</dt>
+        <dd>Le mercredi</dd>
+      </div>
+      <div class="key-fact">
+        <mat-icon aria-hidden="true">schedule</mat-icon>
+        <dt>Horaires</dt>
+        <dd>De 9h à 18h</dd>
+      </div>
+      <div class="key-fact">
+        <mat-icon aria-hidden="true">location_on</mat-icon>
+        <dt>Adresse</dt>
+        <dd>9 avenue de Salonique, Nantes</dd>
+      </div>
+    </dl>
+
+    <div class="split">
+      <div>
+        <h2 class="light-h2">
+          Le cabinet <span class="strong">à Nantes</span>
+        </h2>
+
+        <p>
+          Je vous accueille chaque <strong>mercredi</strong> au
+          <strong>9 avenue de Salonique, 44300 Nantes</strong>,
+          dans un cabinet dédié aux consultations.
+        </p>
+
+        <p>
+          Ce nouveau lieu de consultation vous permet de bénéficier de mon
+          accompagnement à Nantes, tout en conservant la possibilité de consulter
+          à <a routerLink="/cabinets/blain" class="font-semibold text-primary underline">Blain</a>
+          ou <a routerLink="/cabinets/visio" class="font-semibold text-primary underline">en visioconférence</a>.
+        </p>
+
+        <div class="address-card mt-8">
+          <address>
+            <strong>Céline Chrabie</strong><br />
+            9 avenue de Salonique<br />
+            44300 Nantes
+          </address>
+          <a
+            class="button secondary inline-flex items-center gap-2"
+            href="https://www.google.com/maps/dir/?api=1&destination=9+avenue+de+Salonique%2C+44300+Nantes%2C+France"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <mat-icon aria-hidden="true">directions</mat-icon>
+            Voir l'itinéraire<span class="sr-only"> vers le cabinet de Nantes (nouvelle fenêtre)</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Comment venir au cabinet ?</h3>
+
+        <ul class="stack-list">
+          <li class="card">
+            <mat-icon aria-hidden="true">directions_bus</mat-icon>
+            <div>
+              <h4 class="m-0">En transports en commun</h4>
+              <p>Avec le réseau Naolib.</p>
+            </div>
+          </li>
+          <li class="card">
+            <mat-icon aria-hidden="true">local_parking</mat-icon>
+            <div>
+              <h4 class="m-0">En voiture</h4>
+              <p>Du stationnement gratuit est disponible à proximité.</p>
+            </div>
+          </li>
+          <li class="card">
+            <mat-icon aria-hidden="true">directions_bike</mat-icon>
+            <div>
+              <h4 class="m-0">À vélo</h4>
+              <p>Le cabinet est facilement accessible à vélo.</p>
+            </div>
+          </li>
+        </ul>
+
+        <p class="note">
+          Pour connaître les itinéraires et horaires à jour, consultez
+          le réseau Naolib avant votre déplacement.
+        </p>
+      </div>
+    </div>
+
+  </article>
+</section>
+
+
+<section class="light-section pt-10">
   <article class="w-4/5 mx-auto">
 
     <h2 class="light-h2">
@@ -34,98 +131,109 @@
     <p>
       Vivre avec une hypothyroïdie ou une maladie de Hashimoto peut amener
       de nombreuses questions sur l'alimentation, le sommeil, le stress,
-      la fatigue ou encore l'hygiène de vie.
+      la fatigue ou encore l'hygiène de vie. La naturopathie propose une
+      approche globale qui peut compléter votre parcours de santé, sans se
+      substituer à votre médecin ou à votre traitement.
     </p>
 
-    <p>
-      La naturopathie propose une approche globale de l'hygiène de vie.
-      Elle peut ainsi compléter votre parcours de santé sans se substituer
-      à votre médecin ou à votre traitement.
-    </p>
+    <ul class="card-grid">
+      <li class="card">
+        <mat-icon aria-hidden="true">monitor_heart</mat-icon>
+        <div>
+          <h3><a routerLink="/hypothyroidie" class="text-primary underline">Hypothyroïdie</a></h3>
+          <p>Être accompagné sur l'alimentation et l'hygiène de vie, en parallèle de votre suivi.</p>
+        </div>
+      </li>
+      <li class="card">
+        <mat-icon aria-hidden="true">shield</mat-icon>
+        <div>
+          <h3><a routerLink="/hashimoto" class="text-primary underline">Maladie de Hashimoto</a></h3>
+          <p>Mieux comprendre les habitudes de vie sur lesquelles agir au quotidien.</p>
+        </div>
+      </li>
+      <li class="card">
+        <mat-icon aria-hidden="true">battery_2_bar</mat-icon>
+        <div>
+          <h3>Fatigue persistante</h3>
+          <p>Faire le point sur votre alimentation, votre sommeil et votre rythme de vie.</p>
+        </div>
+      </li>
+      <li class="card">
+        <mat-icon aria-hidden="true">restaurant</mat-icon>
+        <div>
+          <h3>Alimentation</h3>
+          <p>Améliorer votre alimentation sans régime standardisé, selon vos habitudes réelles.</p>
+        </div>
+      </li>
+      <li class="card">
+        <mat-icon aria-hidden="true">spa</mat-icon>
+        <div>
+          <h3>Digestion</h3>
+          <p>Prendre en compte votre confort digestif dans une démarche globale.</p>
+        </div>
+      </li>
+      <li class="card">
+        <mat-icon aria-hidden="true">bedtime</mat-icon>
+        <div>
+          <h3>Sommeil et stress</h3>
+          <p>Adopter des habitudes plus favorables à votre récupération et à votre équilibre.</p>
+        </div>
+      </li>
+    </ul>
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+    <div class="split split--reverse mt-16 rounded-2xl bg-white p-6 shadow-xl lg:p-10">
+      <figure class="photo max-w-xs">
+        <img
+          src="assets/img/reflexo.jpg"
+          width="768"
+          height="1024"
+          loading="lazy"
+          decoding="async"
+          alt="Stimulation des zones réflexes du pied avec un bâtonnet en bois lors d'une séance de réflexologie plantaire thaïlandaise à Nantes"
+        />
+      </figure>
 
-      <article>
-        <h3>Hypothyroïdie</h3>
+      <div>
+        <h2 class="light-h2">
+          Aussi au cabinet : la <span class="strong">réflexologie plantaire thaï</span>
+        </h2>
+
         <p>
-          Vous êtes suivi pour une hypothyroïdie et souhaitez être accompagné
-          sur les aspects liés à votre alimentation et à votre hygiène de vie.
+          Au cabinet de Nantes, je propose également des séances de
+          <strong>réflexologie plantaire thaïlandaise</strong> : un soin traditionnel
+          des pieds jusqu'aux genoux associant pressions profondes, lissages
+          enveloppants et stimulation des zones réflexes à l'aide d'un bâtonnet en bois.
         </p>
-      </article>
 
-      <article>
-        <h3>Maladie de Hashimoto</h3>
-        <p>
-          Vous êtes concerné par une thyroïdite de Hashimoto et souhaitez
-          mieux comprendre les habitudes de vie sur lesquelles vous pouvez
-          agir au quotidien.
-        </p>
-      </article>
+        <ul class="check-list">
+          <li><mat-icon aria-hidden="true">check</mat-icon>Une séance individuelle d'1 heure</li>
+          <li><mat-icon aria-hidden="true">check</mat-icon>Un moment de détente pour le corps et l'esprit</li>
+        </ul>
 
-      <article>
-        <h3>Fatigue persistante</h3>
-        <p>
-          Vous ressentez une fatigue importante et souhaitez faire le point
-          sur votre alimentation, votre sommeil et votre rythme de vie.
-        </p>
-      </article>
-
-      <article>
-        <h3>Alimentation</h3>
-        <p>
-          Vous souhaitez améliorer votre alimentation sans suivre un régime
-          standardisé et en tenant compte de vos habitudes réelles.
-        </p>
-      </article>
-
-      <article>
-        <h3>Digestion</h3>
-        <p>
-          Vous souhaitez également prendre en compte votre confort digestif
-          dans une démarche globale d'hygiène de vie.
-        </p>
-      </article>
-
-      <article>
-        <h3>Sommeil et stress</h3>
-        <p>
-          Vous souhaitez mettre en place des habitudes plus favorables
-          à votre sommeil, votre récupération et votre équilibre quotidien.
-        </p>
-      </article>
-
+        <a class="button secondary inline-block mt-6" routerLink="/reflexologie">
+          Découvrir la réflexologie plantaire thaï
+        </a>
+      </div>
     </div>
 
   </article>
 </section>
 
 
-<section class="light-section pt-6">
+<section class="white-section pt-10">
   <article class="w-4/5 mx-auto">
 
-    <h2 class="light-h2">
-      Une expertise centrée sur la <span class="strong">thyroïde</span>
-    </h2>
-
-    <div class="grid lg:grid-cols-2 gap-10 items-center">
-
+    <div class="split">
       <div>
+        <h2 class="light-h2">
+          Une expertise centrée sur la <span class="strong">thyroïde</span>
+        </h2>
 
         <p>
           La thyroïde occupe une place particulière dans mon activité de
           naturopathe. Je me suis progressivement spécialisée dans
           l'accompagnement des personnes concernées par l'hypothyroïdie
-          et la maladie de Hashimoto.
-        </p>
-
-        <p>
-          Cette spécialisation m'a amenée à approfondir les questions liées
-          à l'alimentation, à l'hygiène de vie et aux problématiques rencontrées
-          au quotidien par les personnes concernées par ces troubles.
-        </p>
-
-        <p>
-          J'ai notamment consacré mon mémoire à la maladie de Hashimoto.
+          et la maladie de Hashimoto, à laquelle j'ai notamment consacré mon mémoire.
         </p>
 
         <p>
@@ -134,34 +242,28 @@
           relèvent des professionnels de santé qui assurent votre suivi.
         </p>
 
-        <a
-          class="button secondary inline-block my-4"
-          href="/a-propos"
-        >
+        <a class="button secondary inline-block my-4" routerLink="/a-propos">
           Découvrir mon parcours
         </a>
-
       </div>
 
-      <figure class="flex align-middle justify-center rounded-md">
+      <figure class="photo">
         <img
           src="assets/img/celine.webp"
           width="300"
-          height="600"
+          height="400"
           loading="lazy"
           decoding="async"
-          class="rounded-lg"
           alt="Céline Chrabie, naturopathe spécialisée dans les troubles de la thyroïde"
         />
       </figure>
-
     </div>
 
   </article>
 </section>
 
 
-<section class="white-section pt-6">
+<section class="light-section pt-10">
   <article class="w-4/5 mx-auto">
 
     <h2 class="light-h2">
@@ -169,183 +271,44 @@
     </h2>
 
     <p>
-      La première consultation dure environ <strong>1 h 30</strong>.
-      Ce premier rendez-vous permet de prendre le temps nécessaire pour
-      comprendre votre situation et construire les premières bases
+      La première consultation dure environ <strong>1 h 30</strong>, le temps
+      de comprendre votre situation et de construire les premières bases
       de votre accompagnement.
     </p>
 
-    <ol class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-
+    <ol class="steps">
       <li>
-        <h3>1. Échanger</h3>
-        <p>
-          Nous revenons sur votre parcours, vos habitudes, votre alimentation,
-          votre rythme de vie et les problématiques que vous rencontrez.
-        </p>
+        <h3>Échanger</h3>
+        <p>Votre parcours, vos habitudes, votre alimentation et votre rythme de vie.</p>
       </li>
-
       <li>
-        <h3>2. Comprendre</h3>
-        <p>
-          Nous explorons ensemble les différents éléments de votre quotidien
-          qui peuvent être intéressants à prendre en compte.
-        </p>
+        <h3>Comprendre</h3>
+        <p>Les éléments de votre quotidien intéressants à prendre en compte.</p>
       </li>
-
       <li>
-        <h3>3. Personnaliser</h3>
-        <p>
-          Les conseils sont adaptés à votre situation, vos contraintes,
-          vos habitudes et vos objectifs.
-        </p>
+        <h3>Personnaliser</h3>
+        <p>Des conseils adaptés à vos contraintes, vos habitudes et vos objectifs.</p>
       </li>
-
       <li>
-        <h3>4. Mettre en place</h3>
-        <p>
-          Vous repartez avec des recommandations concrètes et un plan d'action
-          progressif pour avancer étape par étape.
-        </p>
+        <h3>Mettre en place</h3>
+        <p>Un plan d'action progressif pour avancer étape par étape.</p>
       </li>
-
     </ol>
 
-    <p class="mt-10">
-      À l'issue de la consultation, vous recevez également un
-      <strong>compte rendu détaillé</strong> afin de retrouver facilement
-      les principaux éléments abordés pendant le rendez-vous.
-    </p>
-
-  </article>
-</section>
-
-
-<section id="cabinet" class="light-section pt-6">
-  <article class="w-4/5 mx-auto">
-
-    <h2 class="light-h2">
-      Le cabinet <span class="strong">à Nantes</span>
-    </h2>
-
-    <p>
-      Je vous accueille chaque <strong>mercredi</strong> au
-      <strong>9 avenue de Salonique, 44300 Nantes</strong>,
-      dans un cabinet dédié aux consultations.
-    </p>
-
-    <p>
-      Ce nouveau lieu de consultation vous permet de bénéficier de mon
-      accompagnement à Nantes, tout en conservant la possibilité de consulter
-      à Blain ou en visioconférence.
-    </p>
-
-    <div class="grid lg:grid-cols-2 gap-10 mt-10">
-
-      <div>
-
-        <address>
-          <strong>Céline Chrabie</strong>
-          <br />
-          9 avenue de Salonique
-          <br />
-          44300 Nantes
-        </address>
-
-        <p class="mt-6">
-          Le cabinet est ouvert chaque <strong>mercredi</strong>,
-          de <strong>9h à 18h</strong>.
-        </p>
-
-        <a
-          class="button secondary inline-block my-4"
-          href="https://www.google.com/maps/dir/?api=1&destination=9+rue+de+Salonique%2C+44300+Nantes%2C+France"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Voir l'itinéraire vers le cabinet
-        </a>
-
-      </div>
-
-      <div>
-
-        <h3>Le cabinet est accessible en</h3>
-
-        <ul class="mt-6">
-          <li>🚋 transports en commun avec le réseau Naolib ;</li>
-          <li>🚗 voiture, avec du stationnement gratuit à proximité ;</li>
-          <li>🚲 vélo.</li>
-        </ul>
-
-        <p class="mt-6">
-          Pour connaître les itinéraires et horaires à jour, consultez
-          le réseau Naolib avant votre déplacement.
-        </p>
-
-      </div>
-
+    <div class="soft-box">
+      <p class="m-0">
+        À l'issue de la consultation, vous recevez un
+        <strong>compte rendu détaillé</strong> pour retrouver facilement
+        les principaux éléments abordés.
+        <a routerLink="/tarifs" class="font-semibold text-primary underline">Voir les tarifs</a>
+      </p>
     </div>
 
   </article>
 </section>
 
 
-<section class="white-section pt-6">
-  <article class="w-4/5 mx-auto">
-
-    <h2 class="light-h2">
-      Des ressources pour <span class="strong">mieux comprendre</span> votre thyroïde
-    </h2>
-
-    <p>
-      Avant même une consultation, vous pouvez retrouver sur le site
-      plusieurs ressources consacrées à la thyroïde, à l'hypothyroïdie
-      et à la maladie de Hashimoto.
-    </p>
-
-    <div class="grid md:grid-cols-2 gap-8 mt-10">
-
-      <article>
-        <h3>Prendre soin de sa thyroïde</h3>
-
-        <p>
-          Un e-book pour mieux comprendre les principaux sujets autour
-          de la thyroïde et découvrir différentes pistes autour
-          de l'alimentation et de l'hygiène de vie.
-        </p>
-
-        <a
-          class="button secondary inline-block my-4"
-          href="/e-books"
-        >
-          Découvrir les e-books
-        </a>
-      </article>
-
-      <article>
-        <h3>Les articles du blog</h3>
-
-        <p>
-          Retrouvez des articles consacrés à la thyroïde, à l'alimentation,
-          à l'hypothyroïdie et à la maladie de Hashimoto.
-        </p>
-
-        <a
-          class="button secondary inline-block my-4"
-          href="/blog"
-        >
-          Lire les articles
-        </a>
-      </article>
-
-    </div>
-
-  </article>
-</section>
-
-
-<section class="light-section pt-6">
+<section class="white-section pt-10">
   <article class="w-4/5 mx-auto">
 
     <h2 class="light-h2">
@@ -357,341 +320,166 @@
       lors de consultations de naturopathie.
     </p>
 
-    <div
-      class="grid grid-cols-1 gap-6 mt-10 md:grid-cols-2
-             lg:grid-cols-[minmax(0,300px)_minmax(0,300px)_minmax(280px,1fr)]"
-    >
-
-      <!-- Google -->
-
-      <a
-        href="https://www.google.com/search?q=celine+chrabie"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group flex min-h-[116px] flex-col justify-between
-               rounded-md border-2 border-solid border-gray-200
-               bg-white px-4 py-3
-               text-inherit no-underline
-               transition
-               hover:border-primary hover:shadow-md
-               focus-visible:outline-2 focus-visible:outline-offset-2
-               focus-visible:outline-primary"
-        aria-label="Avis Google : note de 4,8 sur 5, basée sur 51 avis. Voir les avis Google"
-      >
-
-        <div class="flex items-center justify-between gap-4">
-
-          <div class="flex items-center gap-3">
-            <mat-icon
-              svgIcon="google"
-              aria-hidden="true"
-              class="shrink-0"
-            />
-
-            <strong>Avis Google</strong>
-          </div>
-
-          <mat-icon
-            aria-hidden="true"
-            class="shrink-0 transition-transform
-                   group-hover:translate-x-0.5
-                   group-hover:-translate-y-0.5"
-          >
-            open_in_new
-          </mat-icon>
-
-        </div>
-
-        <div class="flex items-baseline justify-between gap-4">
-
-          <span class="text-xl">
-            4,8/5
-          </span>
-
-          <span class="text-sm font-normal">
-            51 avis
-          </span>
-
-        </div>
-
-      </a>
-
-
-      <!-- Resalib -->
-
-      <a
-        href="https://www.resalib.fr/praticien/80810-celine-chrabie-naturopathe-blain"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group flex min-h-[116px] flex-col justify-between
-               rounded-md border-2 border-solid border-gray-200
-               bg-white px-4 py-3
-               text-inherit no-underline
-               transition
-               hover:border-primary hover:shadow-md
-               focus-visible:outline-2 focus-visible:outline-offset-2
-               focus-visible:outline-primary"
-        aria-label="Avis Resalib : note de 5 sur 5, basée sur 33 avis. Voir les avis Resalib"
-      >
-
-        <div class="flex items-center justify-between gap-4">
-
-          <div class="flex items-center gap-3">
-            <mat-icon
-              svgIcon="resalib"
-              aria-hidden="true"
-              class="shrink-0"
-            />
-
-            <strong>Avis Resalib</strong>
-          </div>
-
-          <mat-icon
-            aria-hidden="true"
-            class="shrink-0 transition-transform
-                   group-hover:translate-x-0.5
-                   group-hover:-translate-y-0.5"
-          >
-            open_in_new
-          </mat-icon>
-
-        </div>
-
-        <div class="flex items-baseline justify-between gap-4">
-
-          <span class="text-xl">
-            5/5
-          </span>
-
-          <span class="text-sm font-normal">
-            33 avis
-          </span>
-
-        </div>
-
-      </a>
-
-
-      <!-- CTA avis -->
-
-      <article class="flex flex-col justify-center lg:pl-6">
-
-        <p class="m-0">
-          Vous souhaitez découvrir les expériences des personnes
-          accompagnées avant de prendre rendez-vous ?
-        </p>
-
+    <ul class="card-grid lg:!grid-cols-2 max-w-3xl">
+      <li>
         <a
-          class="button secondary inline-block w-fit my-4"
-          href="/avis"
+          class="link-card"
+          href="https://www.google.com/search?q=celine+chrabie"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Avis Google : note de 4,8 sur 5, basée sur 51 avis. Voir les avis Google (nouvelle fenêtre)"
         >
-          Voir tous les témoignages
+          <span class="link-card-title">
+            <span class="flex items-center gap-3">
+              <mat-icon svgIcon="google" aria-hidden="true"></mat-icon>
+              Avis Google
+            </span>
+            <mat-icon aria-hidden="true">open_in_new</mat-icon>
+          </span>
+          <span class="link-card-meta">
+            <span class="text-xl font-bold">4,8/5</span>
+            <span class="text-sm">51 avis</span>
+          </span>
         </a>
+      </li>
+      <li>
+        <a
+          class="link-card"
+          href="https://www.resalib.fr/praticien/80810-celine-chrabie-naturopathe-blain"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Avis Resalib : note de 5 sur 5, basée sur 33 avis. Voir les avis Resalib (nouvelle fenêtre)"
+        >
+          <span class="link-card-title">
+            <span class="flex items-center gap-3">
+              <mat-icon svgIcon="resalib" aria-hidden="true"></mat-icon>
+              Avis Resalib
+            </span>
+            <mat-icon aria-hidden="true">open_in_new</mat-icon>
+          </span>
+          <span class="link-card-meta">
+            <span class="text-xl font-bold">5/5</span>
+            <span class="text-sm">33 avis</span>
+          </span>
+        </a>
+      </li>
+    </ul>
 
-      </article>
-
-    </div>
-
-  </article>
-</section>
-
-
-<section class="white-section pt-6">
-  <article class="w-4/5 mx-auto">
-
-    <h2 class="light-h2 mx-auto">
-      Vous ne pouvez <span class="strong">pas vous déplacer</span> ?
+    <h2 class="light-h2 mt-16">
+      Pour aller <span class="strong">plus loin</span>
     </h2>
 
-    <div class="grid lg:grid-cols-2 gap-10">
-
-      <div>
-
-        <p>
-          Les consultations de naturopathie sont également proposées
-          en visioconférence.
-        </p>
-
-        <p>
-          Vous pouvez ainsi bénéficier d'un accompagnement personnalisé
-          sans avoir à vous déplacer au cabinet.
-        </p>
-
-        <p>
-          La consultation à distance permet de conserver le même temps
-          d'échange et le même travail autour de votre situation.
-        </p>
-
-      </div>
-
-      <div>
-
-        <h3>La consultation en visio peut être adaptée si vous :</h3>
-
-        <ul class="mt-4">
-          <li>❇️ habitez loin de Nantes ;</li>
-          <li>❇️ ne pouvez pas vous déplacer ;</li>
-          <li>❇️ préférez consulter depuis votre domicile ;</li>
-          <li>❇️ souhaitez poursuivre votre accompagnement à distance.</li>
-        </ul>
-
-      </div>
-
-    </div>
+    <ul class="card-grid">
+      <li>
+        <a class="link-card" routerLink="/cabinets/visio">
+          <span class="link-card-title">
+            Vous ne pouvez pas vous déplacer ?
+            <mat-icon aria-hidden="true">videocam</mat-icon>
+          </span>
+          <span>Les consultations sont aussi proposées en visioconférence, avec le même temps d'échange.</span>
+        </a>
+      </li>
+      <li>
+        <a class="link-card" routerLink="/e-books">
+          <span class="link-card-title">
+            Les e-books
+            <mat-icon aria-hidden="true">menu_book</mat-icon>
+          </span>
+          <span>Pour mieux comprendre la thyroïde et découvrir des pistes autour de l'alimentation.</span>
+        </a>
+      </li>
+      <li>
+        <a class="link-card" routerLink="/blog">
+          <span class="link-card-title">
+            Les articles du blog
+            <mat-icon aria-hidden="true">article</mat-icon>
+          </span>
+          <span>Thyroïde, alimentation, hypothyroïdie et maladie de Hashimoto.</span>
+        </a>
+      </li>
+    </ul>
 
   </article>
 </section>
 
 
-<section class="light-section pt-6">
-  <article class="!py-0 w-4/5 mx-auto">
+<section class="light-section pt-10">
+  <article class="w-4/5 mx-auto">
 
-    <h2 class="light-h2 mx-auto">
+    <h2 class="light-h2">
       <span class="strong">Questions fréquentes</span>
     </h2>
 
-    <div class="flex flex-col gap-4 lg:w-1/2 mx-auto">
-
-      <details class="rounded-lg bg-white p-5 shadow">
-
-        <summary>
-          Pourquoi consulter une naturopathe spécialisée dans la thyroïde ?
-        </summary>
-
+    <div class="faq">
+      <details>
+        <summary>Où se situe le cabinet de Nantes ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
         <p>
-          Une spécialisation permet de proposer un accompagnement
-          particulièrement orienté autour des problématiques rencontrées
-          par les personnes concernées par l'hypothyroïdie ou la maladie
-          de Hashimoto, notamment sur les questions d'alimentation
-          et d'hygiène de vie.
+          Le cabinet est situé au <strong>9 avenue de Salonique, 44300 Nantes</strong>.
         </p>
-
       </details>
 
-
-      <details class="rounded-lg bg-white p-5 shadow">
-
-        <summary>
-          Combien de temps dure la première consultation ?
-        </summary>
-
+      <details>
+        <summary>Quel jour puis-je consulter à Nantes ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
         <p>
-          La première consultation dure environ 1 h 30.
-          Elle permet de prendre le temps d'échanger sur votre parcours,
-          vos habitudes, votre alimentation et vos objectifs.
+          Les consultations à Nantes ont lieu chaque <strong>mercredi, de 9h à 18h</strong>.
+          Les autres jours, vous pouvez consulter au
+          <a routerLink="/cabinets/blain" class="font-semibold text-primary underline">cabinet de Blain</a>
+          ou en visioconférence.
         </p>
-
       </details>
 
-
-      <details class="rounded-lg bg-white p-5 shadow">
-
-        <summary>
-          Que dois-je apporter lors de la première consultation ?
-        </summary>
-
+      <details>
+        <summary>Comment venir au cabinet de Nantes ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
         <p>
-          Les éléments utiles à la compréhension de votre situation peuvent
-          être apportés à la consultation, notamment les informations
-          concernant votre suivi médical ou vos analyses lorsque vous
-          souhaitez les partager.
+          Le cabinet est accessible en transports en commun avec le réseau Naolib,
+          en voiture avec du stationnement gratuit à proximité, ou à vélo.
         </p>
-
       </details>
 
-
-      <details class="rounded-lg bg-white p-5 shadow">
-
-        <summary>
-          Les consultations sont-elles possibles en visioconférence ?
-        </summary>
-
+      <details>
+        <summary>Proposez-vous la réflexologie plantaire à Nantes ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
         <p>
-          Oui. Des consultations en visioconférence sont proposées
-          aux personnes qui ne peuvent pas se déplacer au cabinet.
+          Oui. Des séances de réflexologie plantaire thaïlandaise d'une heure sont
+          proposées au cabinet de Nantes.
+          <a routerLink="/reflexologie" class="font-semibold text-primary underline">En savoir plus sur la réflexologie plantaire thaï</a>
         </p>
-
       </details>
 
-
-      <details class="rounded-lg bg-white p-5 shadow">
-
-        <summary>
-          La naturopathie remplace-t-elle un suivi médical ?
-        </summary>
-
+      <details>
+        <summary>Combien de temps dure la première consultation ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
         <p>
-          Non. La naturopathie intervient ici en complément du suivi médical.
+          La première consultation dure environ 1 h 30. Elle permet d'échanger sur
+          votre parcours, vos habitudes, votre alimentation et vos objectifs.
+        </p>
+      </details>
+
+      <details>
+        <summary>La naturopathie remplace-t-elle un suivi médical ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
+        <p>
+          Non. La naturopathie intervient en complément du suivi médical.
           Elle ne remplace ni un diagnostic médical, ni un traitement prescrit
           par un professionnel de santé.
         </p>
-
       </details>
-
-
-      <details class="rounded-lg bg-white p-5 shadow">
-
-        <summary>
-          Où se situe le cabinet de Nantes ?
-        </summary>
-
-        <p>
-          Le cabinet de Céline Chrabie est situé au
-          <strong>9 avenue de Salonique, 44300 Nantes</strong>.
-          Les consultations à Nantes ont lieu chaque mercredi,
-          de 9h à 18h.
-        </p>
-
-      </details>
-
-
-      <details class="rounded-lg bg-white p-5 shadow">
-
-        <summary>
-          Comment prendre rendez-vous ?
-        </summary>
-
-        <p>
-          Vous pouvez prendre rendez-vous directement en ligne.
-        </p>
-
-        <a
-          class="button secondary inline-block my-4"
-          href="https://calendly.com/chrabieceline"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Prendre rendez-vous
-        </a>
-
-      </details>
-
     </div>
 
-  </article>
-</section>
+    <div class="cta-card">
+      <h2 class="h3">Prêt à faire le point ?</h2>
 
+      <p>
+        Prenez rendez-vous pour une première consultation de naturopathie
+        au cabinet de Nantes, le mercredi.
+      </p>
 
-<section class="py-6 min-h-14">
-  <article class="w-4/5 mx-auto text-center">
-
-    <h2 class="light-h2 mx-auto">
-      Prêt à <span class="strong">faire le point</span> ?
-    </h2>
-
-    <p>
-      Prenez rendez-vous pour une première consultation de naturopathie
-      au cabinet de Nantes, de Blain ou en visioconférence.
-    </p>
-
-    <a
-      class="button big inline-block mt-4 mb-10"
-      href="https://calendly.com/chrabieceline"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Prendre rendez-vous
-    </a>
+      <a
+        class="button big inline-block mt-4"
+        href="https://calendly.com/chrabieceline"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Prendre rendez-vous<span class="sr-only"> (nouvelle fenêtre)</span>
+      </a>
+    </div>
 
   </article>
 </section>

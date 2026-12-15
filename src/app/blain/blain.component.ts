@@ -3,11 +3,12 @@ import { AbstractLayoutComponent } from "../shared/layout/abstract-layout.compon
 import { LayoutService } from "../shared/services/layout.service";
 import { LayoutComponent } from '../shared/layout';
 import { MatIconModule } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
 
 @Component({
   templateUrl: './blain.component.html',
   standalone: true,
-  imports:[LayoutComponent, MatIconModule]
+  imports: [LayoutComponent, MatIconModule, RouterLink]
 })
 export class BlainComponent extends AbstractLayoutComponent implements AfterContentChecked {
   #layoutService = inject(LayoutService)

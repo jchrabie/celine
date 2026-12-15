@@ -1,5 +1,8 @@
 import { Header } from '../models/seo';
 import { Link } from '../models';
+import { EBOOKS, priceAmount } from '../../e-books/e-books.data';
+import { HASHIMOTO_FAQ } from '../../hashimoto/hashimoto.faq';
+import { HYPOTHYROIDIE_FAQ } from '../../hypothyroidie/hypothyroidie.faq';
 
 const BASE_URL = 'https://www.bien-avec-sa-thyroide.com';
 const DEFAULT_IMAGE = `${BASE_URL}/assets/img/logo.png`;
@@ -13,19 +16,19 @@ const COMMON_SAME_AS = [
 export const headers: Header[] = [
   {
     type: '/',
-    title: 'Naturopathe spécialisée thyroïde, Hashimoto et hypothyroïdie | Céline Chrabie',
+    title: 'Naturopathe thyroïde et Hashimoto | Céline Chrabie',
     name: 'Accueil',
     imagePath: CELINE_IMAGE,
     imageAlt: 'Céline Chrabie, naturopathe spécialisée dans les troubles de la thyroïde à Nantes et Blain',
     description:
-      'Céline Chrabie, naturopathe spécialisée dans les troubles de la thyroïde, accompagne les personnes concernées par l’hypothyroïdie et la maladie de Hashimoto à Blain, Nantes et en visioconférence.',
+      'Céline Chrabie, naturopathe spécialisée thyroïde, vous accompagne face à l’hypothyroïdie et à la maladie de Hashimoto à Blain, Nantes et en visio.',
     canonical: `${BASE_URL}/`,
     enabled: true,
     clazz: 'home'
   },
   {
     type: '/cabinets/blain',
-    title: 'Naturopathe spécialisée dans la thyroïde à Blain (44) | Céline Chrabie',
+    title: 'Naturopathe thyroïde à Blain (44) | Céline Chrabie',
     name: 'Naturopathe à Blain',
     imagePath: CELINE_IMAGE,
     imageAlt: 'Céline Chrabie, naturopathe spécialisée dans les troubles de la thyroïde à Blain',
@@ -72,7 +75,7 @@ export const headers: Header[] = [
   },
   {
     type: '/cabinets/nantes',
-    title: 'Naturopathe spécialisée dans la thyroïde à Nantes | Céline Chrabie',
+    title: 'Naturopathe thyroïde à Nantes | Céline Chrabie',
     name: 'Naturopathe à Nantes',
     imagePath: CELINE_IMAGE,
     imageAlt: 'Céline Chrabie, naturopathe spécialisée dans les troubles de la thyroïde à Nantes',
@@ -120,14 +123,14 @@ export const headers: Header[] = [
     imagePath: DEFAULT_IMAGE,
     imageAlt: 'Consultation de naturopathie en visioconférence avec Céline Chrabie',
     description:
-      'Consultez Céline Chrabie en visioconférence pour un accompagnement en naturopathie autour de la thyroïde, de l’hypothyroïdie et de la maladie de Hashimoto, où que vous soyez en France.',
+      'Consultation de naturopathie en visio avec Céline Chrabie : accompagnement thyroïde, hypothyroïdie et Hashimoto, où que vous soyez dans le monde.',
     canonical: `${BASE_URL}/cabinets/visio`,
     enabled: false,
     clazz: 'visio'
   },
   {
     type: '/a-propos',
-    title: 'À propos | Naturopathe spécialisée thyroïde',
+    title: 'À propos : naturopathe spécialisée thyroïde | Céline Chrabie',
     name: 'À propos',
     imagePath: DEFAULT_IMAGE,
     imageAlt: 'Céline Chrabie, naturopathe spécialisée dans les troubles de la thyroïde',
@@ -138,16 +141,29 @@ export const headers: Header[] = [
     clazz: 'a-propos'
   },
   {
+    type: '/reflexologie',
+    title: 'Réflexologie plantaire thaï à Nantes | Céline Chrabie',
+    name: 'Réflexologie',
+    imagePath: `${BASE_URL}/assets/img/reflexo.jpg`,
+    imageAlt: 'Séance de réflexologie plantaire thaïlandaise à Nantes avec stimulation au bâtonnet en bois',
+    description:
+      'Réflexologie plantaire thaïlandaise à Nantes avec Céline Chrabie : une heure de massage des pieds, pressions profondes et stimulation des zones réflexes.',
+    canonical: `${BASE_URL}/reflexologie`,
+    enabled: true,
+    clazz: 'reflexologie'
+  },
+  {
     type: '/hypothyroidie',
     title: 'Hypothyroïdie : accompagnement en naturopathie | Céline Chrabie',
     name: 'Hypothyroïdie',
     imagePath: DEFAULT_IMAGE,
     imageAlt: 'Accompagnement en naturopathie autour de l’hypothyroïdie',
     description:
-      'Découvrez un accompagnement en naturopathie autour de l’hypothyroïdie : alimentation, hygiène de vie, apports nutritionnels et conseils personnalisés, en complément du suivi médical.',
+      'Hypothyroïdie : un accompagnement en naturopathie sur l’alimentation, l’hygiène de vie et les apports nutritionnels, en complément du suivi médical.',
     canonical: `${BASE_URL}/hypothyroidie`,
     enabled: true,
-    clazz: 'hypothyroidie'
+    clazz: 'hypothyroidie',
+    seo: { structuredData: { type: 'FAQPage', faq: HYPOTHYROIDIE_FAQ } }
   },
 
   {
@@ -157,10 +173,11 @@ export const headers: Header[] = [
     imagePath: DEFAULT_IMAGE,
     imageAlt: 'Accompagnement en naturopathie autour de la maladie de Hashimoto',
     description:
-      'Découvrez l’approche de Céline Chrabie autour de la maladie de Hashimoto : alimentation, hygiène de vie et accompagnement personnalisé, en complément du suivi médical.',
+      'Maladie de Hashimoto : alimentation, hygiène de vie et accompagnement personnalisé en naturopathie avec Céline Chrabie, en complément du suivi médical.',
     canonical: `${BASE_URL}/hashimoto`,
     enabled: true,
-    clazz: 'hashimoto'
+    clazz: 'hashimoto',
+    seo: { structuredData: { type: 'FAQPage', faq: HASHIMOTO_FAQ } }
   },
   {
     type: 'https://calendly.com/chrabieceline',
@@ -175,7 +192,7 @@ export const headers: Header[] = [
   },
   {
     type: '/contact',
-    title: 'Contact | Naturopathe spécialisée thyroïde',
+    title: 'Contact naturopathe thyroïde | Céline Chrabie',
     name: 'Contact',
     imagePath: DEFAULT_IMAGE,
     imageAlt: 'Contacter Céline Chrabie, naturopathe',
@@ -198,8 +215,20 @@ export const headers: Header[] = [
     clazz: 'tarifs'
   },
   {
+    type: '/blog',
+    title: 'Blog thyroïde, Hashimoto et hypothyroïdie | Céline Chrabie',
+    name: 'Blog',
+    imagePath: DEFAULT_IMAGE,
+    imageAlt: 'Blog Bien avec sa thyroïde : articles de naturopathie sur la thyroïde',
+    description:
+      'Conseils de naturopathe pour mieux vivre avec l’hypothyroïdie et la maladie de Hashimoto : alimentation, hygiène de vie et repères du quotidien.',
+    canonical: `${BASE_URL}/blog`,
+    enabled: false,
+    clazz: 'blog'
+  },
+  {
     type: '/e-books',
-    title: 'E-books sur la thyroïde, Hashimoto et l’hypothyroïdie',
+    title: 'E-books thyroïde, Hashimoto et hypothyroïdie | Céline Chrabie',
     name: 'E-books',
     imagePath: DEFAULT_IMAGE,
     imageAlt: 'E-books sur la thyroïde',
@@ -209,64 +238,36 @@ export const headers: Header[] = [
     enabled: true,
     clazz: 'e-books'
   },
-  {
-    type: '/e-books/hashimoto-comment-dompter-la-maladie',
-    title: 'Hashimoto : Comment dompter la maladie | E-book',
-    name: 'E-books',
-    imagePath: DEFAULT_IMAGE,
-    imageAlt: 'E-book sur la maladie de Hashimoto',
-    description:
-      'Un guide pratique pour mieux comprendre la maladie de Hashimoto et explorer des pistes autour de l’alimentation et de l’hygiène de vie.',
-    canonical: `${BASE_URL}/e-books/hashimoto-comment-dompter-la-maladie`,
-    enabled: false,
-    clazz: 'hashimoto-comment-dompter-la-maladie'
-  },
-  {
-    type: '/e-books/prendre-soin-de-sa-thyroide',
-    title: 'Prendre soin de sa thyroïde | E-book',
-    name: 'E-books',
-    imagePath: DEFAULT_IMAGE,
-    imageAlt: 'E-book Prendre soin de sa thyroïde',
-    description:
-      'Découvrez les bases pour mieux comprendre votre thyroïde et explorer des pistes autour de l’alimentation et de l’hygiène de vie.',
-    canonical: `${BASE_URL}/e-books/prendre-soin-de-sa-thyroide`,
-    enabled: false,
-    clazz: 'prendre-soin-de-sa-thyroide'
-  },
-  {
-    type: '/e-books/hashimoto-15-jours-de-menu-pour-chouchouter-ta-thyroide',
-    title: '15 jours de menus pour Hashimoto | E-book',
-    name: 'E-books',
-    imagePath: DEFAULT_IMAGE,
-    imageAlt: 'E-book 15 jours de menus pour Hashimoto',
-    description:
-      '15 jours de menus, listes de courses et recettes pour vous aider à organiser votre alimentation au quotidien.',
-    canonical: `${BASE_URL}/e-books/hashimoto-15-jours-de-menu-pour-chouchouter-ta-thyroide`,
-    enabled: false,
-    clazz: 'ebook-menu'
-  },
-
-  {
-    type: '/e-books/50-recettes-fraicheur',
-    title: '50 recettes fraîcheur | E-book',
-    name: 'E-books',
-    imagePath: DEFAULT_IMAGE,
-    imageAlt: 'E-book 50 recettes fraîcheur',
-    description:
-      '50 recettes fraîches, simples et gourmandes pour varier vos repas au quotidien.',
-    canonical: `${BASE_URL}/e-books/50-recettes-fraicheur`,
-    enabled: false,
-    clazz: '50-recettes'
-  },
+  // Fiches e-book : générées depuis src/app/e-books/e-books.data.json.
+  ...EBOOKS.map(
+    (ebook): Header => ({
+      type: `/e-books/${ebook.slug}`,
+      title: ebook.seo.title,
+      name: 'E-books',
+      imagePath: `${BASE_URL}/assets/${ebook.card.image}`,
+      imageAlt: ebook.seo.imageAlt,
+      description: ebook.seo.description,
+      canonical: `${BASE_URL}/e-books/${ebook.slug}`,
+      enabled: false,
+      clazz: `ebook-${ebook.slug}`,
+      seo: {
+        structuredData: {
+          type: 'Product',
+          name: ebook.title,
+          offer: { price: priceAmount(ebook), priceCurrency: 'EUR' },
+        },
+      },
+    })
+  ),
 
   {
     type: '/mentions-legales',
-    title: 'Mentions légales',
+    title: 'Mentions légales | Bien avec sa thyroïde',
     name: 'Mentions légales',
     imagePath: DEFAULT_IMAGE,
     imageAlt: 'Bien avec sa thyroïde',
     description:
-      'Consultez les mentions légales du site Bien avec sa thyroïde édité par Céline Chrabie.',
+      'Consultez les mentions légales du site Bien avec sa thyroïde, édité par Céline Chrabie, naturopathe spécialisée thyroïde à Blain, Nantes et en visio.',
     canonical: `${BASE_URL}/mentions-legales`,
     enabled: false,
     clazz: 'mentions-legales'
@@ -274,12 +275,12 @@ export const headers: Header[] = [
 
   {
     type: '/politique-de-confidentialite',
-    title: 'Politique de confidentialité',
+    title: 'Politique de confidentialité | Bien avec sa thyroïde',
     name: 'Politique de confidentialité',
     imagePath: DEFAULT_IMAGE,
     imageAlt: 'Bien avec sa thyroïde',
     description:
-      'Découvrez comment vos données personnelles sont collectées, utilisées et protégées conformément au RGPD.',
+      'Découvrez comment le site Bien avec sa thyroïde collecte, utilise et protège vos données personnelles, et comment exercer vos droits selon le RGPD.',
     canonical: `${BASE_URL}/politique-de-confidentialite`,
     enabled: false,
     clazz: 'politique-de-confidentialite'
@@ -287,7 +288,7 @@ export const headers: Header[] = [
 
   {
     type: '/accessibilite',
-    title: 'Déclaration d’accessibilité',
+    title: 'Déclaration d’accessibilité | Bien avec sa thyroïde',
     name: 'Accessibilité',
     imagePath: DEFAULT_IMAGE,
     imageAlt: 'Bien avec sa thyroïde',

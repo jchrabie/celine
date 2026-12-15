@@ -1,0 +1,97 @@
+<form class="request-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <p class="mt-0 text-sm text-gray-700">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+
+  <div class="form-group">
+    <label for="ebook-fullname">Votre nom et prénom *</label>
+    <input
+      id="ebook-fullname"
+      type="text"
+      formControlName="fullname"
+      autocomplete="name"
+      required
+      [attr.aria-invalid]="showError('fullname')"
+      [attr.aria-describedby]="showError('fullname') ? 'ebook-fullname-error' : null"
+    />
+    @if (showError('fullname')) {
+      <p class="field-error" id="ebook-fullname-error">Ce champ est obligatoire.</p>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="ebook-email">Votre adresse e-mail *</label>
+    <input
+      id="ebook-email"
+      type="email"
+      formControlName="email"
+      autocomplete="email"
+      required
+      [attr.aria-invalid]="showError('email')"
+      [attr.aria-describedby]="showError('email') ? 'ebook-email-error' : null"
+    />
+    @if (showError('email', 'required')) {
+      <p class="field-error" id="ebook-email-error">Ce champ est obligatoire.</p>
+    } @else if (showError('email', 'email')) {
+      <p class="field-error" id="ebook-email-error">
+        Le format de l'adresse e-mail est incorrect (exemple : nom&#64;domaine.fr).
+      </p>
+    }
+  </div>
+
+  <div class="form-group">
+    <div class="flex items-start gap-2">
+      <input
+        id="ebook-consent"
+        type="checkbox"
+        formControlName="consent"
+        required
+        class="mt-1 shrink-0"
+        [attr.aria-invalid]="showError('consent')"
+        [attr.aria-describedby]="showError('consent') ? 'ebook-consent-help ebook-consent-error' : 'ebook-consent-help'"
+      />
+      <label class="!font-normal !mb-0" for="ebook-consent">
+        J'accepte que mes données soient utilisées pour m'envoyer l'e-book « {{ ebookTitle() }} ». *
+      </label>
+    </div>
+    <p class="text-sm text-gray-700 mt-2" id="ebook-consent-help">
+      Aucun autre traitement ne sera effectué avec vos informations. Pour en savoir plus, consultez la
+      <a routerLink="/politique-de-confidentialite" class="font-semibold text-primary underline">politique de confidentialité</a>.
+    </p>
+    @if (showError('consent')) {
+      <p class="field-error" id="ebook-consent-error">Vous devez accepter pour recevoir l'e-book.</p>
+    }
+  </div>
+
+  <div class="form-group">
+    <re-captcha
+      (errored)="resolved(false)"
+      (resolved)="resolved(true)"
+      formControlName="recaptcha"
+      siteKey="6LcolXYkAAAAAPb52Bxl9xTNvYpS5jQqRnKOODK4"
+    ></re-captcha>
+    @if (showError('recaptcha')) {
+      <p class="field-error" id="ebook-recaptcha-error">Veuillez cocher la case « Je ne suis pas un robot ».</p>
+    }
+  </div>
+
+  <button type="submit" class="big" [disabled]="status() === 'sending'">
+    {{ status() === 'sending' ? 'Envoi en cours…' : 'Recevoir l\'e-book' }}
+  </button>
+
+  <div role="status" aria-live="polite" class="mt-4">
+    @if (status() === 'success') {
+      <p class="form-message form-message--success">
+        Merci ! Votre e-book vous sera envoyé par e-mail dans les plus brefs délais.
+      </p>
+    }
+    @if (status() === 'error') {
+      <p class="form-message form-message--error">
+        Votre demande n'a pas pu être envoyée. Merci de réessayer ou de me contacter directement.
+      </p>
+    }
+    @if (submitted() && form.invalid && status() !== 'sending') {
+      <p class="form-message form-message--error">
+        Le formulaire contient des erreurs : merci de corriger les champs signalés.
+      </p>
+    }
+  </div>
+</form>

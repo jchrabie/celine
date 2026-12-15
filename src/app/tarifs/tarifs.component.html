@@ -14,49 +14,82 @@
 
   <div class="flex md:justify-center md:flex-row flex-col justify-between gap-12 items-center md:items-stretch flex-wrap">
     <app-mini-card title="1ère Consultation" imageSrc="img/1er consulte.png">
-  <span class="text-3xl font-black flex justify-center items-center mb-3 w-full">
-    80€
-  </span>
+      <span class="text-3xl font-black flex justify-center items-center mb-3 w-full">
+        80€
+      </span>
+          <ul class="min-h-[10rem] list-disc list-inside flex flex-col gap-2 marker:text-primary">
+        <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
+          <mat-icon class="text-secondary">check</mat-icon>
+          Une consultation personnalisée d'1h30 pour faire le point sur votre situation.
+        </li>
+
+        <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
+          <mat-icon class="text-secondary">check</mat-icon>
+          Des conseils concrets en alimentation et en hygiène de vie adaptés à vos besoins.
+        </li>
+
+        <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
+          <mat-icon class="text-secondary">check</mat-icon>
+          Un compte rendu détaillé avec un plan d'action clair et personnalisé.
+        </li>
+      </ul>
+    </app-mini-card>
+
+    <app-mini-card title="Consultation de suivi" imageSrc="img/suivi.png">
+      <span class="text-3xl font-black flex justify-center items-center mb-3 w-full">
+        70€
+      </span>
+          <ul class="min-h-[10rem] list-disc list-inside flex flex-col gap-2 marker:text-primary">
+        <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
+          <mat-icon class="text-secondary">check</mat-icon>
+          Un échange pour faire le point sur vos progrès et vos difficultés.
+        </li>
+
+        <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
+          <mat-icon class="text-secondary">check</mat-icon>
+          Des ajustements personnalisés selon l'évolution de vos besoins et de vos objectifs.
+        </li>
+
+        <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
+          <mat-icon class="text-secondary">check</mat-icon>
+          De nouveaux conseils pour poursuivre vos progrès sereinement.
+        </li>
+      </ul>
+    </app-mini-card>
+
+    <app-mini-card title="Réflexologie plantaire" imageSrc="img/reflexo-logo.png">
+      <span class="text-3xl font-black flex justify-center items-center mb-3 w-full">
+        60€
+      </span>
+
       <ul class="min-h-[10rem] list-disc list-inside flex flex-col gap-2 marker:text-primary">
-    <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-      <mat-icon class="text-secondary">check</mat-icon>
-      Une consultation personnalisée d'1h30 pour faire le point sur votre situation.
-    </li>
+        <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
+          <mat-icon class="text-secondary">check</mat-icon>
+          Un soin des pieds jusqu'aux genoux associant pressions profondes, lissages enveloppants et stimulation des zones réflexes avec un bâtonnet traditionnel en bois.
+        </li>
 
-    <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-      <mat-icon class="text-secondary">check</mat-icon>
-      Des conseils concrets en alimentation et en hygiène de vie adaptés à vos besoins.
-    </li>
+        <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
+          <mat-icon class="text-secondary">check</mat-icon>
+          Libère les tensions, stimule la circulation sanguine et favorise la détente profonde.
+        </li>
 
-    <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-      <mat-icon class="text-secondary">check</mat-icon>
-      Un compte rendu détaillé avec un plan d'action clair et personnalisé.
-    </li>
-  </ul>
-</app-mini-card>
-
-<app-mini-card title="Consultation de suivi" imageSrc="img/suivi.png">
-  <span class="text-3xl font-black flex justify-center items-center mb-3 w-full">
-    70€
-  </span>
-      <ul class="min-h-[10rem] list-disc list-inside flex flex-col gap-2 marker:text-primary">
-    <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-      <mat-icon class="text-secondary">check</mat-icon>
-      Un échange pour faire le point sur vos progrès et vos difficultés.
-    </li>
-
-    <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-      <mat-icon class="text-secondary">check</mat-icon>
-      Des ajustements personnalisés selon l'évolution de vos besoins et de vos objectifs.
-    </li>
-
-    <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-      <mat-icon class="text-secondary">check</mat-icon>
-      De nouveaux conseils pour poursuivre vos progrès sereinement.
-    </li>
-  </ul>
-</app-mini-card>
+        <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
+          <mat-icon class="text-secondary">check</mat-icon>
+          Contribue à réduire le stress et à améliorer la qualité du sommeil.
+        </li>
+      </ul>
+    </app-mini-card>
   </div>
+
+  <p class="w-4/5 max-w-3xl mx-auto mt-12 text-center">
+    Les consultations de naturopathie ont lieu au
+    <a routerLink="/cabinets/nantes" class="font-semibold text-primary underline">cabinet de Nantes</a>,
+    au <a routerLink="/cabinets/blain" class="font-semibold text-primary underline">cabinet de Blain</a>
+    ou <a routerLink="/cabinets/visio" class="font-semibold text-primary underline">en visioconférence</a>,
+    <strong>au même tarif</strong>. La
+    <a routerLink="/reflexologie" class="font-semibold text-primary underline">réflexologie plantaire thaï</a>
+    est proposée au cabinet de Nantes.
+  </p>
 </section>
 <section class="light-section">
   <div class="w-4/5 mx-auto mb-10 pt-10">
@@ -75,7 +108,7 @@
           120€
         </span>
 
-        <span class="mt-2 rounded-full bg-secondary/15 text-secondary px-3 py-1 text-xs font-semibold uppercase tracking-wide">
+        <span class="mt-2 rounded-full bg-secondary/15 text-secondary-darker px-3 py-1 text-xs font-semibold uppercase tracking-wide">
           Économisez 10€
         </span>
       </div>
@@ -108,7 +141,7 @@
           200€
         </span>
 
-        <span class="mt-2 rounded-full bg-secondary/15 text-secondary px-3 py-1 text-xs font-semibold uppercase tracking-wide">
+        <span class="mt-2 rounded-full bg-secondary/15 text-secondary-darker px-3 py-1 text-xs font-semibold uppercase tracking-wide">
           Économisez 20€
         </span>
       </div>
@@ -141,7 +174,7 @@
           250€
         </span>
 
-        <span class="mt-2 rounded-full bg-secondary/15 text-secondary px-3 py-1 text-xs font-semibold uppercase tracking-wide">
+        <span class="mt-2 rounded-full bg-secondary/15 text-secondary-darker px-3 py-1 text-xs font-semibold uppercase tracking-wide">
           Économisez 30€
         </span>
       </div>
@@ -164,4 +197,162 @@
       </ul>
     </app-mini-card>
   </div>
+
+  <div class="w-4/5 max-w-3xl mx-auto">
+    <div class="soft-box">
+      <h3>Comment choisir votre formule ?</h3>
+      <ul class="check-list md:!grid-cols-1">
+        <li>
+          <mat-icon aria-hidden="true">check</mat-icon>
+          <span><strong>Chrysalide</strong> : pour démarrer avec une première consultation
+          et l'ensemble de mes e-books pour avancer à votre rythme.</span>
+        </li>
+        <li>
+          <mat-icon aria-hidden="true">check</mat-icon>
+          <span><strong>Métamorphose</strong> : pour être accompagné(e) sur 4 mois, avec trois consultations
+          qui ajustent les conseils à votre évolution.</span>
+        </li>
+        <li>
+          <mat-icon aria-hidden="true">check</mat-icon>
+          <span><strong>Envol du papillon</strong> : le même accompagnement sur 4 mois que la
+          formule Métamorphose, avec en plus tous mes e-books.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="white-section pt-10">
+  <article class="w-4/5 mx-auto">
+    <h2 class="light-h2">
+      <span class="strong">Bon à savoir</span>
+    </h2>
+
+    <ul class="card-grid">
+      <li class="card">
+        <mat-icon aria-hidden="true">schedule</mat-icon>
+        <div>
+          <h3 class="h4 m-0">Durée des séances</h3>
+          <p>
+            Première consultation : 1 h 30. Consultation de suivi : 1 h 30.
+            Réflexologie plantaire : 1 h.
+          </p>
+        </div>
+      </li>
+      <li class="card">
+        <mat-icon aria-hidden="true">videocam</mat-icon>
+        <div>
+          <h3 class="h4 m-0">Cabinet ou visio</h3>
+          <p>
+            Les consultations de naturopathie sont au même tarif à Nantes, à Blain
+            et en visioconférence.
+          </p>
+        </div>
+      </li>
+      <li class="card">
+        <mat-icon aria-hidden="true">payments</mat-icon>
+        <div>
+          <h3 class="h4 m-0">Moyens de paiement</h3>
+          <p>Carte bancaire, espèces, chèque ou virement.</p>
+        </div>
+      </li>
+      <li class="card">
+        <mat-icon aria-hidden="true">receipt_long</mat-icon>
+        <div>
+          <h3 class="h4 m-0">Mutuelle et facture</h3>
+          <p>
+            Certaines mutuelles prennent en charge les séances de naturopathie, selon
+            votre contrat. Une facture vous est remise à chaque séance.
+          </p>
+        </div>
+      </li>
+      <li class="card">
+        <mat-icon aria-hidden="true">event_busy</mat-icon>
+        <div>
+          <h3 class="h4 m-0">Annulation</h3>
+          <p>
+            Pour annuler ou déplacer un rendez-vous, merci de me prévenir au moins
+            une semaine à l'avance.
+          </p>
+        </div>
+      </li>
+      <li class="card">
+        <mat-icon aria-hidden="true">health_and_safety</mat-icon>
+        <div>
+          <h3 class="h4 m-0">En complément du suivi médical</h3>
+          <p>
+            La naturopathie ne remplace ni un diagnostic, ni un traitement prescrit
+            par votre médecin.
+          </p>
+        </div>
+      </li>
+    </ul>
+  </article>
+</section>
+
+<section class="light-section pt-10">
+  <article class="w-4/5 mx-auto">
+    <h2 class="light-h2">
+      <span class="strong">Questions fréquentes</span>
+    </h2>
+
+    <div class="faq">
+      <details>
+        <summary>Quelle formule choisir pour commencer ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
+        <p>
+          Si vous souhaitez d'abord faire le point sur votre situation, la première
+          consultation seule ou la formule Chrysalide sont un bon point de départ.
+          Pour un accompagnement dans la durée, les formules Métamorphose et Envol du
+          papillon incluent un suivi sur 4 mois.
+        </p>
+      </details>
+
+      <details>
+        <summary>Quelle différence entre les formules Métamorphose et Envol du papillon ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
+        <p>
+          Les deux formules comprennent le même accompagnement sur 4 mois. La formule
+          Envol du papillon inclut en plus l'accès à tous mes
+          <a routerLink="/e-books" class="font-semibold text-primary underline">e-books</a>.
+        </p>
+      </details>
+
+      <details>
+        <summary>La consultation en visio est-elle au même tarif ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
+        <p>
+          Oui. Les consultations en visioconférence ont le même tarif et la même durée
+          qu'au cabinet.
+          <a routerLink="/cabinets/visio" class="font-semibold text-primary underline">Découvrir la consultation en visio</a>
+        </p>
+      </details>
+
+      <details>
+        <summary>Les séances sont-elles remboursées par la mutuelle ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
+        <p>
+          La naturopathie n'est pas prise en charge par l'Assurance maladie, mais
+          certaines mutuelles remboursent tout ou partie des séances selon votre
+          contrat. Renseignez-vous auprès de votre mutuelle : une facture vous est
+          remise à chaque séance.
+        </p>
+      </details>
+    </div>
+
+    <div class="cta-card">
+      <h2 class="h3">Prête ou prêt à commencer votre accompagnement ?</h2>
+
+      <p>
+        Réservez votre première consultation à Nantes, à Blain ou en visio.
+        Une question avant de vous lancer ?
+        <a routerLink="/contact" class="font-semibold text-primary underline">Contactez-moi</a>.
+      </p>
+
+      <a
+        class="button big inline-block mt-4"
+        href="https://calendly.com/chrabieceline"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Prendre rendez-vous<span class="sr-only"> (nouvelle fenêtre)</span>
+      </a>
+    </div>
+  </article>
 </section>

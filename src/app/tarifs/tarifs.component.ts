@@ -4,6 +4,7 @@ import { LayoutService } from "../shared/services/layout.service";
 import { Title } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
 import { MiniCardComponent } from '../shared/components';
 import { LayoutComponent } from '../shared/layout';
 
@@ -14,7 +15,8 @@ import { LayoutComponent } from '../shared/layout';
     CommonModule,
     LayoutComponent,
     MatIconModule,
-    MiniCardComponent
+    MiniCardComponent,
+    RouterLink
   ]
 })
 export class TarifsComponent extends AbstractLayoutComponent implements AfterContentChecked {
@@ -22,7 +24,7 @@ export class TarifsComponent extends AbstractLayoutComponent implements AfterCon
 
   ngAfterContentChecked() {
     this.#layoutService.updateConfig({
-      title: 'Tarifs',
+      title: 'Tarifs des consultations de <strong>naturopathie</strong>',
       backgroundImage: 'plage.webp',
       body: this.bodyLayout,
       subtitle: this.subtitleLayout,

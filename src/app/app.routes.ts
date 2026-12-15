@@ -1,3 +1,4 @@
+import { EBOOKS } from './e-books/e-books.data';
 import { Routes } from '@angular/router';
 import { articleResolver } from './articles.resolver';
 
@@ -84,42 +85,16 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./e-books/e-books.component').then(m => m.EBooksComponent),
       },
-      {
-        path: 'prendre-soin-de-sa-thyroide',
+      // Une fiche par e-book, générée depuis e-books.data.json.
+      ...EBOOKS.map(ebook => ({
+        path: ebook.slug,
         data: {
-          breadcrumb: 'Prendre soin de sa thyroïde',
+          breadcrumb: ebook.breadcrumb,
+          ebook: ebook.slug,
         },
         loadComponent: () =>
-          import('./e-books/prendre-soin-de-sa-thyroide/prendre-soin-de-sa-thyroide.component')
-            .then(m => m.PrendreSoinDeSaThyroideComponent),
-      },
-      {
-        path: 'hashimoto-comment-dompter-la-maladie',
-        data: {
-          breadcrumb: 'Hashimoto : comment dompter la maladie',
-        },
-        loadComponent: () =>
-          import('./e-books/comment-dompter-sa-maladie/comment-dompte-sa-maladie.component')
-            .then(m => m.CommentDompteSaMaladieComponent),
-      },
-      {
-        path: 'hashimoto-15-jours-de-menu-pour-chouchouter-ta-thyroide',
-        data: {
-          breadcrumb: '15 jours de menus',
-        },
-        loadComponent: () =>
-          import('./e-books/e-book-menu/e-book-menu.component')
-            .then(m => m.EBookMenuComponent),
-      },
-      {
-        path: '50-recettes-fraicheur',
-        data: {
-          breadcrumb: '50 Recettes Fraîcheur',
-        },
-        loadComponent: () =>
-          import('./e-books/recette-fraicheur/recette-fraicheur.component')
-            .then(m => m.RecetteFraicheurComponent),
-      },
+          import('./e-books/e-book-page/e-book-page.component').then(m => m.EBookPageComponent),
+      })),
     ],
   },
   {
@@ -148,6 +123,15 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./accessibilite/accessibilite.component')
         .then(m => m.AccessibiliteComponent),
+  },
+  {
+    path: 'reflexologie',
+    data: {
+      breadcrumb: 'Réflexologie plantaire thaïlandaise',
+    },
+    loadChildren: () =>
+      import('./reflexologie-plantaire-thai/reflexologie-plantaire-thai.module')
+        .then(m => m.ReflexologiePlantaireThaiModule),
   },
   {
     path: 'cabinets',

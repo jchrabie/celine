@@ -1,0 +1,369 @@
+[
+  {
+    "slug": "prendre-soin-de-sa-thyroide",
+    "title": "Prendre soin de sa thyroïde",
+    "breadcrumb": "Prendre soin de sa thyroïde",
+    "price": "Gratuit",
+    "free": true,
+    "seo": {
+      "title": "Prendre soin de sa thyroïde, e-book gratuit | Céline Chrabie",
+      "description": "Recevez gratuitement mon e-book pour mieux comprendre votre thyroïde : son rôle, les signes d'hypothyroïdie, les analyses à demander et 6 recettes.",
+      "imageAlt": "E-book Prendre soin de sa thyroïde"
+    },
+    "card": {
+      "image": "e-book/1-thumb.webp",
+      "features": [
+        "À quoi sert la thyroïde ?",
+        "Les signes qui peuvent évoquer une hypothyroïdie.",
+        "Les analyses à demander à votre médecin.",
+        "Les 5 aliments à ne pas rater.",
+        "6 recettes spéciales hypothyroïdie."
+      ],
+      "cta": "Recevoir l'e-book gratuit"
+    },
+    "intro": [
+      "Je suis Céline, naturopathe spécialisée dans les troubles de la thyroïde. À travers ces quelques pages, je vous invite à faire connaissance avec cette petite glande en forme de papillon.",
+      "Que vous viviez avec un dysfonctionnement thyroïdien ou que vous souhaitiez simplement prendre soin de votre santé, cet e-book est fait pour <strong>vous</strong>."
+    ],
+    "sections": [
+      {
+        "heading": "Vous y trouverez :",
+        "items": [
+          "À quoi sert la thyroïde.",
+          "Les signes qui peuvent évoquer une hypothyroïdie.",
+          "Les analyses à demander à votre médecin.",
+          "Les 5 aliments à ne pas rater.",
+          "6 recettes pensées pour l'hypothyroïdie."
+        ]
+      }
+    ],
+    "outro": [],
+    "facts": [],
+    "gallery": [
+      {
+        "id": "1",
+        "src": "/assets/e-book/1.webp",
+        "width": 540,
+        "height": 540,
+        "thumbnailSrc": "/assets/e-book/1-thumb.webp",
+        "alt": "Couverture du e-book"
+      },
+      {
+        "id": "2",
+        "src": "/assets/e-book/2.webp",
+        "width": 540,
+        "height": 540,
+        "thumbnailSrc": "/assets/e-book/2-thumb.webp",
+        "alt": "Êtes-vous en hypothyroïdie ?"
+      },
+      {
+        "id": "3",
+        "src": "/assets/e-book/3.webp",
+        "width": 540,
+        "height": 540,
+        "thumbnailSrc": "/assets/e-book/3-thumb.webp",
+        "alt": "Focus sur l'iode"
+      },
+      {
+        "id": "4",
+        "src": "/assets/e-book/4.webp",
+        "width": 540,
+        "height": 540,
+        "thumbnailSrc": "/assets/e-book/4-thumb.webp",
+        "alt": "Quelques recettes sucrées"
+      }
+    ],
+    "purchase": {
+      "type": "form"
+    }
+  },
+  {
+    "slug": "hashimoto-comment-dompter-la-maladie",
+    "title": "Hashimoto - Comment dompter la maladie",
+    "breadcrumb": "Hashimoto : comment dompter la maladie",
+    "price": "29,90 €",
+    "free": false,
+    "seo": {
+      "title": "E-book Hashimoto : dompter la maladie | Céline Chrabie",
+      "description": "Un guide pratique pour mieux comprendre la maladie de Hashimoto et explorer des pistes autour de l’alimentation et de l’hygiène de vie.",
+      "imageAlt": "E-book sur la maladie de Hashimoto"
+    },
+    "card": {
+      "image": "e-book/ebook1-square.webp",
+      "features": [
+        "Des repères pour équilibrer votre assiette.",
+        "Les aliments à privilégier et ceux à limiter.",
+        "L'astuce indispensable pour améliorer votre bien-être au quotidien.",
+        "Un questionnaire pour faire le point sur votre confort digestif."
+      ],
+      "cta": "Découvrir l'e-book"
+    },
+    "intro": [
+      "Un guide alimentaire pour mieux vivre au quotidien avec la maladie de <strong>Hashimoto</strong>."
+    ],
+    "sections": [
+      {
+        "heading": "Vous y trouverez :",
+        "items": [
+          "Des repères pour <strong>équilibrer votre assiette</strong>.",
+          "<strong>Les aliments</strong> à privilégier et ceux à limiter.",
+          "<strong>Des recettes gourmandes</strong> et faciles à réaliser.",
+          "<strong>L'astuce indispensable</strong> pour prendre soin de <strong>votre bien-être</strong> au quotidien.",
+          "Un questionnaire pour faire le point sur votre <strong>confort digestif</strong>."
+        ]
+      },
+      {
+        "heading": "En bonus :",
+        "items": [
+          "Un point sur <strong>les compléments alimentaires</strong> souvent évoqués pour la thyroïde, à valider avec un professionnel de santé."
+        ]
+      },
+      {
+        "heading": "Cet e-book peut vous accompagner si vous souhaitez :",
+        "items": [
+          "Prendre soin de votre <strong>bien-être</strong>.",
+          "Soutenir votre <strong>digestion</strong>.",
+          "Retrouver de l'<strong>énergie</strong> au quotidien.",
+          "Prendre soin de votre <strong>sommeil</strong>.",
+          "Mieux comprendre le lien entre alimentation et <strong>poids</strong>.",
+          "Ou tout simplement… <strong>prendre soin de votre corps</strong>."
+        ]
+      }
+    ],
+    "outro": [],
+    "facts": [],
+    "gallery": [
+      {
+        "id": "1",
+        "src": "/assets/e-book/page-1.webp",
+        "width": 960,
+        "height": 1358,
+        "thumbnailSrc": "/assets/e-book/page-1-thumb.webp",
+        "alt": "Couverture du e-book"
+      },
+      {
+        "id": "2",
+        "src": "/assets/e-book/page-2.webp",
+        "width": 564,
+        "height": 796,
+        "thumbnailSrc": "/assets/e-book/page-2-thumb.webp",
+        "alt": "Présentation des recettes simples et faciles à réaliser"
+      },
+      {
+        "id": "3",
+        "src": "/assets/e-book/page-3.webp",
+        "width": 563,
+        "height": 801,
+        "thumbnailSrc": "/assets/e-book/page-3-thumb.webp",
+        "alt": "Sommaire"
+      },
+      {
+        "id": "4",
+        "src": "/assets/e-book/page-4.webp",
+        "width": 562,
+        "height": 799,
+        "thumbnailSrc": "/assets/e-book/page-4-thumb.webp",
+        "alt": "Comment bien choisir ses sources de protéines"
+      },
+      {
+        "id": "5",
+        "src": "/assets/e-book/page-5.webp",
+        "width": 566,
+        "height": 802,
+        "thumbnailSrc": "/assets/e-book/page-5-thumb.webp",
+        "alt": "Les indispensables"
+      },
+      {
+        "id": "6",
+        "src": "/assets/e-book/page-6.webp",
+        "width": 561,
+        "height": 797,
+        "thumbnailSrc": "/assets/e-book/page-6-thumb.webp",
+        "alt": "Recette : glace façon Snickers"
+      }
+    ],
+    "purchase": {
+      "type": "payfacile",
+      "url": "https://www.payfacile.com/celine-naturopathe/si/le-guide-alimentaire"
+    }
+  },
+  {
+    "slug": "hashimoto-15-jours-de-menu-pour-chouchouter-ta-thyroide",
+    "title": "Hashimoto - 15 jours de menu pour chouchouter ta thyroïde",
+    "breadcrumb": "15 jours de menus",
+    "price": "14,90 €",
+    "free": false,
+    "seo": {
+      "title": "15 jours de menus Hashimoto (e-book) | Céline Chrabie",
+      "description": "15 jours de menus adaptés à Hashimoto, avec listes de courses et recettes simples, pour organiser votre alimentation au quotidien plus sereinement.",
+      "imageAlt": "E-book 15 jours de menus pour Hashimoto"
+    },
+    "card": {
+      "image": "e-book/ebook2-square.webp",
+      "features": [
+        "Un programme de menus sur 15 jours.",
+        "Des recettes rapides, saines et gourmandes.",
+        "La liste de courses prête à l'emploi.",
+        "Le top 5 des aliments à avoir dans ses placards."
+      ],
+      "cta": "Découvrir l'e-book"
+    },
+    "intro": [
+      "<strong>15 jours de menus</strong> avec Hashimoto est un <strong>programme alimentaire</strong> conçu pour vous aider à mieux vivre avec la maladie de <strong>Hashimoto</strong>. En 15 jours, vous découvrirez des menus complets, équilibrés et gourmands, avec des recettes simples et rapides à préparer."
+    ],
+    "sections": [
+      {
+        "heading": "Ce programme vous guidera pour :",
+        "items": [
+          "<strong>Mieux choisir vos aliments</strong> : des conseils clairs pour des courses simplifiées.",
+          "<strong>Mieux manger</strong> : des idées de repas variés pour vous faire plaisir sans vous priver.",
+          "<strong>Mieux digérer</strong> : des repas pensés pour favoriser une digestion plus confortable.",
+          "<strong>Mieux dormir</strong> : des habitudes alimentaires qui peuvent favoriser un sommeil de meilleure qualité."
+        ]
+      }
+    ],
+    "outro": [
+      "En prenant soin de votre alimentation, ce programme peut vous aider à retrouver de l'énergie au quotidien."
+    ],
+    "facts": [],
+    "gallery": [
+      {
+        "id": "1",
+        "src": "/assets/e-book/ebook2-1.webp",
+        "width": 463,
+        "height": 681,
+        "thumbnailSrc": "/assets/e-book/ebook2-thumb-1.webp",
+        "alt": "Couverture du e-book 15 jours de menus"
+      },
+      {
+        "id": "2",
+        "src": "/assets/e-book/ebook2-2.webp",
+        "width": 593,
+        "height": 840,
+        "thumbnailSrc": "/assets/e-book/ebook2-thumb-2.webp",
+        "alt": "Sommaire du e-book"
+      },
+      {
+        "id": "3",
+        "src": "/assets/e-book/ebook2-3.webp",
+        "width": 595,
+        "height": 845,
+        "thumbnailSrc": "/assets/e-book/ebook2-thumb-3.webp",
+        "alt": "Quelques clés avant de commencer"
+      },
+      {
+        "id": "4",
+        "src": "/assets/e-book/ebook2-4.webp",
+        "width": 596,
+        "height": 845,
+        "thumbnailSrc": "/assets/e-book/ebook2-thumb-4.webp",
+        "alt": "Exemple de menu"
+      },
+      {
+        "id": "5",
+        "src": "/assets/e-book/ebook2-5.webp",
+        "width": 593,
+        "height": 842,
+        "thumbnailSrc": "/assets/e-book/ebook2-thumb-5.webp",
+        "alt": "Exemple de liste de courses"
+      },
+      {
+        "id": "6",
+        "src": "/assets/e-book/ebook2-6.webp",
+        "width": 595,
+        "height": 847,
+        "thumbnailSrc": "/assets/e-book/ebook2-thumb-6.webp",
+        "alt": "Recette : pain au sarrasin"
+      }
+    ],
+    "purchase": {
+      "type": "payfacile",
+      "url": "https://www.payfacile.com/celine-naturopathe/si/15-jours-de-avec-hashimoto"
+    }
+  },
+  {
+    "slug": "50-recettes-fraicheur",
+    "title": "50 recettes fraîcheur",
+    "subtitle": "Des recettes fraîches, simples et adaptées à Hashimoto.",
+    "breadcrumb": "50 recettes fraîcheur",
+    "price": "4,90 €",
+    "free": false,
+    "seo": {
+      "title": "50 recettes fraîcheur Hashimoto (e-book) | Céline Chrabie",
+      "description": "50 recettes fraîches, simples et gourmandes pour varier vos repas au quotidien tout en prenant soin de votre thyroïde. Un e-book de Céline Chrabie.",
+      "imageAlt": "E-book 50 recettes fraîcheur"
+    },
+    "card": {
+      "image": "e-book/50recettes/1.webp",
+      "features": [
+        "50 recettes gourmandes, de l'apéritif au dessert.",
+        "Des préparations simples, rapides et sans charge mentale.",
+        "Des recettes pensées pour les personnes concernées par la maladie de Hashimoto.",
+        "Des ingrédients choisis pour soutenir votre équilibre au quotidien."
+      ],
+      "cta": "Découvrir l'e-book"
+    },
+    "intro": [
+      "<strong>50 recettes fraîcheur</strong> est un e-book conçu pour vous accompagner au quotidien lorsque vous vivez avec la maladie de <strong>Hashimoto</strong>. Retrouvez des recettes gourmandes, simples et rapides, de l'apéritif jusqu'au dessert, pour prendre soin de votre santé sans renoncer au plaisir."
+    ],
+    "sections": [
+      {
+        "heading": "Vous y trouverez :",
+        "items": [
+          "Un voyage gourmand et rassurant, de l'apéritif jusqu'au dessert.",
+          "Des recettes simples, rapides et pensées pour alléger votre charge mentale.",
+          "Une alimentation pensée pour vous aider à mieux vivre avec Hashimoto.",
+          "Des ingrédients choisis pour leur intérêt dans une alimentation anti-inflammatoire.",
+          "Des repères concrets pour prendre soin de votre énergie au quotidien."
+        ]
+      }
+    ],
+    "outro": [
+      "Votre corps vous envoie des signaux, et votre assiette peut devenir une alliée. Cet e-book vous aide à retrouver le plaisir de cuisiner en faisant des choix adaptés à vos besoins, sans frustration ni complexité.",
+      "Choisir des ingrédients adaptés est une façon douce de prendre soin de vous : une alimentation anti-inflammatoire peut accompagner votre suivi médical face à la fatigue, au brouillard mental ou aux variations de poids souvent associés à Hashimoto.",
+      "Offrez à votre corps ce moment de répit et commencez à prendre soin de vous, une recette à la fois."
+    ],
+    "facts": [],
+    "gallery": [
+      {
+        "id": "1",
+        "src": "/assets/e-book/50recettes/1.webp",
+        "width": 562,
+        "height": 790,
+        "alt": "Couverture du e-book 50 recettes fraîcheur"
+      },
+      {
+        "id": "2",
+        "src": "/assets/e-book/50recettes/2.webp",
+        "width": 372,
+        "height": 531,
+        "alt": "Sommaire du e-book"
+      },
+      {
+        "id": "3",
+        "src": "/assets/e-book/50recettes/3.webp",
+        "width": 377,
+        "height": 527,
+        "alt": "Recette Bowl au sarrasin"
+      },
+      {
+        "id": "4",
+        "src": "/assets/e-book/50recettes/4.webp",
+        "width": 371,
+        "height": 530,
+        "alt": "Recette Salade de chou chinois, carottes et sésame"
+      },
+      {
+        "id": "5",
+        "src": "/assets/e-book/50recettes/5.webp",
+        "width": 376,
+        "height": 532,
+        "alt": "Recette Eau fraîcheur antioxydante"
+      }
+    ],
+    "purchase": {
+      "type": "payfacile",
+      "url": "https://www.payfacile.com/celine-naturopathe/si/50-recettes-fraicheur-ani-inflammatoire"
+    }
+  }
+]

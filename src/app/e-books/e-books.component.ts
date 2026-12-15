@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { AbstractLayoutComponent, LayoutComponent } from '../shared/layout';
 import { LayoutService } from '../shared/services/layout.service';
 import { BreadcrumbsComponent } from '../shared/components/breadcrumbs/breadcrumbs.component';
+import { EBOOKS } from './e-books.data';
 
 @Component({
   selector: 'app-e-books',
@@ -16,13 +17,17 @@ import { BreadcrumbsComponent } from '../shared/components/breadcrumbs/breadcrum
     LayoutComponent,
     BreadcrumbsComponent],
   templateUrl: './e-books.component.html',
+  styleUrls: ['./e-books.component.scss'],
 })
 export class EBooksComponent extends AbstractLayoutComponent implements AfterContentChecked {
   #layoutService = inject(LayoutService);
-  
+
+  /** Catalogue : src/app/e-books/e-books.data.json. */
+  readonly ebooks = EBOOKS;
+
   ngAfterContentChecked() {
     this.#layoutService.updateConfig({
-      title: 'Naturopathe certifiée<br/> Spécialisée dans les <strong>troubles de la thyroïde</strong>',
+      title: 'Mes <strong>e-books</strong> thyroïde et Hashimoto',
       backgroundImage: 'plage.webp',
       body: this.bodyLayout,
       subtitle: this.subtitleLayout,

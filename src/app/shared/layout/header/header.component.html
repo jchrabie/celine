@@ -1,44 +1,104 @@
-<nav>
+<nav aria-label="Navigation principale">
   <a class="no-style" aria-label="Retour à la page d'accueil" routerLink="/">
     <img alt="" class="w-10 md:w-14 lg:w-18" width="60px" height="60px" src="assets/img/logo.png">
   </a>
 
-  <ul class="hidden lg:grid list-none nav-list">
-    @for (link of links; track link.name) {
-      <li>
-        @if (link.external) {
-          <a
-            [href]="link.type"
-          target="_blank"
-          rel="noopener noreferrer">{{link.name}}</a>
-        } @else {
-          <a 
-            [routerLinkActiveOptions]="{exact: true}"
-            [routerLink]="[link.type]"
-            routerLinkActive="active"
-            [id]="link.clazz"
-            [class]="link.clazz === 'e-books' ? 'button' : ''"
+  <!-- Desktop -->
+  <ul class="nav-list">
+    @for (item of navigation; track item.label) {
+      @if (item.children) {
+        <li
+          class="nav-group"
+          [class.open]="openGroup() === item.label"
+          routerLinkActive="active-group"
+          (mouseenter)="onGroupEnter(item)"
+          (mouseleave)="onGroupLeave(item)"
+        >
+          <button
+            type="button"
+            class="nav-group-toggle"
+            [attr.aria-expanded]="openGroup() === item.label"
+            [attr.aria-controls]="groupId(item)"
+            (click)="toggleGroup(item, $event)"
           >
-            {{link.name}}
-          </a>
-        }
-      </li>
+            {{ item.label }}
+            <mat-icon aria-hidden="true">expand_more</mat-icon>
+          </button>
+          <ul class="submenu" [id]="groupId(item)">
+            @for (child of item.children; track child.path) {
+              <li>
+                <a
+                  class="no-style"
+                  [routerLink]="child.path"
+                  routerLinkActive="active"
+                  ariaCurrentWhenActive="page"
+                >{{ child.label }}</a>
+              </li>
+            }
+          </ul>
+        </li>
+      } @else {
+        <li>
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+          >{{ item.label }}</a>
+        </li>
+      }
     }
   </ul>
 
-  <button *ngIf="links.length" [matMenuTriggerFor]="menu" aria-label="Menu"
-          class="block lg:hidden justify-self-end rounded-full p-2 h-10">
-    <mat-icon class="text-white">menu</mat-icon>
+  <a
+    class="no-style button nav-cta"
+    [href]="cta.href"
+    target="_blank"
+    rel="noopener noreferrer"
+  >{{ cta.label }}<span class="sr-only"> (nouvelle fenêtre)</span></a>
+
+  <!-- Mobile -->
+  <button
+    type="button"
+    id="mobile-menu-toggle"
+    class="mobile-toggle"
+    aria-controls="mobile-menu"
+    [attr.aria-expanded]="mobileOpen()"
+    (click)="toggleMobile()"
+  >
+    <mat-icon aria-hidden="true">{{ mobileOpen() ? 'close' : 'menu' }}</mat-icon>
+    <span class="sr-only">{{ mobileOpen() ? 'Fermer le menu' : 'Ouvrir le menu' }}</span>
   </button>
-  <mat-menu #menu="matMenu">
-     @for (link of links; track link.name) {
-        @if (link.external) {
-          <a mat-menu-item [href]="link.type">{{link.name}}</a>
+
+  <div id="mobile-menu" class="mobile-panel" [class.open]="mobileOpen()">
+    <ul>
+      @for (item of navigation; track item.label) {
+        @if (item.children) {
+          <li class="mobile-group">
+            <span class="mobile-group-label">{{ item.label }}</span>
+            <ul>
+              @for (child of item.children; track child.path) {
+                <li>
+                  <a class="no-style" [routerLink]="child.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+                    {{ child.label }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </li>
         } @else {
-      <button mat-menu-item routerLinkActive="active" [routerLink]="[link.type]">
-        {{link.name}}
-      </button>
+          <li>
+            <a class="no-style" [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+              {{ item.label }}
+            </a>
+          </li>
         }
-    }
-  </mat-menu>
+      }
+    </ul>
+    <a
+      class="no-style button mobile-cta"
+      [href]="cta.href"
+      target="_blank"
+      rel="noopener noreferrer"
+    >{{ cta.label }}<span class="sr-only"> (nouvelle fenêtre)</span></a>
+  </div>
 </nav>

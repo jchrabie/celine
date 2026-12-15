@@ -43,3 +43,6 @@ testem.log
 Thumbs.db
 .vercel
 .env*
+
+# Claude Code (réglages personnels)
+.claude/settings.local.json

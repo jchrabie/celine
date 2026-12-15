@@ -164,7 +164,68 @@ export class TagService {
       this.document.head.appendChild(script);
     }
 
-    const data = {
+    const data =
+      structuredData.type === 'Product'
+        ? this.productData(structuredData, description, url, image)
+        : structuredData.type === 'FAQPage'
+          ? this.faqData(structuredData, url)
+          : this.businessData(structuredData, description, url, image);
+
+    script.text = JSON.stringify(data);
+  }
+
+  /** FAQ : reprend mot pour mot les questions / réponses visibles sur la page. */
+  private faqData(structuredData: StructuredData, url: string): Record<string, unknown> {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      url,
+      mainEntity: (structuredData.faq ?? []).map(item => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer }
+      }))
+    };
+  }
+
+  /** Produit (e-book) : nom, image, marque, autrice et offre en euros. */
+  private productData(
+    structuredData: StructuredData,
+    description: string,
+    url: string,
+    image: string
+  ): Record<string, unknown> {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      '@id': `${url}#product`,
+      name: structuredData.name,
+      description,
+      url,
+      image,
+      category: 'E-book',
+      brand: { '@type': 'Brand', name: this.siteName },
+      ...(structuredData.offer && {
+        offers: {
+          '@type': 'Offer',
+          url,
+          price: structuredData.offer.price.toFixed(2),
+          priceCurrency: structuredData.offer.priceCurrency,
+          availability: 'https://schema.org/InStock',
+          seller: { '@type': 'Person', name: this.author }
+        }
+      })
+    };
+  }
+
+  private businessData(
+    structuredData: StructuredData,
+    description: string,
+    url: string,
+    image: string
+  ): Record<string, unknown> {
+    return {
       '@context': 'https://schema.org',
       '@type': structuredData.type,
 
@@ -218,8 +279,6 @@ export class TagService {
         sameAs: structuredData.sameAs
       })
     };
-
-    script.text = JSON.stringify(data);
   }
 
   private removeStructuredData(): void {

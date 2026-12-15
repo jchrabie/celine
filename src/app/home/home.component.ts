@@ -11,7 +11,7 @@ export class HomeComponent extends AbstractLayoutComponent implements AfterConte
   #layoutService = inject(LayoutService);
   rating: number | null = null;
   totalReviews: number | null = null;
-  
+
   ngAfterContentChecked() {
     this.#layoutService.updateConfig({
       title: '<span class="text-2xl sm:text-4xl">Céline Chrabie</span> <br/> <br/> Naturopathe certifiée<br/> Spécialisée dans les <strong>troubles de la thyroïde</strong>',

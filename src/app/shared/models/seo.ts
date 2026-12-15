@@ -28,6 +28,21 @@ export interface StructuredData {
   geo?: GeoCoordinates;
   openingHours?: OpeningHours[];
   sameAs?: string[];
+  /** Type « Product » (e-books) : offre de vente. */
+  offer?: Offer;
+  /** Type « FAQPage » : questions / réponses affichées sur la page. */
+  faq?: FaqItem[];
+}
+
+export interface FaqItem {
+  question: string;
+  /** Texte brut (sans HTML), identique à la réponse visible. */
+  answer: string;
+}
+
+export interface Offer {
+  price: number;
+  priceCurrency: string;
 }
 
 export interface PostalAddress {

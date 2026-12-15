@@ -1,159 +1,84 @@
-
 <app-layout>
-  Mes e-books sont conçus pour vous aider à mieux comprendre et prendre soin de votre thyroïde. <br/><br/>
-  Ils vous fournirons des conseils et des stratégies basés sur des approches naturelles pour améliorer
-  votre bien-être et optimiser la santé de votre thyroïde.
+  Des guides pratiques pour mieux comprendre votre <strong>thyroïde</strong> et prendre
+  soin de vous au quotidien : repères sur l'<strong>hypothyroïdie</strong> et la
+  <strong>maladie de Hashimoto</strong>, menus, recettes et conseils d'alimentation,
+  fondés sur une approche naturelle.
 </app-layout>
 
-<section class="grid w-11/12 mx-auto lg:grid-cols-3 lg:grid-rows-1 grid-rows-[auto_auto] my-10 gap-10 items-start pb-0">
-  <nav app-breadcrumbs ></nav>
+<section class="white-section pt-6">
+  <div class="w-4/5 mx-auto">
+    <nav app-breadcrumbs></nav>
 
-  <app-mini-card
-    title="Hashimoto - 15 jours de menu pour chouchouter ta thyroïde"
-    imageSrc="e-book/ebook2-square.png"
-    class="flex justify-center"
-    [routerLink]="['/e-books/hashimoto-15-jours-de-menu-pour-chouchouter-ta-thyroide']"
-  >
-    <p class="text-3xl font-black flex justify-center items-center h-16 w-full m-0">14,90 €</p>
-  
-    <p>
-      Vous y trouverez :
-    </p>
+    <h2 class="light-h2 mt-6">Mes <span class="strong">guides pratiques</span></h2>
+  </div>
 
-    <ul class="min-h-[10rem] list-disc list-inside flex flex-col gap-2 marker:text-primary">
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        Un programme de menu sur 15 jours.
+  <ul class="ebook-grid">
+    @for (ebook of ebooks; track ebook.slug) {
+      <li>
+        <app-mini-card [title]="ebook.title" [imageSrc]="ebook.card.image">
+          @if (ebook.free) {
+            <p class="flex flex-col items-center justify-center h-20 w-full m-0">
+              <span class="text-3xl font-black leading-none">{{ ebook.price }}</span>
+              <span class="mt-2 rounded-full bg-secondary/15 text-secondary-darker px-3 py-1 text-xs font-semibold uppercase tracking-wide">
+                Offert
+              </span>
+            </p>
+          } @else {
+            <p class="text-3xl font-black flex justify-center items-center h-20 w-full m-0">{{ ebook.price }}</p>
+          }
+          <p>Vous y trouverez :</p>
+          <ul class="ebook-list">
+            @for (feature of ebook.card.features; track $index) {
+              <li><mat-icon class="text-secondary-darker" aria-hidden="true">check</mat-icon>{{ feature }}</li>
+            }
+          </ul>
+          <div class="flex justify-center items-center my-5">
+            <a class="button" [routerLink]="['/e-books', ebook.slug]">
+              {{ ebook.card.cta }}@if (!ebook.free) {<span class="sr-only"> {{ ebook.title }}</span>}
+            </a>
+          </div>
+        </app-mini-card>
       </li>
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        Des recettes rapides, saines et gourmandes.
-      </li>
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        La liste des courses pré-établie.
-      </li>
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        Le top 5 des aliments à avoir dans ses placards.
-      </li>
-    </ul>
-    <div class="flex justify-center items-center my-5">
-      <a class="button" [routerLink]="['/e-books/hashimoto-15-jours-de-menu-pour-chouchouter-ta-thyroide']">Je veux le e-book !</a>
+    }
+  </ul>
+</section>
+
+<section class="light-section pt-10">
+  <article class="w-4/5 mx-auto">
+
+    <div class="soft-box">
+      <h2 class="h3">Envie d'aller plus loin ?</h2>
+      <p>
+        Tous mes e-books sont <strong>inclus</strong> dans les formules
+        d'accompagnement <strong>Chrysalide</strong> et <strong>Envol du papillon</strong>.
+        <a routerLink="/tarifs" class="font-semibold text-primary underline">Voir les tarifs et les formules</a>
+      </p>
+      <p class="mb-0">
+        Ces guides donnent des repères généraux : ils ne remplacent ni une consultation, ni
+        un avis médical. La naturopathie intervient <strong>en complément de votre suivi médical</strong>.
+      </p>
     </div>
-  </app-mini-card>
 
-  <app-mini-card
-    title="Hashimoto - Comment dompter la maladie"
-    imageSrc="e-book/ebook1-square.png"
-    class="flex justify-center"
-    [routerLink]="['/e-books/hashimoto-comment-dompter-la-maladie']"
-  >
-  <p class="text-3xl font-black flex justify-center items-center h-16 w-full m-0">29,90 €</p>
-    <p>Vous y trouverez :</p>
-    <ul class="min-h-[10rem] list-disc list-inside flex flex-col gap-2 marker:text-primary">
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        Des indications pour équilibrer ton assiette.
-      </li>
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        Les aliments à consommer en PRIORITÉ et ceux à éviter.
-      </li>
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        L'astuce INDISPENSABLE pour améliorer ton bien être rapidement.
-      </li>
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        Un test pour savoir si tu souffres d'intestin poreux.
-      </li>
-    </ul>
-    <div class="flex justify-center items-center my-5">
-      <a class="button" [routerLink]="['/e-books/hashimoto-comment-dompter-la-maladie']">Je veux le e-book !</a>
-    </div>
-  </app-mini-card>
+    <div class="cta-card">
+      <h2 class="h3">Besoin d'un accompagnement personnalisé ?</h2>
 
-  <app-mini-card
-    title="50 recettes fraîcheur"
-    imageSrc="e-book/50recettes/1.png"
-    class="flex justify-center"
-    [routerLink]="['/e-books/50-recettes-fraicheur']">
+      <p>
+        Prenez rendez-vous pour une consultation de naturopathie à Nantes, à Blain ou
+        <a routerLink="/cabinets/visio" class="font-semibold text-primary underline">en visio</a>.
+        Découvrez aussi mon accompagnement de
+        l'<a routerLink="/hypothyroidie" class="font-semibold text-primary underline">hypothyroïdie</a>
+        et de la <a routerLink="/hashimoto" class="font-semibold text-primary underline">maladie de Hashimoto</a>.
+      </p>
 
-    <p class="text-3xl font-black flex justify-center items-center h-16 w-full m-0">
-      4,90 €
-    </p>
-
-    <p>Vous y trouverez :</p>
-
-    <ul class="min-h-[10rem] list-disc list-inside flex flex-col gap-2 marker:text-primary">
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        50 recettes gourmandes, de l'apéritif au dessert.
-      </li>
-
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        Des préparations simples, rapides et sans charge mentale.
-      </li>
-
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        Une alimentation adaptée à la maladie de Hashimoto.
-      </li>
-
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        Des ingrédients pour soutenir votre système immunitaire.
-      </li>
-
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        Des solutions concrètes pour retrouver énergie et sérénité.
-      </li>
-    </ul>
-
-    <div class="flex justify-center items-center my-5">
       <a
-        class="button"
-        [routerLink]="['/e-books/50-recettes-fraicheur']">
-        Je découvre le e-book
+        class="button big inline-block mt-4"
+        href="https://calendly.com/chrabieceline"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Prendre rendez-vous<span class="sr-only"> (nouvelle fenêtre)</span>
       </a>
     </div>
-  </app-mini-card>
 
-  <app-mini-card
-    title="Prendre soin de sa thyroïde"
-    imageSrc="e-book/1-thumb.png"
-    class="flex justify-center"
-    [routerLink]="['/e-books/prendre-soin-de-sa-thyroide']"
-  >
-    <p class="text-3xl font-black flex justify-center items-center h-16 w-full m-0">Gratuit</p>
-    <p>Vous y trouverez :</p>
-    <ul class="min-h-[10rem] list-disc list-inside flex flex-col gap-2 marker:text-primary">
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        A quoi sert la thyroïde ?
-      </li>
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        Comment savoir si j'ai une hypothyroïdie ?
-      </li>
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        Les analyses à réaliser.
-      </li>
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        Les 5 aliments à ne pas rater.
-      </li>
-      <li class="mx-2 grid grid-cols-[auto_1fr] gap-4">
-        <mat-icon class="text-secondary">check</mat-icon>
-        6 recettes spéciales hypothyroïdie.
-      </li>
-    </ul>
-    <div class="flex justify-center items-center my-5">
-      <a class="button" [routerLink]="['/e-books/prendre-soin-de-sa-thyroide']">Je veux le e-book !</a>
-    </div>
-  </app-mini-card>
+  </article>
 </section>

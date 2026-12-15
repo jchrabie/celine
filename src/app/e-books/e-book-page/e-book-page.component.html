@@ -1,0 +1,169 @@
+<!-- 1. Fiche produit : résumé + achat en haut, galerie, contenu. -->
+<section class="white-section">
+  <div class="ebook-page">
+  <nav app-breadcrumbs class="ebook-crumbs"></nav>
+
+  <div class="ebook-summary">
+    <h1 class="ebook-title">
+      {{ ebook.title }}
+      @if (ebook.subtitle) {
+        <small>{{ ebook.subtitle }}</small>
+      }
+    </h1>
+
+    <p class="ebook-price">
+      <span class="sr-only">Tarif : </span>{{ ebook.price }}
+    </p>
+
+    <ul class="ebook-facts">
+      <li><mat-icon aria-hidden="true">menu_book</mat-icon>E-book numérique</li>
+      @if (ebook.free) {
+        <li><mat-icon aria-hidden="true">mail</mat-icon>Envoyé par e-mail</li>
+      } @else {
+        <li><mat-icon aria-hidden="true">credit_card</mat-icon>Paiement en ligne via PayFacile</li>
+      }
+      @for (fact of ebook.facts; track $index) {
+        <li><mat-icon aria-hidden="true">check</mat-icon>{{ fact }}</li>
+      }
+    </ul>
+
+    <button type="button" class="big ebook-cta" (click)="goToPurchase()">
+      @if (ebook.free) {
+        Recevoir l'e-book gratuitement
+      } @else {
+        Acheter l'e-book<span class="sr-only"> pour {{ ebook.price }}</span>
+      }
+    </button>
+  </div>
+
+  <div class="ebook-gallery">
+    <app-image-gallery [images]="ebook.gallery" [(selectedImage)]="selectedImage"></app-image-gallery>
+  </div>
+
+  <div class="ebook-content">
+    <h2 class="h3">Ce que contient l'e-book</h2>
+
+    @for (paragraph of ebook.intro; track $index) {
+      <p [innerHTML]="paragraph"></p>
+    }
+
+    @for (section of ebook.sections; track $index) {
+      @if (section.heading) {
+        <p class="mb-0 font-semibold">{{ section.heading }}</p>
+      }
+      <ul class="ebook-list">
+        @for (item of section.items; track $index) {
+          <li>
+            <mat-icon class="text-secondary-darker" aria-hidden="true">check</mat-icon>
+            <span [innerHTML]="item"></span>
+          </li>
+        }
+      </ul>
+    }
+
+    @for (paragraph of ebook.outro; track $index) {
+      <p [innerHTML]="paragraph"></p>
+    }
+
+    <p class="note">
+      Cet e-book donne des repères généraux : il ne remplace ni une consultation, ni un avis médical.
+      La naturopathie intervient en complément de votre suivi médical.
+    </p>
+  </div>
+  </div>
+</section>
+
+<!-- 2. Achat (PayFacile) ou demande (e-book gratuit). -->
+<section class="light-section" id="achat" aria-labelledby="ebook-purchase-title">
+  <article class="mx-auto w-11/12 max-w-3xl">
+    <h2 class="mx-auto mt-0 text-center" id="ebook-purchase-title" tabindex="-1">
+      @if (ebook.free) {
+        Recevoir <span class="strong">l'e-book gratuitement</span>
+      } @else {
+        Acheter <span class="strong">l'e-book</span>
+      }
+    </h2>
+
+    @switch (ebook.purchase.type) {
+      @case ('form') {
+        <p class="text-center">
+          Indiquez votre nom et votre adresse e-mail : je vous envoie « {{ ebook.title }} » dans les plus brefs délais.
+        </p>
+        <app-e-book-request-form [ebookTitle]="ebook.title"></app-e-book-request-form>
+      }
+      @case ('payfacile') {
+        @if (ebook.purchase.type === 'payfacile') {
+          <p class="text-center">
+            « {{ ebook.title }} » – {{ ebook.price }}. Le paiement s'effectue en ligne via la plateforme PayFacile.
+          </p>
+          <iframe
+            class="ebook-checkout"
+            [title]="'Module d\'achat de l\'e-book ' + ebook.title + ' (PayFacile)'"
+            [src]="ebook.purchase.url | safe: 'resourceUrl'"
+            loading="lazy"
+            width="100%"
+            height="700"
+          ></iframe>
+        }
+      }
+    }
+  </article>
+</section>
+
+<!-- 3. Maillage : autres e-books, autrice, prise de rendez-vous. -->
+<section class="ebook-more" aria-labelledby="ebook-more-title">
+  <article class="mx-auto w-11/12 max-w-5xl">
+    <h2 id="ebook-more-title">Les autres <span class="strong">e-books</span></h2>
+
+    <ul class="card-grid">
+      @for (other of others; track other.slug) {
+        <li>
+          <a class="link-card ebook-link" [routerLink]="['/e-books', other.slug]">
+            <img [src]="'assets/' + other.card.image" alt="" width="96" height="96" loading="lazy" />
+            <span class="flex flex-col gap-1">
+              <span class="font-bold">{{ other.title }}</span>
+              <span class="font-semibold text-primary">{{ other.price }}</span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+    <p>
+      <a routerLink="/e-books" class="font-semibold text-primary underline">Voir tous les e-books</a>
+    </p>
+
+    <div class="ebook-author">
+      <img src="assets/img/celine.webp" alt="Portrait de Céline Chrabie" width="382" height="510" loading="lazy" />
+      <div>
+        <h2 class="h3 mt-0">Écrit par Céline Chrabie</h2>
+        <p>
+          Naturopathe spécialisée dans les troubles de la thyroïde (hypothyroïdie, Hashimoto), je consulte à
+          <a routerLink="/cabinets/nantes" class="font-semibold text-primary underline">Nantes</a>, à
+          <a routerLink="/cabinets/blain" class="font-semibold text-primary underline">Blain</a> et
+          <a routerLink="/cabinets/visio" class="font-semibold text-primary underline">en visio</a>.
+        </p>
+        <p class="mb-0">
+          <a routerLink="/a-propos" class="font-semibold text-primary underline">Découvrir le parcours de Céline Chrabie</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <h2 class="h3">Envie d'un accompagnement personnalisé ?</h2>
+      <p>
+        Un e-book donne des repères ; une consultation permet d'adapter les conseils à votre situation, en complément
+        de votre suivi médical. Les formules
+        <a routerLink="/tarifs" class="font-semibold text-primary underline">Chrysalide et Envol du papillon</a>
+        incluent tous mes e-books.
+      </p>
+      <a
+        class="button big mt-4 inline-block"
+        href="https://calendly.com/chrabieceline"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Prendre rendez-vous<span class="sr-only"> (nouvelle fenêtre)</span>
+      </a>
+    </div>
+  </article>
+</section>

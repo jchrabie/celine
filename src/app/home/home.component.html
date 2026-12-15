@@ -1,6 +1,6 @@
 <app-layout>
-  Je vous offre mon expertise sur <strong>Nantes</strong> et <strong>Blain</strong>, ou en <strong>visio</strong> pour <strong>améliorer pas à pas votre bien-être</strong> 
-  face aux problèmes <strong>thyroïdiens</strong>, tels que <strong>fatigue</strong>, <strong>stress</strong>, 
+  Je vous offre mon expertise sur <strong>Nantes</strong> et <strong>Blain</strong>, ou en <strong>visio</strong> pour <strong>améliorer pas à pas votre bien-être</strong>
+  face aux problèmes <strong>thyroïdiens</strong>, tels que <strong>fatigue</strong>, <strong>stress</strong>,
   <strong>prise de poids</strong>, <strong>douleurs</strong>, et <strong>troubles du transit</strong>.
 </app-layout>
 <section class="white-section">
@@ -14,25 +14,25 @@
     </li>
     <li>
       <app-mini-card link="/hypothyroidie" title="Hypothyroïdie" icon="thyroide">
-        Que vous soyez avec ou sans 
-        <strong class="text-primary">traitement</strong>, 
-        que vous ayez subi ou non une <strong class="text-primary">ablation</strong> 
+        Que vous soyez avec ou sans
+        <strong class="text-primary">traitement</strong>,
+        que vous ayez subi ou non une <strong class="text-primary">ablation</strong>
         de la thyroïde, je peux vous orienter vers le chemin du <strong class="text-primary">mieux-être</strong>.
       </app-mini-card>
     </li>
     <li>
       <app-mini-card link="/hashimoto" title="Hashimoto" icon="immunology">
-        Si vous avez déclaré la maladie d'<strong class="text-primary">Hashimoto</strong>, 
-        je peux vous accompagner vers une régulation de votre <strong class="text-primary">système immunitaire</strong> 
+        Si vous avez déclaré la maladie d'<strong class="text-primary">Hashimoto</strong>,
+        je peux vous accompagner vers une régulation de votre <strong class="text-primary">système immunitaire</strong>
         et une diminution de l'<strong class="text-primary">inflammation</strong>.
       </app-mini-card>
     </li>
   </ul>
   <div class="flex justify-center items-center mt-20">
-    <a class="button" href="https://calendly.com/chrabieceline" target="_blank">Je prends un rendez-vous</a>
+    <a class="button" href="https://calendly.com/chrabieceline" target="_blank" rel="noopener noreferrer">Je prends un rendez-vous<span class="sr-only"> (nouvelle fenêtre)</span></a>
   </div>
   <div class="block-promo mt-10">
-    <img class="block-promo--img" src="assets/img/e-book.png" alt="" />
+    <img class="block-promo--img" src="assets/img/e-book.png" alt="" width="1010" height="1391" loading="lazy" />
     <div class="block-promo--txt">
       <p class="text-2xl sm:text-3xl font-semibold">Découvrez mes guides pratiques pour mieux comprendre et gérer vos troubles thyroïdiens.</p>
       <a class="button" routerLink="/e-books">Voir mes e-books</a>
@@ -42,9 +42,9 @@
 <section class="light-section pt-10">
   <article class="!py-0 w-4/5 mx-auto">
     <h2 class="mx-auto"><span class="strong">Témoignages</span></h2>
-  
+
     <p *ngIf="rating !== null && totalReviews !== null"><strong>Note Google :</strong> {{ rating }} / 5 ({{ totalReviews }} avis)</p>
-    
+
     <ul class="card-wrapper">
       <li>
         <app-mini-card icon="fatigue" title="Diminution de la fatigue">

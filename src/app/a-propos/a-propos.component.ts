@@ -11,7 +11,7 @@ export class AProposComponent extends AbstractLayoutComponent implements AfterCo
 
   ngAfterContentChecked() {
     this.#layoutService.updateConfig({
-      title: 'A propos de moi',
+      title: 'À propos de <strong>Céline Chrabie</strong>',
       backgroundImage: 'plage.webp',
       body: this.bodyLayout,
       subtitle: this.subtitleLayout,

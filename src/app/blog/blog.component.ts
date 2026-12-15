@@ -24,7 +24,7 @@ export class BlogComponent extends AbstractLayoutComponent implements AfterConte
   
   ngAfterContentChecked() {
     this.#layoutService.updateConfig({
-      title: 'Naturopathe certifiée<br/> Spécialisée dans les <strong>troubles de la thyroïde</strong>',
+      title: 'Blog naturopathie : <strong>thyroïde, Hashimoto</strong> et hypothyroïdie',
       backgroundImage: 'plage.webp',
       body: this.bodyLayout,
       subtitle: this.subtitleLayout,

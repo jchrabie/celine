@@ -1,173 +1,308 @@
 <app-layout>
-  Un doute, une question ou simplement envie d'échanger ?
-  Je suis à votre écoute pour vous renseigner sur mes
-  <strong>consultations</strong>, mes
-  <strong>formules d'accompagnement</strong> et les
-  <strong>solutions naturelles</strong> adaptées à votre situation.
+  Un doute, une question ou simplement envie d'échanger ? Je suis à votre écoute pour
+  vous renseigner sur mes <strong>consultations</strong>, mes
+  <strong>formules d'accompagnement</strong> et les <strong>solutions naturelles</strong>
+  adaptées à votre situation.
+  <br />
+
+  <span class="flex flex-wrap items-center gap-4 my-4">
+    <a
+      class="button big inline-block"
+      href="https://calendly.com/chrabieceline"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Prendre rendez-vous<span class="sr-only"> (nouvelle fenêtre)</span>
+    </a>
+    <a href="tel:+33610830253" class="font-semibold text-primary underline">
+      Appeler le 06 10 83 02 53
+    </a>
+  </span>
 </app-layout>
-<section class="white-section lg:grid grid-cols-2 grid-rows-[auto_1fr]">
-  <article>
-    <img width="60px" height="60px" alt="Céline CHRABIE Naturopathe" class="logo" src="assets/img/logo.png">
-    <div class="wrapper">
-      <div class="flex items-center mb-3">
-        <mat-icon class="mr-2 text-primary">phone_iphone</mat-icon>
-        <a class="text-with-hover font-semibold  hover:underline" href="tel:+33610830253">
-          06 10 83 02 53</a>
+
+
+<section class="white-section pt-10">
+  <article class="w-4/5 mx-auto">
+    <div class="split contact-split">
+
+      <div>
+        <h2 class="light-h2">Mes <span class="strong">coordonnées</span></h2>
+
+        <ul class="stack-list">
+          <li class="card">
+            <mat-icon aria-hidden="true">phone_iphone</mat-icon>
+            <div>
+              <h3 class="h4 m-0">Téléphone</h3>
+              <p><a href="tel:+33610830253" class="font-semibold text-primary underline">06 10 83 02 53</a></p>
+            </div>
+          </li>
+          <li class="card">
+            <mat-icon aria-hidden="true">mail_outline</mat-icon>
+            <div>
+              <h3 class="h4 m-0">E-mail</h3>
+              <p>
+                <a href="mailto:chrabieceline@outlook.fr" class="font-semibold text-primary underline break-all">chrabieceline&#64;outlook.fr</a>
+              </p>
+            </div>
+          </li>
+          <li class="card">
+            <mat-icon aria-hidden="true">location_on</mat-icon>
+            <div>
+              <h3 class="h4 m-0">Cabinet de Nantes</h3>
+              <address class="not-italic m-0">9 avenue de Salonique, 44300 Nantes</address>
+              <p class="m-0">Le mercredi</p>
+              <a routerLink="/cabinets/nantes" class="font-semibold text-primary underline">Découvrir le cabinet de Nantes</a>
+            </div>
+          </li>
+          <li class="card">
+            <mat-icon aria-hidden="true">location_on</mat-icon>
+            <div>
+              <h3 class="h4 m-0">Cabinet de Blain</h3>
+              <address class="not-italic m-0">2 rue du Berry, 44130 Blain</address>
+              <p class="m-0">Lundi, mardi, jeudi et vendredi</p>
+              <a routerLink="/cabinets/blain" class="font-semibold text-primary underline">Découvrir le cabinet de Blain</a>
+            </div>
+          </li>
+          <li class="card">
+            <mat-icon aria-hidden="true">share</mat-icon>
+            <div>
+              <h3 class="h4 m-0">Réseaux sociaux</h3>
+              <p class="flex flex-col gap-1">
+                <a
+                  class="font-semibold text-primary underline"
+                  href="https://www.instagram.com/bien_avec_sa_thyroide_/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Instagram &#64;bien_avec_sa_thyroide_<span class="sr-only"> (nouvelle fenêtre)</span></a>
+                <a
+                  class="font-semibold text-primary underline"
+                  href="https://www.facebook.com/celinenaturopathie.naturopathie"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Facebook Céline Naturopathie<span class="sr-only"> (nouvelle fenêtre)</span></a>
+              </p>
+            </div>
+          </li>
+        </ul>
       </div>
-      <div class="flex items-center mb-3">
-        <mat-icon class="mr-2 text-primary">mail_outline</mat-icon>
-        <a class="text-with-hover font-semibold  hover:underline" href="mailto:chrabieceline@outlook.fr">
-          chrabieceline&#64;outlook.fr</a>
+
+      <div class="form-card">
+        <h2 class="light-h2">Écrivez-<span class="strong">moi</span></h2>
+
+        <p class="text-sm text-gray-700">
+          Les champs marqués d'un astérisque (*) sont obligatoires.
+        </p>
+
+        <form (ngSubmit)="onSubmit()" [formGroup]="formData" novalidate>
+          <div class="form-group">
+            <label for="fullname">Votre nom et prénom *</label>
+            <input
+              id="fullname"
+              type="text"
+              formControlName="fullname"
+              autocomplete="name"
+              required
+              [attr.aria-invalid]="showError('fullname')"
+              [attr.aria-describedby]="showError('fullname') ? 'fullname-error' : null"
+            />
+            @if (showError('fullname')) {
+              <p class="field-error" id="fullname-error">Ce champ est obligatoire.</p>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="email">Votre adresse e-mail *</label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              required
+              [attr.aria-invalid]="showError('email')"
+              [attr.aria-describedby]="showError('email') ? 'email-error' : null"
+            />
+            @if (showError('email', 'required')) {
+              <p class="field-error" id="email-error">Ce champ est obligatoire.</p>
+            } @else if (showError('email', 'email')) {
+              <p class="field-error" id="email-error">
+                Le format de l'adresse e-mail est incorrect (exemple : nom&#64;domaine.fr).
+              </p>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Votre numéro de téléphone (facultatif)</label>
+            <input id="phone" type="tel" formControlName="phone" autocomplete="tel" />
+          </div>
+
+          <div class="form-group">
+            <label for="comment">Votre message *</label>
+            <textarea
+              id="comment"
+              rows="6"
+              formControlName="comment"
+              required
+              [attr.aria-invalid]="showError('comment')"
+              [attr.aria-describedby]="showError('comment') ? 'comment-error' : null"
+            ></textarea>
+            @if (showError('comment')) {
+              <p class="field-error" id="comment-error">Ce champ est obligatoire.</p>
+            }
+          </div>
+
+          <div class="form-group">
+            <div class="flex items-start gap-2">
+              <input
+                id="consent"
+                type="checkbox"
+                formControlName="consent"
+                required
+                class="mt-1 shrink-0"
+                [attr.aria-invalid]="showError('consent')"
+                [attr.aria-describedby]="showError('consent') ? 'consent-help consent-error' : 'consent-help'"
+              />
+              <label class="!font-normal !mb-0" for="consent">
+                J'accepte que mes données soient utilisées pour me recontacter dans le cadre
+                de ma demande. *
+              </label>
+            </div>
+            <p class="text-sm text-gray-700 mt-2" id="consent-help">
+              Aucun autre traitement ne sera effectué avec vos informations. Pour en savoir plus,
+              consultez la
+              <a routerLink="/politique-de-confidentialite" class="font-semibold text-primary underline">politique de confidentialité</a>.
+            </p>
+            @if (showError('consent')) {
+              <p class="field-error" id="consent-error">Vous devez accepter pour envoyer votre message.</p>
+            }
+          </div>
+
+          <div class="form-group">
+            <re-captcha
+              (errored)="resolved(false)"
+              (resolved)="resolved(true)"
+              formControlName="recaptcha"
+              siteKey="6LcolXYkAAAAAPb52Bxl9xTNvYpS5jQqRnKOODK4"
+            ></re-captcha>
+            @if (showError('recaptcha')) {
+              <p class="field-error" id="recaptcha-error">
+                Veuillez cocher la case « Je ne suis pas un robot ».
+              </p>
+            }
+          </div>
+
+          <button type="submit" class="big mt-2" [disabled]="status() === 'sending'">
+            {{ status() === 'sending' ? 'Envoi en cours…' : 'Envoyer le message' }}
+          </button>
+
+          <div role="status" aria-live="polite" class="mt-4">
+            @if (status() === 'success') {
+              <p class="form-message form-message--success">
+                Votre message a bien été envoyé. Je vous réponds au plus vite,
+                généralement sous 24 à 48 heures ouvrées.
+              </p>
+            }
+            @if (status() === 'error') {
+              <p class="form-message form-message--error">
+                Votre message n'a pas pu être envoyé. Merci de réessayer ou de me contacter
+                directement par téléphone ou par e-mail.
+              </p>
+            }
+            @if (submitted() && formData.invalid && status() !== 'sending') {
+              <p class="form-message form-message--error">
+                Le formulaire contient des erreurs : merci de corriger les champs signalés.
+              </p>
+            }
+          </div>
+        </form>
       </div>
-      <div class="flex items-center mb-3">
-        <mat-icon class="mr-2 text-primary" svgIcon="pin"></mat-icon>
-        <div>
-          <address class="mb-0"> 2 Rue du Berry - 44130 Blain</address>
-          <address class="mb-0"> 9 Avenue de Salonique - 44300 Nantes</address>
-        </div>
-      </div>
-      <div class="flex items-center mb-3">
-        <mat-icon class="mr-2" svgIcon="instagram"></mat-icon>
-        <a class="text-with-hover font-semibold  hover:underline" href="https://www.instagram.com/bien_avec_sa_thyroide_/"
-           target="_blank">&#64;bien_avec_sa_thyroide_</a>
-      </div>
-      <div class="flex items-center">
-        <mat-icon class="mr-2" svgIcon="facebook"></mat-icon>
-        <a class="text-with-hover font-semibold  hover:underline"
-           href="https://www.facebook.com/celinenaturopathie.naturopathie"
-           target="_blank">&#64;Céline Naturopathie</a>
-      </div>
+
     </div>
-  </article>
-  <article>
-    <p class="text-sm text-gray-700">
-      Les champs marqués d'un * sont obligatoires.
-    </p>
-    <form (ngSubmit)="onSubmit(formData.value)" [formGroup]="formData">
-      <div class="form-group">
-        <label for="email">Votre adresse e-mail *</label>
-        <input aria-describedby="email-error" formControlName="email" id="email" required type="email">
-        <p *ngIf="formData.controls['email'].hasError('email')" class="text-red-500 text-sm" id="email-error">
-          Le format est incorrect
-        </p>
-        <p *ngIf="formData.controls['email'].hasError('required') && formData.controls['email'].dirty"
-           class="text-red-500 text-sm" id="email-errors">
-          Le champs est requis
-        </p>
-      </div>
-      <div class="form-group">
-        <label for="phone">Votre numéro de téléphone</label>
-        <input aria-describedby="phone-error" formControlName="phone" id="phone" type="phone">
-      </div>
-      <div class="form-group">
-        <label for="fullname">Votre nom et prénom *</label>
-        <input aria-describedby="fullname-error" class="form-control" formControlName="fullname" id="fullname" required
-               type="text">
-        <p *ngIf="formData.controls['fullname'].hasError('required') && formData.controls['fullname'].dirty"
-           class="text-red-500 text-sm" id="fullname-error">
-          Le champs est
-          requis
-        </p>
-      </div>
-      <div class="form-group">
-        <label for="comment">Votre message *</label>
-        <textarea aria-describedby="comment-error" formControlName="comment" id="comment" required></textarea>
-        <p *ngIf="formData.controls['comment'].hasError('required') && formData.controls['comment'].dirty"
-           class="text-red-500 text-sm" id="comment-error">
-          Le champs est requis
-        </p>
-      </div>
-      <div class="flex items-start ">
-        <input formControlName="consent" id="checked-checkbox" type="checkbox">
-        <label class="ml-2 text-sm !font-normal" for="checked-checkbox">
-          En cochant cette case, j'accepte que mes données soient utilisées pour me recontacter dans le cadre de ma
-          demande. Aucun autre traitement ne sera effectué avec mes informations. Pour lire notre politique de
-          traitement des données, se référer aux mentions légales.
-        </label>
-      </div>
-      <re-captcha
-        (errored)="resolved(false)"
-        (resolved)="resolved(true)"
-        formControlName="recaptcha"
-        siteKey="6LcolXYkAAAAAPb52Bxl9xTNvYpS5jQqRnKOODK4"
-      ></re-captcha>
-      <button
-        [disabled]="!formData.valid"
-        class="bg-primary cursor-pointer disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-800 mt-4"
-        type="submit">Envoyer le message
-      </button>
-    </form>
   </article>
 </section>
 
-<section class="light-section">
-  <article class="!py-0 w-4/5 mx-auto">
 
-    <h2 class="w-4/5 mt-6 mx-auto inline-block">
+<section class="light-section pt-10">
+  <article class="w-4/5 mx-auto">
+
+    <h2 class="light-h2">
       <span class="strong">Questions fréquentes</span>
     </h2>
 
-    <div class="flex flex-col gap-4 lg:w-1/2">
-      <details class="rounded-lg bg-white p-5 shadow">
-        <summary class="cursor-pointer font-semibold ">
-          Comment se déroule une première consultation ?
-        </summary>
-
-        <p class="mt-4">
-          La première consultation dure environ <strong>1h30</strong>. Elle permet de faire un bilan complet de votre situation, de vos habitudes de vie, de votre alimentation et de vos symptômes afin de vous proposer un accompagnement entièrement personnalisé.
+    <div class="faq">
+      <details>
+        <summary>Comment se déroule une première consultation ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
+        <p>
+          La première consultation dure environ <strong>1 h 30</strong>. Elle permet de faire
+          le point sur votre situation, vos habitudes de vie, votre alimentation et vos
+          symptômes afin de vous proposer un accompagnement personnalisé.
         </p>
       </details>
 
-      <details class="rounded-lg bg-white p-5 shadow">
-        <summary class="cursor-pointer font-semibold ">
-          Les consultations sont-elles possibles en visioconférence ?
-        </summary>
-
-        <p class="mt-4">
-          Oui. Toutes les consultations peuvent être réalisées en <strong>visioconférence</strong>. Vous bénéficiez du même accompagnement et recevez votre compte rendu personnalisé comme lors d'une consultation en cabinet.
+      <details>
+        <summary>Les consultations sont-elles possibles en visioconférence ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
+        <p>
+          Oui. Les consultations de naturopathie, première consultation comme suivis, peuvent
+          se faire en visio, avec le même accompagnement et le même compte rendu qu'au cabinet.
+          La réflexologie plantaire, elle, a lieu uniquement au cabinet de Nantes.
+          <a routerLink="/cabinets/visio" class="font-semibold text-primary underline">Découvrir la consultation en visio</a>
         </p>
       </details>
 
-      <details class="rounded-lg bg-white p-5 shadow">
-        <summary class="cursor-pointer font-semibold ">
-          Où consultez-vous ?
-        </summary>
-
-        <p class="mt-4">
-          Je vous accueille en cabinet à <strong>Blain</strong> ainsi qu'à <strong>Nantes</strong>. Les consultations à distance sont également possibles partout en France.
+      <details>
+        <summary>Où consultez-vous ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
+        <p>
+          Je vous accueille au cabinet de
+          <a routerLink="/cabinets/nantes" class="font-semibold text-primary underline">Nantes</a> le mercredi
+          et au cabinet de
+          <a routerLink="/cabinets/blain" class="font-semibold text-primary underline">Blain</a> le reste de
+          la semaine. Les consultations en visio sont possibles partout dans le monde.
         </p>
       </details>
 
-      <details class="rounded-lg bg-white p-5 shadow">
-        <summary class="cursor-pointer font-semibold ">
-          Les consultations remplacent-elles un traitement médical ?
-        </summary>
-
-        <p class="mt-4">
-          Non. Mon accompagnement en naturopathie vient en complément du suivi réalisé par votre médecin ou votre endocrinologue. Je ne modifie jamais un traitement médical.
+      <details>
+        <summary>Les consultations remplacent-elles un traitement médical ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
+        <p>
+          Non. Mon accompagnement en naturopathie vient en complément du suivi réalisé par
+          votre médecin ou votre endocrinologue. Je ne modifie jamais un traitement médical.
         </p>
       </details>
 
-      <details class="rounded-lg bg-white p-5 shadow">
-        <summary class="cursor-pointer font-semibold ">
-          Puis-je vous contacter avant de prendre rendez-vous ?
-        </summary>
-
-        <p class="mt-4">
-          Bien sûr. Si vous avez un doute sur l'accompagnement le plus adapté à votre situation ou une question concernant mes consultations ou mes e-books, n'hésitez pas à me contacter par téléphone, par e-mail ou via le formulaire de cette page.
+      <details>
+        <summary>Puis-je vous contacter avant de prendre rendez-vous ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
+        <p>
+          Bien sûr. Si vous avez un doute sur l'accompagnement le plus adapté à votre
+          situation ou une question sur mes consultations ou mes
+          <a routerLink="/e-books" class="font-semibold text-primary underline">e-books</a>,
+          contactez-moi par téléphone, par e-mail ou via le formulaire de cette page.
         </p>
       </details>
 
-      <details class="rounded-lg bg-white p-5 shadow">
-        <summary class="cursor-pointer font-semibold ">
-          Sous quel délai me répondrez-vous ?
-        </summary>
-
-        <p class="mt-4">
-          Je fais mon possible pour répondre à toutes les demandes dans les meilleurs délais, généralement sous 24 à 48 heures ouvrées.
+      <details>
+        <summary>Sous quel délai me répondrez-vous ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
+        <p>
+          Je fais mon possible pour répondre à toutes les demandes dans les meilleurs délais,
+          généralement sous 24 à 48 heures ouvrées.
         </p>
       </details>
+    </div>
 
+    <div class="cta-card">
+      <h2 class="h3">Vous préférez réserver directement ?</h2>
+
+      <p>
+        Choisissez votre créneau en ligne, au cabinet de Nantes, de Blain ou en visio.
+        Tous les tarifs sont détaillés sur la
+        <a routerLink="/tarifs" class="font-semibold text-primary underline">page tarifs</a>.
+      </p>
+
+      <a
+        class="button big inline-block mt-4"
+        href="https://calendly.com/chrabieceline"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Prendre rendez-vous<span class="sr-only"> (nouvelle fenêtre)</span>
+      </a>
     </div>
 
   </article>

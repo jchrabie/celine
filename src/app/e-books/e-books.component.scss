@@ -1,0 +1,27 @@
+// Blocs partagés (soft-box, cta-card) : src/styles/_page-blocks.scss.
+
+// 3 colonnes comme avant ; flex-wrap centré pour que la dernière ligne incomplète
+// (ex. 4 ou 5 e-books) soit centrée au lieu d'être alignée à gauche.
+.ebook-grid {
+  @apply mx-auto flex w-11/12 flex-wrap justify-center gap-10 list-none p-0 my-10;
+
+  > li {
+    @apply flex w-full justify-center;
+
+    @screen md {
+      width: calc((100% - 2.5rem) / 2);
+    }
+
+    @screen lg {
+      width: calc((100% - 5rem) / 3);
+    }
+  }
+}
+
+.ebook-list {
+  @apply flex min-h-[10rem] flex-col gap-2 list-none p-0;
+
+  li {
+    @apply mx-2 grid grid-cols-[auto_1fr] gap-4;
+  }
+}

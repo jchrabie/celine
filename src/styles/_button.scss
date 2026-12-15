@@ -1,3 +1,6 @@
+// Contrastes texte blanc (WCAG AA ≥ 4,5:1) :
+//   primary #3d7661 ≈ 5,3:1 · secondary-darker #7e654c ≈ 5,4:1
+//   ⚠️ secondary #d29e5b ≈ 2,4:1 : jamais en fond d'un texte blanc.
 button, .button {
   @apply rounded-lg bg-primary text-white px-4 py-2 shadow min-h-[2rem] font-bold tracking-wide;
   transition: all ease-in-out .25s;
@@ -6,15 +9,15 @@ button, .button {
     @apply text-lg h-12;
   }
 
+  &:hover {
+    @apply bg-secondary-darker;
+  }
+
   &.secondary {
-    @apply bg-secondary;
+    @apply bg-secondary-darker;
 
     &:hover {
       @apply bg-primary;
     }
-  }
-
-  &:hover {
-    @apply bg-secondary;
   }
 }

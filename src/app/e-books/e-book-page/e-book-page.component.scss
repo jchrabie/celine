@@ -1,0 +1,158 @@
+// Mobile : fil d'Ariane, résumé (titre, prix, achat), galerie, contenu.
+// Desktop : galerie (collante) à gauche ; résumé puis contenu à droite.
+.ebook-page {
+  @apply mx-auto mt-10 grid w-11/12 items-start gap-x-12 gap-y-8;
+  grid-template-areas: 'crumbs' 'summary' 'gallery' 'content';
+
+  @screen lg {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'crumbs crumbs' 'gallery summary' 'gallery content';
+  }
+}
+
+.ebook-crumbs {
+  grid-area: crumbs;
+}
+
+.ebook-summary {
+  @apply flex flex-col items-start gap-4;
+  grid-area: summary;
+}
+
+.ebook-gallery {
+  @apply self-stretch;
+  grid-area: gallery;
+}
+
+.ebook-content {
+  grid-area: content;
+
+  > h2 {
+    @apply mt-0;
+  }
+}
+
+.ebook-title {
+  @apply m-0 flex flex-col gap-2 text-2xl font-bold leading-tight;
+
+  @screen md {
+    @apply text-3xl;
+  }
+
+  small {
+    @apply text-base font-medium text-primary;
+  }
+}
+
+.ebook-price {
+  @apply m-0 text-3xl font-black text-primary;
+}
+
+.ebook-facts {
+  @apply m-0 flex flex-wrap gap-2 list-none p-0;
+
+  li {
+    @apply flex items-center gap-2 rounded-full border border-secondary-light bg-secondary-lighter px-3 py-1 text-sm;
+  }
+
+  mat-icon {
+    @apply h-5 w-5 text-xl leading-5 text-primary;
+  }
+}
+
+.ebook-cta {
+  @apply w-full;
+
+  @screen sm {
+    @apply w-auto;
+  }
+}
+
+.ebook-list {
+  @apply my-3 flex flex-col gap-2 list-none p-0;
+
+  li {
+    @apply grid grid-cols-[auto_1fr] gap-3;
+  }
+}
+
+.ebook-checkout {
+  @apply mt-6 block rounded-2xl border-0 bg-white shadow-xl;
+}
+
+#achat {
+  @apply pt-10;
+}
+
+// Dernière section, blanche : pas de vague en bas.
+.ebook-more {
+  @apply pb-16 pt-10;
+  min-height: 0;
+}
+
+// Titre ciblé par le bouton d'achat : marge au-dessus après le défilement.
+// Focus déplacé par script sur un titre (non interactif) : pas d'anneau.
+#ebook-purchase-title {
+  scroll-margin-top: 2rem;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.ebook-link {
+  @apply flex-row items-center justify-start gap-4;
+
+  img {
+    @apply h-20 w-20 shrink-0 rounded object-cover;
+  }
+}
+
+.ebook-author {
+  @apply my-12 flex flex-col items-center gap-6 rounded-2xl bg-secondary-lighter p-6 text-center;
+
+  @screen sm {
+    @apply flex-row items-start text-left;
+  }
+
+  img {
+    @apply h-32 w-24 shrink-0 rounded-lg object-cover shadow-md;
+  }
+}
+
+:host ::ng-deep .request-form {
+  @apply mt-6 w-full rounded-2xl bg-white p-4 shadow-xl;
+
+  @screen md {
+    @apply p-8;
+  }
+
+  re-captcha {
+    @apply block;
+
+    @media (max-width: 420px) {
+      transform: scale(0.85);
+      transform-origin: 0 0;
+    }
+  }
+
+  .field-error {
+    @apply mt-1 text-sm font-semibold text-red-700;
+  }
+
+  [aria-invalid='true'] {
+    @apply border-red-700;
+  }
+
+  .form-message {
+    @apply rounded-lg border-l-4 p-4 text-sm;
+
+    &--success {
+      @apply border-primary bg-secondary-lighter;
+    }
+
+    &--error {
+      @apply border-red-700 bg-red-50 text-red-800;
+    }
+  }
+}

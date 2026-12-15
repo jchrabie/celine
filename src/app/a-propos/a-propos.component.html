@@ -1,128 +1,205 @@
 <app-layout>
-  Je suis <strong>Céline</strong> et je vous
-  accompagne pour retrouver un <strong>confort de vie</strong> en
-  optimisant
-  le fonctionnement de votre <strong>thyroïde</strong>.
+  Je suis <strong>Céline</strong>, naturopathe spécialisée dans les troubles de la
+  <strong>thyroïde</strong>. Je vous accompagne pour retrouver un
+  <strong>confort de vie</strong> au quotidien, <strong>en complément de votre suivi médical</strong>.
 </app-layout>
-<section class="white-section mt-12">
-  <article class="grid gap-10 md:grid-cols-3 !py-0 w-4/5 mx-auto mt-12 grid-article">
-    <div class="photo-wrapper">
-      <img width="600px" height="600px" alt="Photo du cabinet et de Céline Chrabié" src="assets/img/a_propos.png">
+
+<section class="white-section pt-10">
+  <article class="w-4/5 mx-auto">
+    <div class="split">
+      <div class="photo-wrapper">
+        <img
+          src="assets/img/a_propos.png"
+          width="500"
+          height="500"
+          alt="Céline Chrabie, naturopathe, et son cabinet de consultation"
+        />
+      </div>
+
+      <div>
+        <h2 class="light-h2">Mon <span class="strong">parcours</span></h2>
+
+        <p>
+          Après un cursus de deux ans pour devenir <strong>naturopathe</strong>, je me suis
+          tournée vers les solutions naturelles et fondamentales pour prendre soin de cette
+          petite merveille qu'est la <strong>glande thyroïde</strong>.
+        </p>
+
+        <p>
+          J'ai consacré mon mémoire à la <strong>maladie de Hashimoto</strong>, puis j'ai
+          continué à me former auprès de différents laboratoires, sur les troubles thyroïdiens,
+          la maladie de Hashimoto et les maladies auto-immunes en général.
+        </p>
+
+        <h3>Mes références</h3>
+        <ul class="chips" aria-label="Auteurs et praticiens de référence">
+          <li>Izabella Wentz</li>
+          <li>Dr Benoît Claeys</li>
+          <li>Dr Résimont</li>
+          <li>Dr Cosserat</li>
+        </ul>
+      </div>
     </div>
 
-    <div class="block p-6 bg-secondary-light rounded-lg shadow-xl">
-      <h3>Mon parcours</h3>
-      <p class="text-justify">
-        Après avoir suivi un cursus de deux ans pour devenir <strong>naturopathe</strong>, 
-        je me suis tournée vers les <strong>solutions naturelles et fondamentales</strong> 
-        pour prendre soin de cette petite merveille qu'est la <strong>glande thyroïde</strong>.
+    <div class="soft-box">
+      <h3>Mon approche</h3>
+      <p>
+        Mon approche s'appuie sur les connaissances scientifiques et s'oriente vers la
+        médecine fonctionnelle. Je veille à un <strong>apport nutritionnel optimal</strong>
+        et à l'équilibre entre le <strong>foie</strong>, les <strong>intestins</strong> et
+        les <strong>glandes surrénales</strong>, qui entretiennent une relation étroite avec
+        la thyroïde.
       </p>
-      <p class="text-justify">
-        J'ai donc consacré mon mémoire à la maladie d'<strong>Hashimoto</strong>, 
-        puis j'ai continué à me former en participant à des formations proposées par différents laboratoires,
-        axées sur les <strong>troubles thyroïdiens</strong>, <strong>la maladie d'Hashimoto</strong> et les maladies auto-immunes en général.</p>
-      <p class="text-justify">
-        J'ai approfondi mes connaissances en consultant divers ouvrages. 
-        Mes principales références incluent <strong>Izabella Wentz</strong>, <strong>le Dr. Benoît Claeys</strong>, le Dr. Résimont, le Dr. Cosserat,
-        et d'autres experts renommés.
+      <p class="mb-0">
+        La naturopathie intervient <strong>en complément du suivi médical</strong> : elle ne
+        remplace ni un diagnostic, ni un traitement prescrit par votre médecin.
       </p>
-      <p class="text-justify">
-        Mon approche est résolument <strong>scientifique</strong> et s'oriente vers la médecine fonctionnelle.
-        Je veille à garantir un <strong>apport nutritionnel optimal</strong> ainsi qu'un <strong>équilibre harmonieux</strong>
-        entre le <strong>foie</strong>, les <strong>intestins</strong> et surtout les <strong>glandes surrénales</strong>, 
-        qui entretiennent une relation étroite avec la <strong>thyroïde</strong>.</p>
     </div>
-  </article>
-  <article class="flex justify-center align-middle mt-10">
-    <a  href="https://calendly.com/chrabieceline" target="_blank" class="button big">
-      Je prends rendez-vous !</a>
+
+    <h2 class="light-h2 mt-16">Ce que <span class="strong">j'accompagne</span></h2>
+
+    <ul class="card-grid">
+      <li>
+        <a class="link-card" routerLink="/hypothyroidie">
+          <span class="link-card-title">
+            Hypothyroïdie
+            <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+          </span>
+          <span>Avec ou sans traitement, avec ou sans ablation de la thyroïde.</span>
+        </a>
+      </li>
+      <li>
+        <a class="link-card" routerLink="/hashimoto">
+          <span class="link-card-title">
+            Maladie de Hashimoto
+            <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+          </span>
+          <span>Alimentation, hygiène de vie et gestion de l'inflammation.</span>
+        </a>
+      </li>
+      <li>
+        <a class="link-card" routerLink="/reflexologie">
+          <span class="link-card-title">
+            Réflexologie plantaire thaï
+            <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+          </span>
+          <span>Une séance d'1 heure au cabinet de Nantes pour relâcher les tensions.</span>
+        </a>
+      </li>
+    </ul>
   </article>
 </section>
 
-<section class="light-section">
-  <article class="!py-0 w-4/5 mx-auto">
-    <h2 class="relative mb-14 mt-0">Où je <span class="strong">consulte</span></h2>
-    <p>Je vous accueille à <strong>Nantes</strong> les mercredi et à <strong>Blain (44)</strong> le reste de la semaine en cabinet, et propose également des <strong>consultations à distance</strong> (en visio), accessibles à toutes et tous, quel que soit votre lieu de résidence.</p>
+<section class="light-section pt-10">
+  <article class="w-4/5 mx-auto">
+    <h2 class="light-h2">Où je <span class="strong">consulte</span></h2>
 
-    <h4>Consultations sur Blain et dans les villes alentours</h4>
-    <p>Voici quelques-unes des communes où mes accompagnements en naturopathie sont particulièrement accessibles :</p>
-   <ul>
-      <li><mat-icon class="text-primary">check</mat-icon> <strong>Blain</strong></li>
-      <li><mat-icon class="text-primary">check</mat-icon> <strong>Nantes</strong></li>
-      <li><mat-icon class="text-primary">check</mat-icon> <strong>Redon</strong></li>
-      <li><mat-icon class="text-primary">check</mat-icon> <strong>Savenay</strong></li>
-      <li><mat-icon class="text-primary">check</mat-icon> <strong>Pontchâteau</strong></li>
-      <li><mat-icon class="text-primary">check</mat-icon> <strong>Nort-sur-Erdre</strong></li>
-      <li><mat-icon class="text-primary">check</mat-icon> <strong>Nozay</strong></li>
-      <li><mat-icon class="text-primary">check</mat-icon> <strong>Plessé</strong></li>
-      <li><mat-icon class="text-primary">check</mat-icon> <strong>Le Gâvre</strong></li>
-      <li><mat-icon class="text-primary">check</mat-icon> <strong>Bouvron</strong></li>
-      <li><mat-icon class="text-primary">check</mat-icon> <strong>Fay-de-Bretagne</strong></li>
-      <li><mat-icon class="text-primary">check</mat-icon> <strong>La Chevallerais</strong></li>
+    <ul class="card-grid">
+      <li>
+        <a class="link-card" routerLink="/cabinets/nantes">
+          <span class="link-card-title">
+            Cabinet de Nantes
+            <mat-icon aria-hidden="true">location_on</mat-icon>
+          </span>
+          <span>Le <strong>mercredi</strong>, au 9 avenue de Salonique.</span>
+        </a>
+      </li>
+      <li>
+        <a class="link-card" routerLink="/cabinets/blain">
+          <span class="link-card-title">
+            Cabinet de Blain
+            <mat-icon aria-hidden="true">location_on</mat-icon>
+          </span>
+          <span>Le reste de la semaine, au 2 rue du Berry.</span>
+        </a>
+      </li>
+      <li>
+        <a class="link-card" routerLink="/cabinets/visio">
+          <span class="link-card-title">
+            En visio
+            <mat-icon aria-hidden="true">videocam</mat-icon>
+          </span>
+          <span>
+            Avec Google Meet, où que vous habitiez : un suivi tout aussi complet,
+            sans déplacement.
+          </span>
+        </a>
+      </li>
     </ul>
 
-
-    <h4>Consultations en visio</h4>
-    <p>Si vous habitez hors département ou si vous préférez éviter les déplacements, je propose des consultations en ligne via Zoom. Le suivi est tout aussi efficace, avec un accès facile à vos documents et protocoles personnalisés.</p>
-
-    <h4>Spécialisation : Thyroïde</h4>
-    <p>Je suis spécialisée dans l'accompagnement naturel des troubles de la thyroïde, notamment l’<strong>hypothyroïdie</strong> et la <strong>thyroïdite de Hashimoto</strong>. Mes outils : nutrition, plantes, gestion du stress, hygiène de vie.</p>
-
+    <h3>Autour de Blain et de Nantes</h3>
+    <ul class="chips" aria-label="Communes proches des cabinets">
+      <li>Blain</li>
+      <li>Nantes</li>
+      <li>Redon</li>
+      <li>Savenay</li>
+      <li>Pontchâteau</li>
+      <li>Nort-sur-Erdre</li>
+      <li>Nozay</li>
+      <li>Plessé</li>
+      <li>Le Gâvre</li>
+      <li>Bouvron</li>
+      <li>Fay-de-Bretagne</li>
+      <li>La Chevallerais</li>
+    </ul>
   </article>
 </section>
-  
+
 <section class="white-section mt-10">
   <article class="!py-0 w-4/5 mx-auto">
     <h2 class="mx-auto">
-      Mes approches <span class="strong">naturelles</span> 
+      Mes approches <span class="strong">naturelles</span>
     </h2>
     <ul class="card-wrapper">
       <li>
         <app-mini-card icon="hygiene" title="Hygiène de vie">
-          La gestion du stress, l'activité physique ou encore les produits cosmétiques seront minutieusement pris en considération, car leur influence sur la 
-          <strong class="text-primary">thyroïde</strong> est significative.
+          La gestion du stress, l'activité physique ou encore les produits cosmétiques sont
+          pris en considération, car leur influence sur la
+          <strong class="text-primary">thyroïde</strong> est importante.
         </app-mini-card>
       </li>
       <li>
         <app-mini-card icon="micro" title="Micro-nutrition">
-          Les carences fréquemment observées dans le cas de la <strong class="text-primary">maladie d'Hashimoto</strong> 
+          Les carences fréquemment observées dans le cas de la <strong class="text-primary">maladie de Hashimoto</strong>
           ont un impact défavorable sur le fonctionnement de la <strong class="text-primary">thyroïde</strong>.
         </app-mini-card>
       </li>
       <li>
         <app-mini-card icon="hydro" title="Hydrothérapie">
-          Que ce soit par l'optimisation de l'<strong class="text-primary">hydratation</strong> ou par l'application de
-          l'<strong class="text-primary">argile verte</strong>, 
-          ces méthodes favorisent une élimination en douceur des <strong class="text-primary">toxines</strong>. 
+          Que ce soit par l'optimisation de l'<strong class="text-primary">hydratation</strong> ou par l'application
+          d'<strong class="text-primary">argile verte</strong>, ces méthodes soutiennent en douceur
+          les fonctions d'<strong class="text-primary">élimination</strong>.
         </app-mini-card>
       </li>
       <li>
         <app-mini-card icon="phyto" title="Phytothérapie">
-          J'utilise les propriétés des <strong class="text-primary">plantes</strong> pour soutenir 
-          le bon fonctionnement des <strong class="text-primary">organes</strong> ou pour corriger d'éventuels dysfonctionnements.
+          J'utilise les propriétés des <strong class="text-primary">plantes</strong> pour soutenir
+          le bon fonctionnement des <strong class="text-primary">organes</strong>.
         </app-mini-card>
       </li>
       <li>
-        <app-mini-card icon="gemmo" title="Gémmothérapie">
-          Tout comme la phytothérapie, la gemmothérapie se révèle être un allié précieux pour rétablir 
-          l'<strong class="text-primary">équilibre fonctionnel</strong> ou soulager les <strong class="text-primary">symptômes</strong>.
+        <app-mini-card icon="gemmo" title="Gemmothérapie">
+          Tout comme la phytothérapie, la gemmothérapie est une alliée précieuse pour accompagner
+          l'<strong class="text-primary">équilibre fonctionnel</strong> et le
+          <strong class="text-primary">confort</strong> au quotidien.
         </app-mini-card>
       </li>
       <li>
         <app-mini-card icon="aroma" title="Aromathérapie">
-          Lors de <strong class="text-primary">dysbiose</strong>, de 
-          <strong class="text-primary"><abbr title="Small Intestinal Bacterial Overgrowth" lang="en">SIBO</abbr></strong> 
-          ou même de <strong class="text-primary">candidose</strong>, l'aromathérapie devient un outil précieux pour lutter contre 
-          la prolifération bactérienne et rétablir l'équilibre.
+          En cas de <strong class="text-primary">dysbiose</strong>, de
+          <strong class="text-primary"><abbr title="Small Intestinal Bacterial Overgrowth" lang="en">SIBO</abbr></strong>
+          ou de <strong class="text-primary">candidose</strong>, l'aromathérapie peut accompagner
+          le rééquilibrage de la flore intestinale.
         </app-mini-card>
       </li>
     </ul>
   </article>
 </section>
+
 <section class="light-section">
   <article class="w-4/5 mx-auto pt-10">
     <h2 class="mx-auto">
-      Les retours de mes <span class="strong">consultants</span> 
+      Les retours de mes <span class="strong">consultants</span>
     </h2>
     <ul class="card-wrapper">
       <li>
@@ -156,5 +233,24 @@
         </app-mini-card>
       </li>
     </ul>
+
+    <div class="cta-card">
+      <h2 class="h3">Envie d'échanger sur votre situation ?</h2>
+
+      <p>
+        Prenez rendez-vous à Nantes, à Blain ou en visio. Une question avant de vous lancer ?
+        <a routerLink="/contact" class="font-semibold text-primary underline">Contactez-moi</a>
+        ou consultez les <a routerLink="/tarifs" class="font-semibold text-primary underline">tarifs</a>.
+      </p>
+
+      <a
+        class="button big inline-block mt-4"
+        href="https://calendly.com/chrabieceline"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Prendre rendez-vous<span class="sr-only"> (nouvelle fenêtre)</span>
+      </a>
+    </div>
   </article>
 </section>

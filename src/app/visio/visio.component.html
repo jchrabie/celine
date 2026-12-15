@@ -1,15 +1,9 @@
 <app-layout>
-  Je vous propose également des consultations de
-  <strong>naturopathie en visioconférence</strong>, pour vous accompagner
-  autour des troubles de la <strong>thyroïde</strong>, de
-  <strong>l'hypothyroïdie</strong> et de la
-  <strong>maladie de Hashimoto</strong>.
-  <br /><br />
-
-  La consultation à distance vous permet de bénéficier d'un accompagnement
-  personnalisé, où que vous soyez en France, toujours
+  Je vous propose des consultations de <strong>naturopathie en visioconférence</strong>
+  pour vous accompagner autour des troubles de la <strong>thyroïde</strong>, de
+  l'<strong>hypothyroïdie</strong> et de la <strong>maladie de Hashimoto</strong>,
+  où que vous soyez dans le monde, toujours
   <strong>en complément de votre suivi médical</strong>.
-
   <br />
 
   <a
@@ -18,209 +12,201 @@
     target="_blank"
     rel="noopener noreferrer"
   >
-    Prendre rendez-vous
+    Prendre rendez-vous<span class="sr-only"> (nouvelle fenêtre)</span>
   </a>
 </app-layout>
 
-<section class="white-section mt-8">
+
+<section class="white-section pt-10">
   <article class="w-4/5 mx-auto">
+
+    <dl class="key-facts">
+      <div class="key-fact">
+        <mat-icon aria-hidden="true">videocam</mat-icon>
+        <dt>Outil</dt>
+        <dd>Google Meet</dd>
+      </div>
+      <div class="key-fact">
+        <mat-icon aria-hidden="true">schedule</mat-icon>
+        <dt>Durée</dt>
+        <dd>1 h 30 par consultation</dd>
+      </div>
+      <div class="key-fact">
+        <mat-icon aria-hidden="true">public</mat-icon>
+        <dt>Depuis</dt>
+        <dd>Partout dans le monde</dd>
+      </div>
+    </dl>
+
     <h2 class="light-h2">
       La naturopathie <span class="strong">à distance</span>
     </h2>
 
     <p>
-      La consultation en visioconférence vous permet de bénéficier d'un
-      accompagnement personnalisé sans avoir à vous déplacer.
+      La consultation en visio vous offre le même accompagnement personnalisé qu'au
+      cabinet, <strong>au même tarif</strong>, sans avoir à vous déplacer.
     </p>
 
-    <p class="mt-4">
-      Elle peut être particulièrement adaptée si vous habitez loin de Blain
-      ou de Nantes, si vos déplacements sont compliqués ou si vous préférez
-      consulter depuis chez vous.
+    <ul class="card-grid">
+      <li class="card">
+        <mat-icon aria-hidden="true">travel_explore</mat-icon>
+        <div>
+          <h3 class="h4 m-0">Vous habitez loin</h3>
+          <p>De Blain, de Nantes, ailleurs en France ou à l'étranger.</p>
+        </div>
+      </li>
+      <li class="card">
+        <mat-icon aria-hidden="true">home</mat-icon>
+        <div>
+          <h3 class="h4 m-0">Vous préférez rester chez vous</h3>
+          <p>Fatigue, emploi du temps chargé ou déplacements compliqués.</p>
+        </div>
+      </li>
+      <li class="card">
+        <mat-icon aria-hidden="true">sync</mat-icon>
+        <div>
+          <h3 class="h4 m-0">Vous alternez</h3>
+          <p>
+            Vous pouvez faire une consultation au cabinet de
+            <a routerLink="/cabinets/nantes" class="font-semibold text-primary underline">Nantes</a> ou de
+            <a routerLink="/cabinets/blain" class="font-semibold text-primary underline">Blain</a>,
+            puis vos suivis en visio.
+          </p>
+        </div>
+      </li>
+    </ul>
+
+    <p>
+      Je vous accompagne notamment autour de
+      l'<a routerLink="/hypothyroidie" class="font-semibold text-primary underline">hypothyroïdie</a>
+      et de la <a routerLink="/hashimoto" class="font-semibold text-primary underline">maladie de Hashimoto</a>.
     </p>
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
-      <div>
-        <h3>Échanger</h3>
-        <p>
-          Prenez le temps de parler de votre situation, de vos habitudes et
-          de vos attentes depuis chez vous.
-        </p>
-      </div>
-
-      <div>
-        <h3>Personnaliser</h3>
-        <p>
-          Votre accompagnement est adapté à votre alimentation, votre mode de
-          vie et vos objectifs.
-        </p>
-      </div>
-
-      <div>
-        <h3>Être accompagné</h3>
-        <p>
-          Vous bénéficiez d'un suivi personnalisé, au même titre qu'une
-          consultation au cabinet.
-        </p>
-      </div>
-    </div>
   </article>
 </section>
 
-<section class="light-section pt-6">
+
+<section class="light-section pt-10">
   <article class="w-4/5 mx-auto">
+
     <h2 class="light-h2">
       Comment se déroule une <span class="strong">consultation en visio</span> ?
     </h2>
 
-    <p>
-      La première consultation dure environ 1h30. Elle permet de prendre le
-      temps d'échanger sur votre situation et de construire un accompagnement
-      adapté à votre quotidien.
-    </p>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-      <div>
-        <h3>1. Échanger</h3>
+    <ol class="steps">
+      <li>
+        <h3>Réserver</h3>
+        <p>Vous choisissez votre créneau en ligne sur Calendly.</p>
+      </li>
+      <li>
+        <h3>Recevoir le lien</h3>
+        <p>Le lien Google Meet vous est envoyé dans l'e-mail de confirmation de Calendly.</p>
+      </li>
+      <li>
+        <h3>Échanger</h3>
         <p>
-          Nous faisons le point sur votre situation, vos attentes et les
-          raisons qui vous amènent à consulter.
+          Nous faisons le point sur votre situation, votre alimentation, votre hygiène
+          de vie et vos objectifs.
         </p>
-      </div>
-
-      <div>
-        <h3>2. Comprendre</h3>
+      </li>
+      <li>
+        <h3>Mettre en place</h3>
         <p>
-          Nous abordons notamment votre alimentation et votre hygiène de vie
-          afin d'avoir une vision globale de votre quotidien.
+          Vous recevez un compte rendu détaillé avec des changements concrets,
+          intégrables progressivement dans votre quotidien.
         </p>
-      </div>
+      </li>
+    </ol>
 
-      <div>
-        <h3>3. Personnaliser</h3>
-        <p>
-          Les différentes pistes proposées sont adaptées à votre situation,
-          vos habitudes et vos objectifs.
-        </p>
-      </div>
-
-      <div>
-        <h3>4. Mettre en place</h3>
-        <p>
-          Nous définissons ensemble des changements concrets et
-          progressivement intégrables dans votre quotidien.
-        </p>
-      </div>
+    <div class="soft-box">
+      <h3>Avant votre rendez-vous</h3>
+      <ul class="check-list">
+        <li><mat-icon aria-hidden="true">check</mat-icon><span>Installez-vous dans un endroit calme.</span></li>
+        <li><mat-icon aria-hidden="true">check</mat-icon><span>Vérifiez votre connexion internet.</span></li>
+        <li><mat-icon aria-hidden="true">check</mat-icon><span>Prévoyez un ordinateur, une tablette ou un téléphone.</span></li>
+        <li><mat-icon aria-hidden="true">check</mat-icon><span>Gardez à portée de main le lien Google Meet reçu par e-mail.</span></li>
+        <li><mat-icon aria-hidden="true">check</mat-icon><span>Préparez vos <strong>derniers bilans sanguins</strong>.</span></li>
+      </ul>
     </div>
 
-    <p class="mt-10">
-      À l'issue de la consultation, vous recevez un compte rendu détaillé
-      reprenant les différents éléments abordés ensemble.
-    </p>
   </article>
 </section>
 
-<section class="white-section pt-6">
+
+<section class="white-section pt-10">
   <article class="w-4/5 mx-auto">
-    <h2 class="light-h2">
-      Une consultation depuis <span class="strong">chez vous</span>
-    </h2>
 
-    <div class="grid lg:grid-cols-2 gap-10">
-      <div>
-        <p>
-          La visioconférence vous permet de consulter sans avoir à vous
-          déplacer jusqu'à l'un des cabinets.
-        </p>
-
-        <p class="mt-4">
-          Il vous suffit de disposer d'une connexion internet et d'un endroit
-          calme pour pouvoir échanger sereinement pendant la consultation.
-        </p>
-      </div>
-
-      <div>
-        <h3>Avant votre rendez-vous</h3>
-
-        <ul>
-          <li>Installez-vous dans un endroit calme.</li>
-          <li>Vérifiez votre connexion internet.</li>
-          <li>Prévoyez un ordinateur, une tablette ou un téléphone.</li>
-        </ul>
-      </div>
-    </div>
-  </article>
-</section>
-
-<section class="light-section pt-6">
-  <article class="!py-0 w-4/5 mx-auto">
     <h2 class="light-h2">
       <span class="strong">Questions fréquentes</span>
     </h2>
 
-    <div class="flex flex-col gap-4 lg:w-1/2 mx-auto">
-      <details class="rounded-lg bg-white p-5 shadow">
-        <summary>
-          Où puis-je consulter en visioconférence ?
-        </summary>
+    <div class="faq">
+      <details>
+        <summary>Depuis où puis-je consulter en visio ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
         <p>
-          Les consultations en visioconférence peuvent être réalisées depuis
-          chez vous, où que vous soyez en France.
+          De chez vous, partout dans le monde : il suffit d'une connexion internet et
+          d'un endroit calme.
         </p>
       </details>
 
-      <details class="rounded-lg bg-white p-5 shadow">
-        <summary>
-          Quelle est la durée de la première consultation ?
-        </summary>
+      <details>
+        <summary>Quel outil utilisez-vous pour la visio ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
         <p>
-          La première consultation dure environ 1h30 afin de prendre le temps
-          d'échanger sur votre situation et vos habitudes.
+          Les consultations ont lieu sur Google Meet. Le lien de connexion vous est envoyé
+          dans l'e-mail de confirmation de Calendly, après votre réservation.
         </p>
       </details>
 
-      <details class="rounded-lg bg-white p-5 shadow">
-        <summary>
-          Comment prendre rendez-vous ?
-        </summary>
+      <details>
+        <summary>La consultation en visio est-elle au même tarif qu'au cabinet ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
         <p>
-          Vous pouvez choisir directement votre créneau de consultation en
-          ligne.
+          Oui, le tarif et la durée sont identiques.
+          <a routerLink="/tarifs" class="font-semibold text-primary underline">Voir les tarifs des consultations</a>
         </p>
       </details>
 
-      <details class="rounded-lg bg-white p-5 shadow">
-        <summary>
-          La naturopathie remplace-t-elle mon suivi médical ?
-        </summary>
+      <details>
+        <summary>Combien de temps dure une consultation ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
         <p>
-          Non. La naturopathie intervient en complément de votre suivi
-          médical et ne remplace ni un diagnostic ni un traitement prescrit
-          par un professionnel de santé.
+          La première consultation comme les consultations de suivi durent environ 1 h 30.
+        </p>
+      </details>
+
+      <details>
+        <summary>Dois-je préparer des documents ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
+        <p>
+          Oui, pensez à préparer vos derniers bilans sanguins : ils permettent d'adapter
+          les conseils à votre situation.
+        </p>
+      </details>
+
+      <details>
+        <summary>La naturopathie remplace-t-elle mon suivi médical ?<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
+        <p>
+          Non. La naturopathie intervient en complément de votre suivi médical et ne
+          remplace ni un diagnostic ni un traitement prescrit par un professionnel de santé.
         </p>
       </details>
     </div>
-  </article>
-</section>
 
-<section class="py-6 min-h-14">
-  <article class="w-4/5 mx-auto text-center">
-    <h2 class="light-h2">
-      Prêt à <span class="strong">faire le point</span> ?
-    </h2>
+    <div class="cta-card">
+      <h2 class="h3">Prête ou prêt à faire le point ?</h2>
 
-    <p>
-      Réservez votre consultation en visioconférence et prenons le temps
-      d'échanger sur votre situation.
-    </p>
+      <p>
+        Réservez votre consultation en visio et prenons le temps d'échanger sur votre
+        situation. Une question avant de vous lancer ?
+        <a routerLink="/contact" class="font-semibold text-primary underline">Contactez-moi</a>.
+      </p>
 
-    <a
-      class="button big inline-block mt-4 mb-10"
-      href="https://calendly.com/chrabieceline"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Prendre rendez-vous
-    </a>
+      <a
+        class="button big inline-block mt-4"
+        href="https://calendly.com/chrabieceline"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Prendre rendez-vous<span class="sr-only"> (nouvelle fenêtre)</span>
+      </a>
+    </div>
+
   </article>
 </section>
