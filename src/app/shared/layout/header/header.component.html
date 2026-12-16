@@ -22,7 +22,9 @@
             (click)="toggleGroup(item, $event)"
           >
             {{ item.label }}
-            <mat-icon aria-hidden="true">expand_more</mat-icon>
+            <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
           </button>
           <ul class="submenu" [id]="groupId(item)">
             @for (child of item.children; track child.path) {

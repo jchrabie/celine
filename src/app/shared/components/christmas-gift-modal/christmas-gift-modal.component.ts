@@ -7,7 +7,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 
 interface Snowflake {
   readonly left: number;
@@ -20,6 +20,7 @@ interface Snowflake {
 @Component({
   selector: 'app-christmas-gift-modal',
   standalone: true,
+  imports: [NgTemplateOutlet],
   templateUrl: './christmas-gift-modal.component.html',
   styleUrl: './christmas-gift-modal.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

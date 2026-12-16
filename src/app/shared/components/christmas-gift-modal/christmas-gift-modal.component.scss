@@ -149,7 +149,7 @@ h2 em {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 12px;
   min-height: 54px;
   padding: 13px 28px;
   border: 2px solid #e6c27f;
@@ -172,6 +172,26 @@ h2 em {
 .gift-cta:focus-visible {
   outline: 3px solid var(--christmas-green);
   outline-offset: 4px;
+}
+
+.gift-cta-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  margin-left: -10px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fffaf1;
+}
+
+.gift-cta-icon svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--christmas-red);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .gift-cta-disabled {
@@ -211,24 +231,27 @@ h2 em {
 .gift-fab {
   position: fixed;
   z-index: 1199;
-  right: max(22px, env(safe-area-inset-right));
-  bottom: max(22px, env(safe-area-inset-bottom));
-  display: grid;
-  width: 68px;
-  height: 68px;
-  place-items: center;
-  border: 2px solid #e6c27f;
-  border-radius: 50%;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 6px 22px 6px 6px;
+  border: 1px solid rgb(230 194 127 / 70%);
+  border-radius: 999px;
   color: #fffaf1;
-  background: var(--christmas-red);
-  box-shadow: 0 8px 26px rgb(0 0 0 / 25%);
+  background: linear-gradient(135deg, var(--christmas-green-light), var(--christmas-green) 70%);
+  box-shadow: 0 10px 28px rgb(20 54 41 / 35%), inset 0 1px 0 rgb(255 255 255 / 18%);
+  font: inherit;
+  text-align: left;
   cursor: pointer;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition: transform 200ms ease, box-shadow 200ms ease;
 }
 
 .gift-fab:hover {
-  transform: translateY(-3px) rotate(-4deg);
-  box-shadow: 0 12px 30px rgb(0 0 0 / 30%);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgb(20 54 41 / 42%), inset 0 1px 0 rgb(255 255 255 / 18%);
 }
 
 .gift-fab:focus-visible {
@@ -236,30 +259,71 @@ h2 em {
   outline-offset: 4px;
 }
 
+.gift-fab-icon {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 2px solid #e6c27f;
+  border-radius: 50%;
+  background: var(--christmas-red);
+}
+
+.gift-fab-icon::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 2px solid #e6c27f;
+  border-radius: 50%;
+  opacity: 0;
+  animation: gift-pulse 3s ease-out infinite;
+}
+
 .gift-fab svg {
-  width: 34px;
-  height: 34px;
+  width: 26px;
+  height: 26px;
   fill: none;
-  stroke: white;
+  stroke: #fffaf1;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 2;
-  animation: gift-dring 2.5s ease-in-out infinite;
+  stroke-width: 2.4;
   transform-origin: 50% 35%;
+  animation: gift-dring 3s ease-in-out infinite;
+}
+
+.gift-fab-text {
+  display: grid;
+  line-height: 1.15;
+}
+
+.gift-fab-eyebrow {
+  color: #f3d28f;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.gift-fab-label {
+  color: #fffaf1;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+@keyframes gift-pulse {
+  0% { opacity: .9; transform: scale(.9); }
+  60%, 100% { opacity: 0; transform: scale(1.25); }
 }
 
 @keyframes gift-dring {
-  0%, 100% {
-    transform: rotate(0) scale(1);
-  }
-
-  4% { transform: rotate(-12deg) scale(1.04); }
-  8% { transform: rotate(12deg) scale(1.04); }
-  12% { transform: rotate(-9deg) scale(1.02); }
-  16% { transform: rotate(8deg) scale(1.02); }
-  20% { transform: rotate(-4deg); }
-  24% { transform: rotate(3deg); }
-  28% { transform: rotate(0) scale(1); }
+  0%, 30%, 100% { transform: rotate(0); }
+  5% { transform: rotate(-12deg); }
+  10% { transform: rotate(10deg); }
+  15% { transform: rotate(-6deg); }
+  20% { transform: rotate(4deg); }
 }
 
 @keyframes snowfall {
@@ -314,8 +378,16 @@ h2 em {
   }
 
   .gift-fab {
-    width: 60px;
-    height: 60px;
+    min-height: 56px;
+    padding-right: 18px;
+  }
+
+  .gift-fab-eyebrow {
+    display: none;
+  }
+
+  .gift-fab-label {
+    font-size: .95rem;
   }
 }
 
@@ -323,6 +395,7 @@ h2 em {
   .christmas-backdrop,
   .christmas-dialog,
   .gift-fab svg,
+  .gift-fab-icon::after,
   .snowflake {
     animation: none !important;
   }

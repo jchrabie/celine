@@ -55,9 +55,18 @@ nav {
   @apply bg-transparent shadow-none font-normal tracking-normal p-0 min-h-0 rounded-none gap-0;
   color: inherit;
 
-  mat-icon {
-    @apply text-xl leading-none h-5 w-5;
+  .nav-chevron {
+    @apply ml-1 h-4 w-4 text-primary;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
     transition: transform 0.2s ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 }
 
@@ -93,7 +102,7 @@ nav {
     display: block;
   }
 
-  > .nav-group-toggle mat-icon {
+  > .nav-group-toggle .nav-chevron {
     transform: rotate(180deg);
   }
 }
