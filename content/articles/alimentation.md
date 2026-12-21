@@ -35,4 +35,4 @@ Avant de chercher des solutions complexes, certaines bases peuvent être intére
 * Veiller à une hydratation suffisante 
 * Prendre le temps de mastiquer en conscience
 
-Ces recommandations restent générales et ne remplacent pas une évaluation personnalisée.
+> Ces recommandations restent générales et ne remplacent pas une évaluation personnalisée.
