@@ -1,34 +1,25 @@
-import { AfterContentChecked, ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { BlogService } from '../shared/services/blog.service';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { shareReplay } from 'rxjs';
+import { articleIsoDate, articleLongDate, BlogService } from '../shared/services/blog.service';
 import { BreadcrumbsComponent } from '../shared/components/breadcrumbs/breadcrumbs.component';
-import { AbstractLayoutComponent, LayoutComponent } from '../shared/layout';
-import { LayoutService } from '../shared/services/layout.service';
 
+/** Page /blog : même structure que /e-books (en-tête compact + cartes horizontales). */
 @Component({
   selector: 'app-blog',
   standalone: true,
-  imports: [AsyncPipe, RouterLink, 
-    LayoutComponent,
-    BreadcrumbsComponent
-  ],
+  imports: [AsyncPipe, RouterLink, MatIconModule, BreadcrumbsComponent],
   templateUrl: './blog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class BlogComponent extends AbstractLayoutComponent implements AfterContentChecked {
-  #layoutService = inject(LayoutService);
+export class BlogComponent {
   private readonly blogService = inject(BlogService);
 
-  readonly articles$ = this.blogService.getArticles();
-  
-  ngAfterContentChecked() {
-    this.#layoutService.updateConfig({
-      title: 'Blog naturopathie : <strong>thyroïde, Hashimoto</strong> et hypothyroïdie',
-      backgroundImage: 'plage.webp',
-      body: this.bodyLayout,
-      subtitle: this.subtitleLayout,
-    });
-  }
+  /** Partagé entre l'en-tête et la liste : un seul appel à GitHub. */
+  readonly articles$ = this.blogService.getArticles().pipe(shareReplay(1));
 
+  readonly isoDate = articleIsoDate;
+  readonly longDate = articleLongDate;
 }

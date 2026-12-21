@@ -1,73 +1,106 @@
-<app-layout>
-      Retrouvez mes conseils et ressources pour mieux comprendre votre
-      thyroïde et prendre soin de votre équilibre au quotidien.
-</app-layout>
-<section class="light-section pt-6">
-  <article class="w-4/5 mx-auto">
-  <nav app-breadcrumbs ></nav>
-    <h2 class="light-h2 mt-4">
-      <span class="strong">Articles</span>
-    </h2>
+<!-- En-tête compact propre à la page (comme /e-books, sans layout partagé) : H1 unique. -->
+<section class="blog-hero">
+  <div class="blog-wrap blog-hero-grid">
+    <nav app-breadcrumbs></nav>
+    <div class="blog-hero-text">
+      <h1>Blog naturopathie : <strong>thyroïde, Hashimoto</strong> et hypothyroïdie</h1>
+      <img class="blog-underline" src="/assets/svg/primary-underline.svg" alt="" aria-hidden="true" width="240" height="20" />
+      <p class="blog-intro">
+        Retrouvez mes conseils et ressources pour mieux comprendre votre <strong>thyroïde</strong>
+        et prendre soin de votre équilibre au quotidien.
+      </p>
+    </div>
 
+    <!-- Visuel : les images des 3 derniers articles en éventail (décoratif, les articles sont listés plus bas). -->
+    @if (articles$ | async; as articles) {
+      @if (articles.length) {
+        <div class="blog-hero-fan" aria-hidden="true">
+          @for (article of articles.slice(0, 3); track article.slug) {
+            @if (article.image) {
+              <img [src]="article.image" alt="" width="320" height="220" fetchpriority="high" />
+            }
+          }
+        </div>
+      }
+    }
+  </div>
+</section>
+
+<!-- Articles : cartes horizontales, entièrement cliquables (lien étiré sur le titre). -->
+<section class="blog-section" aria-labelledby="articles-title">
+  <div class="blog-wrap">
+    <h2 id="articles-title" class="blog-h2">Tous les <span class="strong">articles</span></h2>
 
     @if (articles$ | async; as articles) {
       @if (articles.length) {
-        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-10">
-
+        <ul class="post-list">
           @for (article of articles; track article.slug) {
-            <article
-              class="bg-white rounded-xl shadow overflow-hidden flex flex-col"
-            >
+            <li class="post">
               @if (article.image) {
-                <a
-                  [routerLink]="['/blog/article', article.slug]"
-                  class="block overflow-hidden"
-                >
-                  <img
-                    [src]="article.image"
-                    [alt]="article.title"
-                    width="640"
-                    height="360"
-                    loading="lazy"
-                    class="w-full aspect-[16/9] object-cover transition-transform duration-300 hover:scale-105"
-                  />
-                </a>
+                <img class="post-cover" [src]="article.image" alt="" width="320" height="220" loading="lazy" />
+              } @else {
+                <span class="post-cover post-cover-empty" aria-hidden="true"></span>
               }
-
-              <div class="p-6 flex flex-col flex-1">
-
-                <p class="text-sm opacity-70">
-                  {{ article.date }}
-                </p>
-
-                <h3 class="mt-2">
-                  {{ article.title }}
+              <div class="post-body">
+                <span class="post-badge">
+                  <span class="sr-only">Publié le </span>
+                  <time [attr.datetime]="isoDate(article.date)">{{ longDate(article.date) }}</time>
+                </span>
+                <h3 class="post-title">
+                  <a class="post-link" [routerLink]="['/blog/article', article.slug]">{{ article.title }}</a>
                 </h3>
-
                 @if (article.description) {
-                  <p class="mt-3 flex-1">
-                    {{ article.description }}
-                  </p>
+                  <p class="post-desc">{{ article.description }}</p>
                 }
-
-                <a
-                  [routerLink]="['/blog/article', article.slug]"
-                  class="button inline-block mt-6 self-start"
-                >
-                  Lire l'article
-                </a>
-
               </div>
-            </article>
+              <p class="post-foot" aria-hidden="true">
+                <span class="post-more">Lire l'article <mat-icon>arrow_forward</mat-icon></span>
+              </p>
+            </li>
           }
-
-        </div>
+        </ul>
       } @else {
-        <p class="text-center mt-10">
-          Aucun article disponible pour le moment.
-        </p>
+        <p>Aucun article disponible pour le moment.</p>
       }
     }
+  </div>
+</section>
+
+<section class="light-section pt-10">
+  <article class="w-4/5 mx-auto">
+
+    <div class="soft-box">
+      <h2 class="h3">Envie d'aller plus loin ?</h2>
+      <p>
+        Mes <a routerLink="/e-books" class="font-semibold text-primary underline">e-books</a> regroupent repères,
+        menus et recettes pour avancer à votre rythme.
+      </p>
+      <p class="mb-0">
+        Ces articles donnent des repères généraux : ils ne remplacent ni une consultation, ni
+        un avis médical. La naturopathie intervient <strong>en complément de votre suivi médical</strong>.
+      </p>
+    </div>
+
+    <div class="cta-card">
+      <h2 class="h3">Besoin d'un accompagnement personnalisé ?</h2>
+
+      <p>
+        Prenez rendez-vous pour une consultation de naturopathie à Nantes, à Blain ou
+        <a routerLink="/cabinets/visio" class="font-semibold text-primary underline">en visio</a>.
+        Découvrez aussi mon accompagnement de
+        l'<a routerLink="/hypothyroidie" class="font-semibold text-primary underline">hypothyroïdie</a>
+        et de la <a routerLink="/hashimoto" class="font-semibold text-primary underline">maladie de Hashimoto</a>.
+      </p>
+
+      <a
+        class="button big inline-block mt-4"
+        href="https://calendly.com/chrabieceline"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Prendre rendez-vous<span class="sr-only"> (nouvelle fenêtre)</span>
+      </a>
+    </div>
 
   </article>
 </section>

@@ -1,44 +1,105 @@
 @if (article$ | async; as article) {
-  <app-layout>
-    {{article.description}}
-  </app-layout>
-  <section class="light-section pt-6">
-    <article class="w-4/5 mx-auto">
-      <nav app-breadcrumbs ></nav>
-
-      <div class="max-w-3xl mx-auto">
-
-        <div class="mt-4">
-          <markdown [data]="article.content"></markdown>
-        </div>
-
+  <!-- En-tête compact (comme /blog et /e-books, sans layout partagé) : H1 unique = titre de l'article. -->
+  <section class="blog-hero">
+    <div class="blog-wrap blog-hero-grid">
+      <div class="blog-hero-text">
+        <h1>{{ article.title }}</h1>
+        <img class="blog-underline" src="/assets/svg/primary-underline.svg" alt="" aria-hidden="true" width="240" height="20" />
+        @if (article.description) {
+          <p class="blog-intro">{{ article.description }}</p>
+        }
       </div>
-
-    </article>
+      @if (article.image) {
+        <!-- Illustration de l'article (le titre est juste à côté : alt vide). -->
+        <img class="article-hero-img" [src]="article.image" alt="" width="640" height="480" fetchpriority="high" />
+      }
+    </div>
   </section>
 
-  <section class="py-6">
-    <article class="w-4/5 mx-auto text-center">
-
-      <p class="mt-10">
-        Vous souhaitez aller plus loin dans votre accompagnement ?
+  <section class="blog-section article-body">
+    <div class="blog-wrap">
+      <!-- Sous le bandeau (comme les autres pages) : fil d'Ariane, puis date et auteure. -->
+      <nav app-breadcrumbs></nav>
+      <p class="article-meta">
+        <span class="post-badge">
+          <span class="sr-only">Publié le </span>
+          <time [attr.datetime]="isoDate(article.date)">{{ longDate(article.date) }}</time>
+        </span>
+        <span class="post-badge">Par Céline Chrabie, naturopathe</span>
       </p>
+      <markdown class="article-content block" [data]="article.content"></markdown>
+    </div>
+  </section>
 
-      <a
-        class="button big inline-block mt-4"
-        href="https://calendly.com/chrabieceline"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Prendre rendez-vous
-      </a>
+  <!-- Maillage interne : les autres articles, au même format que la liste du blog. -->
+  @if (others$ | async; as others) {
+    @if (others.length) {
+      <section class="blog-section pt-0" aria-labelledby="others-title">
+        <div class="blog-wrap">
+          <h2 id="others-title" class="blog-h2">À lire <span class="strong">aussi</span></h2>
+          <ul class="post-list">
+            @for (other of others; track other.slug) {
+              <li class="post">
+                @if (other.image) {
+                  <img class="post-cover" [src]="other.image" alt="" width="320" height="220" loading="lazy" />
+                } @else {
+                  <span class="post-cover post-cover-empty" aria-hidden="true"></span>
+                }
+                <div class="post-body">
+                  <span class="post-badge">
+                    <span class="sr-only">Publié le </span>
+                    <time [attr.datetime]="isoDate(other.date)">{{ longDate(other.date) }}</time>
+                  </span>
+                  <h3 class="post-title">
+                    <a class="post-link" [routerLink]="['/blog/article', other.slug]">{{ other.title }}</a>
+                  </h3>
+                  @if (other.description) {
+                    <p class="post-desc">{{ other.description }}</p>
+                  }
+                </div>
+                <p class="post-foot" aria-hidden="true">
+                  <span class="post-more">Lire l'article <mat-icon>arrow_forward</mat-icon></span>
+                </p>
+              </li>
+            }
+          </ul>
+          <a routerLink="/blog" class="article-back">
+            <mat-icon aria-hidden="true">arrow_back</mat-icon> Tous les articles du blog
+          </a>
+        </div>
+      </section>
+    }
+  }
 
-      <div class="mt-6">
+  <section class="light-section pt-10">
+    <article class="w-4/5 mx-auto">
+
+      <div class="soft-box">
+        <h2 class="h3">À savoir</h2>
+        <p class="mb-0">
+          Cet article donne des repères généraux : il ne remplace ni une consultation, ni un avis médical.
+          La naturopathie intervient <strong>en complément de votre suivi médical</strong>.
+        </p>
+      </div>
+
+      <div class="cta-card">
+        <h2 class="h3">Besoin d'un accompagnement personnalisé ?</h2>
+
+        <p>
+          Prenez rendez-vous pour une consultation de naturopathie à Nantes, à Blain ou
+          <a routerLink="/cabinets/visio" class="font-semibold text-primary underline">en visio</a>.
+          Découvrez aussi mon accompagnement de
+          l'<a routerLink="/hypothyroidie" class="font-semibold text-primary underline">hypothyroïdie</a>
+          et de la <a routerLink="/hashimoto" class="font-semibold text-primary underline">maladie de Hashimoto</a>.
+        </p>
+
         <a
-          routerLink="/blog"
-          class="hover:underline hover:text-primary text-secondary-dark flex justify-center"
+          class="button big inline-block mt-4"
+          href="https://calendly.com/chrabieceline"
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          <mat-icon>chevron_left</mat-icon> Retour aux articles
+          Prendre rendez-vous<span class="sr-only"> (nouvelle fenêtre)</span>
         </a>
       </div>
 

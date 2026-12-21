@@ -1,0 +1,283 @@
+// Blog (/blog et /blog/article/…), calqué sur /e-books. Global : partagé par la liste et les articles.
+
+.blog-wrap {
+  @apply mx-auto w-11/12 max-w-6xl;
+}
+
+// Les <section> ont une hauteur minimale globale de 400 px : ici la hauteur suit le contenu.
+.blog-hero,
+.blog-section {
+  min-height: 0;
+}
+
+// ───── En-tête compact ─────
+.blog-hero {
+  @apply bg-secondary-light pb-8 pt-6;
+
+  h1 {
+    @apply mb-0 mt-6 text-2xl font-bold;
+
+    // Article : pas de fil d'Ariane au-dessus, le titre ouvre le bandeau.
+    &:first-child {
+      @apply mt-2;
+    }
+
+    strong {
+      @apply text-primary;
+    }
+
+    @screen md {
+      @apply text-3xl;
+    }
+  }
+}
+
+.blog-hero-grid {
+  @apply grid items-center gap-x-10;
+
+  > nav {
+    @apply col-span-full;
+  }
+
+  @screen lg {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  }
+}
+
+.blog-underline {
+  @apply my-2 w-60;
+}
+
+.blog-intro {
+  @apply mb-0 max-w-3xl text-lg;
+}
+
+// Images des derniers articles en éventail (comme les couvertures des e-books).
+.blog-hero-fan {
+  @apply relative mx-auto mt-8 hidden h-44 w-full max-w-md;
+
+  @screen sm {
+    @apply block;
+  }
+
+  @screen lg {
+    @apply mt-0 h-52;
+  }
+
+  img {
+    @apply absolute top-1/2 h-32 w-44 rounded-xl border-4 border-white object-cover shadow-lg;
+
+    @screen lg {
+      @apply h-36 w-48;
+    }
+
+    &:nth-child(1) {
+      @apply left-1/2 z-20;
+      transform: translate(-50%, -50%);
+    }
+
+    &:nth-child(2) {
+      @apply left-0 z-10;
+      transform: translateY(-50%) rotate(-7deg);
+    }
+
+    &:nth-child(3) {
+      @apply right-0 z-10;
+      transform: translateY(-50%) rotate(7deg);
+    }
+  }
+}
+
+// ───── Articles : cartes horizontales ─────
+.blog-section {
+  @apply py-12;
+}
+
+.blog-h2 {
+  @apply mb-8 mt-0;
+}
+
+.post-list {
+  @apply m-0 grid list-none gap-5 p-0;
+}
+
+.post {
+  @apply relative grid items-center gap-x-6 gap-y-3 rounded-2xl border border-secondary-light bg-white p-5 shadow-sm;
+  grid-template-columns: 6rem 1fr;
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+
+  @screen md {
+    grid-template-columns: 11rem 1fr auto;
+  }
+
+  // Toute la carte est cliquable : l'effet au survol est donc justifié.
+  &:hover {
+    @apply border-primary shadow-lg;
+    transform: translateY(-2px);
+
+    .post-more mat-icon {
+      transform: translateX(3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &:hover {
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+.post-cover {
+  @apply aspect-square h-auto w-full self-start rounded-md object-cover shadow-md;
+
+  @screen md {
+    @apply aspect-[4/3];
+  }
+}
+
+.post-cover-empty {
+  @apply block bg-secondary-light;
+}
+
+.post-body {
+  @apply flex min-w-0 flex-col gap-2;
+}
+
+.post-badge {
+  @apply inline-block self-start rounded-full bg-secondary/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-secondary-darker;
+}
+
+.post-title {
+  @apply m-0 text-lg leading-snug;
+}
+
+// Lien étiré sur toute la carte ; le focus clavier entoure la carte entière.
+.post-link {
+  @apply text-primary no-underline;
+
+  &::after {
+    @apply absolute inset-0 rounded-2xl;
+    content: '';
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: 3px solid theme('colors.primary');
+      outline-offset: 3px;
+    }
+  }
+}
+
+.post-desc {
+  @apply m-0 line-clamp-3 text-sm;
+}
+
+.post-foot {
+  @apply col-span-2 m-0 flex items-center justify-end border-t border-secondary-light pt-3;
+
+  @screen md {
+    @apply col-span-1 h-full border-l border-t-0 pl-6 pt-0;
+    min-width: 9rem;
+  }
+}
+
+.post-more {
+  @apply flex items-center gap-1 whitespace-nowrap font-semibold text-primary;
+
+  mat-icon {
+    @apply h-5 w-5 text-xl leading-5;
+    transition: transform 0.2s;
+  }
+}
+
+// ───── Page article ─────
+.article-hero-img {
+  @apply mx-auto mt-6 aspect-[4/3] h-auto w-full max-w-md rounded-2xl border-4 border-white object-cover shadow-lg;
+
+  @screen lg {
+    @apply mt-0 max-w-none;
+  }
+}
+
+.article-body {
+  @apply pt-6;
+}
+
+.article-meta {
+  @apply mx-auto mb-6 mt-6 flex max-w-3xl flex-wrap items-center gap-2;
+}
+
+// Texte Markdown (CMS) : colonne de lecture confortable, titres et listes au style du site.
+.article-content {
+  @apply mx-auto max-w-3xl text-base leading-relaxed;
+
+  h2 {
+    @apply mb-3 mt-10 text-xl text-primary;
+
+    @screen md {
+      @apply text-2xl;
+    }
+  }
+
+  h3 {
+    @apply mb-2 mt-8 text-lg;
+  }
+
+  p,
+  li {
+    @apply leading-relaxed;
+  }
+
+  p {
+    @apply mb-4;
+  }
+
+  ul,
+  ol {
+    @apply mb-4 flex flex-col gap-1 pl-6;
+  }
+
+  ul {
+    @apply list-disc;
+  }
+
+  ol {
+    @apply list-decimal;
+  }
+
+  li::marker {
+    @apply text-primary;
+  }
+
+  strong {
+    @apply text-gray-900;
+  }
+
+  a {
+    @apply font-semibold text-primary underline;
+  }
+
+  blockquote {
+    @apply my-6 border-l-4 border-primary bg-white p-4 italic;
+  }
+
+  img {
+    @apply my-6 h-auto max-w-full rounded-xl shadow-md;
+  }
+
+  > :first-child {
+    @apply mt-0;
+  }
+}
+
+.article-back {
+  @apply mt-8 inline-flex min-h-[44px] items-center gap-1 font-semibold text-primary underline;
+
+  mat-icon {
+    @apply h-5 w-5 text-xl leading-5;
+  }
+}

@@ -1,12 +1,10 @@
 import { Component, ViewEncapsulation, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { map, shareReplay, switchMap, tap } from 'rxjs';
-import { BlogArticle, BlogService } from '../../shared/services/blog.service';
+import { combineLatest, map, shareReplay, tap } from 'rxjs';
+import { articleIsoDate, articleLongDate, BlogArticle, BlogService } from '../../shared/services/blog.service';
 import { AsyncPipe } from '@angular/common';
 import { BreadcrumbsComponent } from '../../shared/components/breadcrumbs/breadcrumbs.component';
 import { MarkdownModule } from 'ngx-markdown';
-import { AbstractLayoutComponent, LayoutComponent } from 'src/app/shared/layout';
-import { LayoutService } from 'src/app/shared/services/layout.service';
 import { MatIconModule } from '@angular/material/icon';
 import { TagService } from 'src/app/shared/services/tag.service';
 
@@ -14,26 +12,18 @@ import { TagService } from 'src/app/shared/services/tag.service';
   selector: 'app-article',
   templateUrl: './article.component.html',
   standalone: true,
-  styles: [` h2 { margin-bottom: .5rem; } `],
-  imports: [AsyncPipe, BreadcrumbsComponent, MarkdownModule, LayoutComponent, RouterLink, MatIconModule],
+  // Styles : src/styles/_blog.scss (global, partagé avec /blog ; le Markdown est rendu hors encapsulation).
+  imports: [AsyncPipe, BreadcrumbsComponent, MarkdownModule, RouterLink, MatIconModule],
   encapsulation: ViewEncapsulation.None
 })
-export class ArticleComponent extends AbstractLayoutComponent {
+export class ArticleComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly blogService = inject(BlogService);
-  private readonly layoutService = inject(LayoutService);
   private readonly tagService = inject(TagService);
 
    readonly article$ = this.route.data.pipe(
     map(data => data['article'] as BlogArticle),
     tap(article => {
-      this.layoutService.updateConfig({
-        title: article.title,
-        backgroundImage: article.image?.replace('/assets/img/', '') ?? '',
-        body: this.bodyLayout,
-        subtitle: this.subtitleLayout,
-      });
-
       const baseUrl = 'https://www.bien-avec-sa-thyroide.com';
       const canonical = `${baseUrl}/blog/article/${encodeURIComponent(article.slug)}`;
       const imagePath = article.image
@@ -42,7 +32,7 @@ export class ArticleComponent extends AbstractLayoutComponent {
 
       this.tagService.setSeo({
         type: `/blog/article/${article.slug}`,
-        title: `${article.title} | Bien avec sa thyroïde`,
+        title: `${article.title.trim()} | Céline Chrabie`,
         name: article.title,
         imagePath,
         imageAlt: article.title,
@@ -54,4 +44,12 @@ export class ArticleComponent extends AbstractLayoutComponent {
     }),
     shareReplay({ bufferSize: 1, refCount: true })
   );
+
+  /** Les 3 articles les plus récents, hors article courant (bloc « À lire aussi »). */
+  readonly others$ = combineLatest([this.article$, this.blogService.getArticles()]).pipe(
+    map(([article, articles]) => articles.filter(other => other.slug !== article.slug).slice(0, 3))
+  );
+
+  readonly isoDate = articleIsoDate;
+  readonly longDate = articleLongDate;
 }

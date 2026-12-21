@@ -231,9 +231,10 @@
         </a>
       </li>
       <li>
-        <a class="link-card" routerLink="/e-books/50-recettes-fraicheur">
-          <span class="link-card-title">50 recettes fraîcheur<mat-icon aria-hidden="true">menu_book</mat-icon></span>
-          <span class="link-card-meta">E-book · recettes</span>
+        <!-- Collection (un e-book par saison) plutôt qu'un volume précis : le lien reste juste toute l'année. -->
+        <a class="link-card" routerLink="/e-books" fragment="recettes-de-saison-title">
+          <span class="link-card-title">Recettes de saison<mat-icon aria-hidden="true">menu_book</mat-icon></span>
+          <span class="link-card-meta">E-books · 50 recettes anti-inflammatoires par saison</span>
         </a>
       </li>
     </ul>

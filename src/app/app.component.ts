@@ -63,10 +63,17 @@ export class AppComponent {
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
-        this.main.nativeElement.scrollTo?.({
-          top: 0,
-          behavior: 'smooth'
-        });
+        const fragment = this.router.parseUrl(this.router.url).fragment;
+        if (fragment && typeof window !== 'undefined') {
+          // Lien vers une ancre (ex. /e-books#recettes-de-saison-title) : <main> est le conteneur de
+          // défilement (anchorScrolling ne le gère pas). On attend que la page soit affichée.
+          setTimeout(() => this.main.nativeElement.ownerDocument.getElementById(fragment)?.scrollIntoView({ block: 'start' }));
+        } else {
+          this.main.nativeElement.scrollTo?.({
+            top: 0,
+            behavior: 'smooth'
+          });
+        }
 
         const header: Header = getHeaderByType(this.router.url);
 

@@ -12,6 +12,30 @@ export interface BlogArticle {
   content: string;
 }
 
+/**
+ * Date du CMS (« 23/09/2026 », jj/mm/aaaa) → horodatage. new Date() ne comprend pas ce format
+ * (Invalid Date) : sans cette conversion, le tri des articles était aléatoire.
+ */
+export function articleTime(date: string): number {
+  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(date?.trim() ?? '');
+  const time = match ? Date.UTC(+match[3], +match[2] - 1, +match[1]) : new Date(date).getTime();
+  return Number.isNaN(time) ? 0 : time;
+}
+
+/** « 23/09/2026 » → « 2026-09-23 » (attribut datetime). */
+export function articleIsoDate(date: string): string | null {
+  const time = articleTime(date);
+  return time ? new Date(time).toISOString().slice(0, 10) : null;
+}
+
+/** « 23/09/2026 » → « 23 septembre 2026 ». */
+export function articleLongDate(date: string): string {
+  const time = articleTime(date);
+  return time
+    ? new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(time)
+    : date;
+}
+
 interface GithubFile {
   name: string;
   download_url: string;
@@ -50,11 +74,7 @@ export class BlogService {
       )
     ),
     map((articles: BlogArticle[]) =>
-      articles.sort(
-        (a, b) =>
-          new Date(b.date).getTime() -
-          new Date(a.date).getTime()
-      )
+      articles.sort((a, b) => articleTime(b.date) - articleTime(a.date))
     )
   );
 }

@@ -337,3 +337,8 @@
 .season-price {
   @apply text-sm font-semibold text-primary;
 }
+
+// Arrivée depuis un lien /e-books#…-title : laisse voir le haut du bandeau de la collection.
+.collection-title {
+  scroll-margin-top: 6rem;
+}

@@ -316,7 +316,9 @@ export const headers: Header[] = [
 ];
 
 export function getHeaderByType(type: string): Header {
-  return headers.find(header => header.type === type) ?? headers[0];
+  // Ignore ?query et #fragment : /e-books#… garde le title/canonical de /e-books (pas ceux de l'accueil).
+  const path = type.split(/[?#]/)[0] || '/';
+  return headers.find(header => header.type === path) ?? headers[0];
 }
 
 export function getLinks(): Link[] {

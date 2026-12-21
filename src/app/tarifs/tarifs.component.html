@@ -101,15 +101,15 @@
     <app-mini-card title="Formule Chrysalide" imageSrc="img/chrysalide.png">
       <div class="flex flex-col items-center h-24 justify-center mb-6">
         <span class="text-sm text-gray-500 line-through">
-          130€
+          <span class="sr-only">Valeur à l'unité : </span>{{ chrysalide.value }}€
         </span>
 
         <span class="text-4xl font-black leading-none">
-          120€
+          {{ chrysalide.price }}€
         </span>
 
         <span class="mt-2 rounded-full bg-secondary/15 text-secondary-darker px-3 py-1 text-xs font-semibold uppercase tracking-wide">
-          Économisez 10€
+          Économisez {{ chrysalide.saving }}€
         </span>
       </div>
 
@@ -134,15 +134,15 @@
     <app-mini-card title="Formule Métamorphose" imageSrc="img/metamorphose.png">
       <div class="flex flex-col items-center h-24 justify-center mb-6">
         <span class="text-sm text-gray-500 line-through">
-          220€
+          <span class="sr-only">Valeur à l'unité : </span>{{ metamorphose.value }}€
         </span>
 
         <span class="text-4xl font-black leading-none">
-          200€
+          {{ metamorphose.price }}€
         </span>
 
         <span class="mt-2 rounded-full bg-secondary/15 text-secondary-darker px-3 py-1 text-xs font-semibold uppercase tracking-wide">
-          Économisez 20€
+          Économisez {{ metamorphose.saving }}€
         </span>
       </div>
 
@@ -167,15 +167,15 @@
     <app-mini-card title="Formule Envol du papillon" imageSrc="img/envol.png">
       <div class="flex flex-col items-center h-24 justify-center mb-6">
         <span class="text-sm text-gray-500 line-through">
-          280€
+          <span class="sr-only">Valeur à l'unité : </span>{{ envol.value }}€
         </span>
 
         <span class="text-4xl font-black leading-none">
-          250€
+          {{ envol.price }}€
         </span>
 
         <span class="mt-2 rounded-full bg-secondary/15 text-secondary-darker px-3 py-1 text-xs font-semibold uppercase tracking-wide">
-          Économisez 30€
+          Économisez {{ envol.saving }}€
         </span>
       </div>
 
