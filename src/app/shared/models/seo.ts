@@ -32,6 +32,11 @@ export interface StructuredData {
   offer?: Offer;
   /** Type « FAQPage » : questions / réponses affichées sur la page. */
   faq?: FaqItem[];
+  /** Type « Person » : métier et sujets d'expertise ; l'image est celle de la page (imagePath). */
+  jobTitle?: string;
+  knowsAbout?: string[];
+  imageWidth?: number;
+  imageHeight?: number;
 }
 
 export interface FaqItem {

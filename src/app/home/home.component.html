@@ -6,14 +6,14 @@
 <section class="white-section">
   <ul class="card-wrapper -mt-8">
     <li>
-      <app-mini-card link="/a-propos" title="A propos de moi" icon="person">
-        Je suis <strong class="text-primary">Céline naturopathe</strong>. J'exerce sur
-        <strong class="text-primary">Nantes</strong>, <strong class="text-primary">Blain</strong> et en <strong class="text-primary">visio</strong>. <br>
-        Je vous accompagne pour retrouver un <strong class="text-primary">confort de vie</strong> en optimisant votre santée
+      <app-mini-card link="/reflexologie" linkLabel="Découvrir la réflexologie" title="Réflexologie plantaire" icon="reflexo">
+        Je vous propose des séances de <strong class="text-primary">réflexologie plantaire thaïlandaise</strong> d'<strong class="text-primary">1 heure</strong>
+        à <strong class="text-primary">Nantes</strong>, alliant <strong class="text-primary">pressions profondes</strong> et
+        <strong class="text-primary">lissages enveloppants</strong>.
       </app-mini-card>
     </li>
     <li>
-      <app-mini-card link="/hypothyroidie" title="Hypothyroïdie" icon="thyroide">
+      <app-mini-card link="/hypothyroidie" linkLabel="L'accompagnement hypothyroïdie" title="Hypothyroïdie" icon="thyroide">
         Que vous soyez avec ou sans
         <strong class="text-primary">traitement</strong>,
         que vous ayez subi ou non une <strong class="text-primary">ablation</strong>
@@ -21,67 +21,107 @@
       </app-mini-card>
     </li>
     <li>
-      <app-mini-card link="/hashimoto" title="Hashimoto" icon="immunology">
+      <app-mini-card link="/hashimoto" linkLabel="L'accompagnement Hashimoto" title="Hashimoto" icon="immunology">
         Si vous avez déclaré la maladie d'<strong class="text-primary">Hashimoto</strong>,
         je peux vous accompagner vers une régulation de votre <strong class="text-primary">système immunitaire</strong>
         et une diminution de l'<strong class="text-primary">inflammation</strong>.
       </app-mini-card>
     </li>
   </ul>
+
   <div class="flex justify-center items-center mt-20">
     <a class="button" href="https://calendly.com/chrabieceline" target="_blank" rel="noopener noreferrer">Je prends un rendez-vous<span class="sr-only"> (nouvelle fenêtre)</span></a>
   </div>
   <div class="block-promo mt-10">
-    <img class="block-promo--img" src="assets/img/e-book.png" alt="" width="1010" height="1391" loading="lazy" />
+    <img
+      class="block-promo--img home-covers"
+      src="assets/e-book/e-books-couvertures.webp"
+      alt="Couvertures des e-books de Céline Chrabie : Hashimoto, menus et recettes de saison"
+      width="886"
+      height="373"
+      loading="lazy"
+    />
     <div class="block-promo--txt">
-      <p class="text-2xl sm:text-3xl font-semibold">Découvrez mes guides pratiques pour mieux comprendre et gérer vos troubles thyroïdiens.</p>
+      <h2 class="home-promo-title">Découvrez mes guides pratiques pour mieux comprendre et gérer vos troubles thyroïdiens.</h2>
       <a class="button" routerLink="/e-books">Voir mes e-books</a>
+    </div>
+  </div>
+  <!-- « Votre naturopathe » : portrait visible (image principale de la page pour Google), après la promo e-books. -->
+  <div class="home-about">
+    <img
+      src="assets/img/celine.webp"
+      alt="Portrait de Céline Chrabie, naturopathe spécialisée dans les troubles de la thyroïde"
+      width="382"
+      height="510"
+      loading="lazy"
+    />
+    <div>
+      <h2 class="h3 mt-0">Votre naturopathe</h2>
+      <p>
+        <strong>Céline Chrabie</strong>, naturopathe certifiée. Je me suis spécialisée dans les
+        <strong>troubles de la thyroïde</strong>, l'<strong>hypothyroïdie</strong> et la <strong>maladie de Hashimoto</strong>,
+        et je vous accompagne toujours <strong>en complément de votre suivi médical</strong>.
+      </p>
+      <a routerLink="/a-propos" class="font-semibold text-primary underline">Découvrir mon parcours</a>
     </div>
   </div>
 </section>
 <section class="light-section pt-10">
   <article class="!py-0 w-4/5 mx-auto">
-    <h2 class="mx-auto"><span class="strong">Témoignages</span></h2>
+    <h2><span class="strong">Témoignages</span></h2>
 
     <p *ngIf="rating !== null && totalReviews !== null"><strong>Note Google :</strong> {{ rating }} / 5 ({{ totalReviews }} avis)</p>
 
-    <ul class="card-wrapper">
-      <li>
-        <app-mini-card icon="fatigue" title="Diminution de la fatigue">
-          <q>Je n'ai plus ce <strong>sentiment de fatigue</strong> que j'avais les après-midi.</q>
-        </app-mini-card>
+    <ul class="stack-list home-results">
+      <li class="card">
+        <img width="32" height="32" alt="" aria-hidden="true" src="/assets/svg/fatigue.svg" />
+        <div>
+          <h3>Diminution de la fatigue</h3>
+          <p><q>Je n'ai plus ce <strong>sentiment de fatigue</strong> que j'avais les après-midi.</q></p>
+        </div>
       </li>
-      <li>
-        <app-mini-card icon="poids" title="Perte de poids">
-          <q>Je commence enfin à <strong>perdre mes kilos en trop</strong>.</q>
-        </app-mini-card>
+      <li class="card">
+        <img width="32" height="32" alt="" aria-hidden="true" src="/assets/svg/poids.svg" />
+        <div>
+          <h3>Perte de poids</h3>
+          <p><q>Je commence enfin à <strong>perdre mes kilos en trop</strong>.</q></p>
+        </div>
       </li>
-      <li>
-        <app-mini-card icon="transit" title="Amélioration du transit">
-          <q>Je n'ai plus de <strong>balonnements</strong>, je vais à la selle tous les jours sans difficultés.</q>
-        </app-mini-card>
+      <li class="card">
+        <img width="32" height="32" alt="" aria-hidden="true" src="/assets/svg/transit.svg" />
+        <div>
+          <h3>Amélioration du transit</h3>
+          <p><q>Je n'ai plus de <strong>balonnements</strong>, je vais à la selle tous les jours sans difficultés.</q></p>
+        </div>
       </li>
-      <li>
-        <app-mini-card icon="douleur" title="Diminution des douleurs">
-          <q>C'est vrai que mes <strong>douleurs musculaires</strong> se sont fortement atténuées.</q>
-        </app-mini-card>
+      <li class="card">
+        <img width="32" height="32" alt="" aria-hidden="true" src="/assets/svg/douleur.svg" />
+        <div>
+          <h3>Diminution des douleurs</h3>
+          <p><q>C'est vrai que mes <strong>douleurs musculaires</strong> se sont fortement atténuées.</q></p>
+        </div>
       </li>
-      <li>
-        <app-mini-card icon="energie" title="Plus d'énergie">
-          <q>J'ai l'impression d'avoir<strong> retrouvé mes vingt ans</strong>.</q>
-        </app-mini-card>
+      <li class="card">
+        <img width="32" height="32" alt="" aria-hidden="true" src="/assets/svg/energie.svg" />
+        <div>
+          <h3>Plus d'énergie</h3>
+          <p><q>J'ai l'impression d'avoir<strong> retrouvé mes vingt ans</strong>.</q></p>
+        </div>
       </li>
-      <li>
-        <app-mini-card icon="stress" title="Diminution du stress">
-          <q>J'arrive à plus relativiser, je me sens <strong>moins anxieuse</strong>.</q>
-        </app-mini-card>
+      <li class="card">
+        <img width="32" height="32" alt="" aria-hidden="true" src="/assets/svg/stress.svg" />
+        <div>
+          <h3>Diminution du stress</h3>
+          <p><q>J'arrive à plus relativiser, je me sens <strong>moins anxieuse</strong>.</q></p>
+        </div>
       </li>
     </ul>
   </article>
 </section>
 <section class="white-section pt-10">
-  <h2 class="mx-auto"><span class="strong">Les avis</span> de mes consultants</h2>
-  <ul class="card-wrapper flex-wrap !gap-y-24 list-inside mt-24">
+  <div class="mx-auto w-4/5">
+  <h2><span class="strong">Les avis</span> de mes consultants</h2>
+  <ul class="card-wrapper !w-full flex-wrap !gap-y-24 list-inside mt-24">
     <li>
       <app-temoignage [stars]="5" name="Stéphanie L.">
         <p class="flex space-x-3 px-8">
@@ -158,10 +198,17 @@
       </app-temoignage>
     </li>
   </ul>
-  </section>
+  </div>
+</section>
 <section class="light-section pt-10">
-  <h2 class="mx-auto">Mes derniers <span class="strong">articles</span></h2>
-  <div class="flex flex-col gap-5 lg:flex-row w-4/5 mx-auto mt-12 justify-between">
+  <div class="mx-auto w-4/5">
+    <h2>Sur <span class="strong">Instagram</span></h2>
+    <p class="home-insta-intro">
+      Des conseils au quotidien sur Instagram, et des articles plus complets sur
+      <a routerLink="/blog" class="font-semibold text-primary underline">le blog Bien avec sa thyroïde</a>.
+    </p>
+  </div>
+  <div class="flex flex-col gap-5 lg:flex-row w-4/5 mx-auto mt-8 justify-between">
     <app-instagram-feed feed="DbYbT8MqJYy"></app-instagram-feed>
     <app-instagram-feed feed="DbQyeVyiuSq"></app-instagram-feed>
     <app-instagram-feed feed="DbGjcF_KrCc"></app-instagram-feed>

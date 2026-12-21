@@ -33,3 +33,43 @@ iframe {
     height: 560px;
   }
 }
+// « Votre naturopathe » (après la promo e-books) : photo ronde + court texte.
+.home-about {
+  @apply mx-auto my-16 flex w-4/5 flex-col items-center gap-6 rounded-2xl bg-white p-6 text-center shadow-lg;
+
+  @screen md {
+    @apply flex-row p-8 text-left;
+  }
+
+  img {
+    @apply h-36 w-36 shrink-0 rounded-full border-4 border-secondary-light object-cover shadow-md;
+    object-position: 50% 20%;
+  }
+}
+
+// Témoignages : liste compacte, 2 colonnes dès la tablette (même style que les pages accompagnement).
+.home-results {
+  @screen md {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  > li > img {
+    @apply shrink-0;
+  }
+}
+
+// Bloc e-books : couvertures en éventail (format paysage) + titre h2 au style du bloc.
+.block-promo--img.home-covers {
+  @apply h-auto w-full;
+  max-height: none;
+  max-width: 34rem;
+}
+
+.home-promo-title {
+  @apply mb-0 w-auto text-center text-xl font-semibold md:text-3xl;
+}
+
+.home-insta-intro {
+  @apply -mt-4 mb-0;
+}

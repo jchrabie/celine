@@ -24,7 +24,19 @@ export const headers: Header[] = [
       'Céline Chrabie, naturopathe spécialisée thyroïde, vous accompagne face à l’hypothyroïdie et à la maladie de Hashimoto à Blain, Nantes et en visio.',
     canonical: `${BASE_URL}/`,
     enabled: true,
-    clazz: 'home'
+    clazz: 'home',
+    seo: {
+      // Portrait affiché sur l'accueil (carte « À propos de moi ») = image principale de la page.
+      structuredData: {
+        type: 'Person',
+        name: 'Céline Chrabie',
+        jobTitle: 'Naturopathe',
+        knowsAbout: ['Naturopathie', 'Hypothyroïdie', 'Maladie de Hashimoto', 'Réflexologie plantaire'],
+        imageWidth: 382,
+        imageHeight: 510,
+        sameAs: COMMON_SAME_AS,
+      },
+    },
   },
   {
     type: '/cabinets/blain',

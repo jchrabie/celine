@@ -15,6 +15,8 @@ export class MiniCardComponent {
   @Input() subtitle?: string;
   @Input() title!: string;
   @Input() link?: string;
+  /** Intitulé explicite hors contexte (RGAA) : « Découvrir la réflexologie », pas « En savoir plus ». */
+  @Input() linkLabel = 'En savoir plus';
   @Input() icon?: string | string[];
   @Input() imageSrc!: string | string[];
 

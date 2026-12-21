@@ -1,14 +1,20 @@
 <figure>
   <figcaption>
-    <p aria-hidden="true">{{digram}}</p>
-    <h3>{{name}}</h3>
-    <div class="stars">
-      @for (star of starsArray; track star) {
-        <mat-icon class="text-secondary">star</mat-icon>
+    <p aria-hidden="true">{{ digram }}</p>
+    <h3>{{ name }}</h3>
+    <div class="stars" role="img" [attr.aria-label]="stars + ' étoiles sur 5'">
+      @for (star of starsArray; track $index) {
+        <mat-icon class="text-secondary" aria-hidden="true">star</mat-icon>
       }
     </div>
   </figcaption>
-  <blockquote>
+  <!-- Texte replié au-delà de ~8 lignes ; bouton accessible au clavier (plus de zone défilante). -->
+  <blockquote #quote [id]="quoteId" [class.is-clamped]="!expanded">
     <ng-content></ng-content>
   </blockquote>
+  @if (overflowing) {
+    <button type="button" class="read-more" [attr.aria-expanded]="expanded" [attr.aria-controls]="quoteId" (click)="expanded = !expanded">
+      {{ expanded ? 'Réduire' : 'Lire la suite' }}<span class="sr-only"> de l'avis de {{ name }}</span>
+    </button>
+  }
 </figure>

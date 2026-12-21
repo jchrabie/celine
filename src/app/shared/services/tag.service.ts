@@ -169,7 +169,9 @@ export class TagService {
         ? this.productData(structuredData, description, url, image)
         : structuredData.type === 'FAQPage'
           ? this.faqData(structuredData, url)
-          : this.businessData(structuredData, description, url, image);
+          : structuredData.type === 'Person'
+            ? this.personData(structuredData, title, description, url, image)
+            : this.businessData(structuredData, description, url, image);
 
     script.text = JSON.stringify(data);
   }
@@ -186,6 +188,54 @@ export class TagService {
         name: item.question,
         acceptedAnswer: { '@type': 'Answer', text: item.answer }
       }))
+    };
+  }
+
+  /**
+   * Accueil : la praticienne (Person) et la page (WebPage) dont la photo est l'image principale.
+   * Aide Google à associer le portrait au site (vignette dans les résultats, sans garantie).
+   */
+  private personData(
+    structuredData: StructuredData,
+    title: string,
+    description: string,
+    url: string,
+    image: string
+  ): Record<string, unknown> {
+    const personId = `${this.baseUrl}/#celine-chrabie`;
+    const imageObject = {
+      '@type': 'ImageObject',
+      '@id': `${url}#portrait`,
+      url: image,
+      contentUrl: image,
+      ...(structuredData.imageWidth && { width: structuredData.imageWidth }),
+      ...(structuredData.imageHeight && { height: structuredData.imageHeight }),
+      caption: structuredData.name ?? this.author
+    };
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Person',
+          '@id': personId,
+          name: structuredData.name ?? this.author,
+          url: `${this.baseUrl}/`,
+          image: imageObject,
+          ...(structuredData.jobTitle && { jobTitle: structuredData.jobTitle }),
+          ...(structuredData.knowsAbout?.length && { knowsAbout: structuredData.knowsAbout }),
+          ...(structuredData.sameAs?.length && { sameAs: structuredData.sameAs })
+        },
+        {
+          '@type': 'WebPage',
+          '@id': `${url}#webpage`,
+          url,
+          name: title,
+          description,
+          inLanguage: 'fr-FR',
+          primaryImageOfPage: { '@id': `${url}#portrait` },
+          about: { '@id': personId }
+        }
+      ]
     };
   }
 

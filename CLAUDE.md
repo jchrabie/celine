@@ -7,6 +7,20 @@ cabinets à Blain et Nantes + visio. Domaine : https://www.bien-avec-sa-thyroide
 Toute modification de page doit être évaluée sous ces trois angles avant d'être considérée terminée.
 Le site est en **français** : contenus, textes alternatifs, aria-labels et commits de contenu en français.
 
+## Posture : être critique
+
+Le propriétaire du site veut un regard critique, pas un exécutant. Avant d'appliquer une demande :
+
+- Si elle nuit au SEO, à l'accessibilité ou à la cohérence de l'UI (doublon de contenu, image décorative à la place
+  d'une image indexable, contraste insuffisant, page qui s'allonge sans valeur, incohérence avec le reste du site…),
+  **le dire franchement**, en une ou deux phrases, avec la raison et l'impact concret.
+- Proposer une meilleure alternative quand il y en a une, en la recommandant clairement (pas une liste neutre d'options).
+- Signaler aussi les effets de bord (doublon créé, autre page impactée, budget de style, contenu à faire valider).
+- Rester bref et factuel ; ne pas bloquer : si la décision est maintenue après l'avertissement, l'appliquer
+  proprement sans revenir dessus.
+- Pour un changement visuel important (bandeau, page d'accueil), montrer d'abord ce qui va changer : les refontes
+  globales non validées ont déjà été rejetées (« super moche, reviens comme avant »).
+
 ## Stack
 
 - Angular 17 avec **SSR** (`@angular/ssr` + Express dans `server.ts`), déployé sur Vercel (`api/index.js`, `vercel.json`).

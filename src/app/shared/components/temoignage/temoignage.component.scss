@@ -2,7 +2,7 @@
   @apply justify-self-center block h-full;
 
   figure {
-    @apply w-full h-full max-w-sm bg-white border border-gray-200 rounded-lg shadow pb-10;
+    @apply w-full h-full max-w-sm bg-white border border-gray-200 rounded-lg shadow pb-8;
 
     figcaption {
       @apply flex flex-col items-center;
@@ -17,7 +17,22 @@
     }
 
     blockquote {
-      @apply overflow-auto max-h-60 mt-4;
+      @apply mt-4;
+
+      &.is-clamped {
+        @apply max-h-60 overflow-hidden;
+        // Fondu en bas du texte replié.
+        mask-image: linear-gradient(to bottom, #000 75%, transparent);
+      }
+    }
+  }
+
+  // Bouton au style de lien (le style global « button » est un bouton plein).
+  .read-more {
+    @apply mx-8 mt-2 min-h-[44px] bg-transparent p-0 font-semibold tracking-normal text-primary underline shadow-none;
+
+    &:hover {
+      @apply bg-transparent text-primary-dark;
     }
   }
 }
