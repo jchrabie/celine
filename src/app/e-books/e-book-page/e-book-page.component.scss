@@ -48,6 +48,22 @@
   @apply m-0 text-3xl font-black text-primary;
 }
 
+.ebook-collection {
+  @apply m-0 text-sm font-semibold uppercase tracking-wide text-secondary-darker;
+}
+
+.ebook-soon {
+  @apply m-0 self-start rounded-full bg-secondary-lighter px-4 py-1 text-lg font-bold text-secondary-darker;
+}
+
+.ebook-season {
+  @apply text-xs font-semibold uppercase tracking-wide text-secondary-darker;
+}
+
+.ebook-upcoming {
+  @apply flex flex-col justify-center gap-1 rounded-lg border-2 border-dashed border-secondary-light p-4;
+}
+
 .ebook-facts {
   @apply m-0 flex flex-wrap gap-2 list-none p-0;
 

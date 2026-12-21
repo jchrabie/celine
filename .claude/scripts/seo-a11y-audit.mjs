@@ -79,7 +79,8 @@ function auditEbooks() {
     if (!e.slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.slug)) err(file, `${id} : slug invalide (minuscules, chiffres, tirets)`);
     if (slugs.has(e.slug)) err(file, `${id} : slug dupliqué`);
     slugs.add(e.slug);
-    for (const key of ['title', 'breadcrumb', 'price']) if (!e[key]) err(file, `${id} : « ${key} » manquant`);
+    const soon = e.purchase?.type === 'soon';
+    for (const key of ['title', 'breadcrumb', ...(soon ? [] : ['price'])]) if (!e[key]) err(file, `${id} : « ${key} » manquant`);
     if (!e.card?.image) err(file, `${id} : card.image manquant`);
     else if (!existsSync(join(ASSETS_DIR, e.card.image))) err(file, `${id} : image de carte introuvable (src/assets/${e.card.image})`);
     if (!e.gallery?.length) err(file, `${id} : galerie vide`);
@@ -89,7 +90,8 @@ function auditEbooks() {
         if (!existsSync(join(ROOT, 'src', src))) err(file, `${id} : image introuvable (src${src})`);
     }
     const p = e.purchase;
-    if (!p || !['form', 'payfacile'].includes(p.type)) err(file, `${id} : purchase.type doit être « form » ou « payfacile »`);
+    if (!p || !['form', 'payfacile', 'soon'].includes(p.type)) err(file, `${id} : purchase.type doit être « form », « payfacile » ou « soon »`);
+    else if (soon) warn(file, `${id} : lien PayFacile à renseigner avant la mise en prod`);
     else if (p.type === 'payfacile' && !/^https:\/\//.test(p.url ?? '')) err(file, `${id} : purchase.url https manquante`);
   }
 }

@@ -1,47 +1,126 @@
-<app-layout>
-  Des guides pratiques pour mieux comprendre votre <strong>thyroïde</strong> et prendre
-  soin de vous au quotidien : repères sur l'<strong>hypothyroïdie</strong> et la
-  <strong>maladie de Hashimoto</strong>, menus, recettes et conseils d'alimentation,
-  fondés sur une approche naturelle.
-</app-layout>
-
-<section class="white-section pt-6">
-  <div class="w-4/5 mx-auto">
+<!-- En-tête compact propre à la page (pas de layout partagé) : H1 unique. -->
+<section class="ebooks-hero">
+  <div class="ebooks-wrap ebooks-hero-grid">
     <nav app-breadcrumbs></nav>
-
-    <h2 class="light-h2 mt-6">Mes <span class="strong">guides pratiques</span></h2>
+    <div class="ebooks-hero-text">
+      <h1>Mes <strong>e-books</strong> thyroïde et Hashimoto</h1>
+      <img class="ebooks-underline" src="/assets/svg/primary-underline.svg" alt="" aria-hidden="true" width="240" height="20" />
+      <p class="ebooks-intro">
+        Des guides pratiques pour mieux comprendre votre <strong>thyroïde</strong> et prendre
+        soin de vous au quotidien : repères sur l'<strong>hypothyroïdie</strong> et la
+        <strong>maladie de Hashimoto</strong>, menus, recettes et conseils d'alimentation,
+        fondés sur une approche naturelle.
+      </p>
+    </div>
+    <img
+      class="ebooks-hero-img"
+      src="/assets/e-book/e-books-couvertures.webp"
+      alt="Couvertures des e-books de Céline Chrabie : Hashimoto, menus et recettes de saison"
+      width="886"
+      height="373"
+      fetchpriority="high"
+    />
   </div>
+</section>
 
-  <ul class="ebook-grid">
-    @for (ebook of ebooks; track ebook.slug) {
-      <li>
-        <app-mini-card [title]="ebook.title" [imageSrc]="ebook.card.image">
-          @if (ebook.free) {
-            <p class="flex flex-col items-center justify-center h-20 w-full m-0">
-              <span class="text-3xl font-black leading-none">{{ ebook.price }}</span>
-              <span class="mt-2 rounded-full bg-secondary/15 text-secondary-darker px-3 py-1 text-xs font-semibold uppercase tracking-wide">
-                Offert
-              </span>
-            </p>
-          } @else {
-            <p class="text-3xl font-black flex justify-center items-center h-20 w-full m-0">{{ ebook.price }}</p>
-          }
-          <p>Vous y trouverez :</p>
-          <ul class="ebook-list">
-            @for (feature of ebook.card.features; track $index) {
-              <li><mat-icon class="text-secondary-darker" aria-hidden="true">check</mat-icon>{{ feature }}</li>
+<!-- Guides : cartes horizontales, entièrement cliquables (lien étiré sur le titre). -->
+<section class="ebooks-section" aria-labelledby="guides-title">
+  <div class="ebooks-wrap">
+    <h2 id="guides-title" class="ebooks-h2">Guides <span class="strong">thyroïde et Hashimoto</span></h2>
+
+    <ul class="guide-list">
+      @for (ebook of guides; track ebook.slug) {
+        <li class="guide">
+          <img
+            class="guide-cover"
+            [src]="ebook.gallery[0].src"
+            [width]="ebook.gallery[0].width"
+            [height]="ebook.gallery[0].height"
+            alt=""
+            loading="lazy"
+          />
+          <div class="guide-body">
+            @if (ebook.card.badge) {
+              <span class="ebook-badge">{{ ebook.card.badge }}</span>
+            }
+            <h3 class="guide-title">
+              <a class="guide-link" [routerLink]="['/e-books', ebook.slug]">{{ ebook.title }}</a>
+            </h3>
+            <ul class="guide-points">
+              @for (feature of ebook.card.features.slice(0, 3); track $index) {
+                <li><mat-icon aria-hidden="true">check</mat-icon>{{ feature }}</li>
+              }
+            </ul>
+          </div>
+          <p class="guide-foot">
+            <span class="guide-price"><span class="sr-only">Tarif : </span>{{ ebook.price }}</span>
+            <span class="guide-more" aria-hidden="true">
+              Découvrir <mat-icon>arrow_forward</mat-icon>
+            </span>
+          </p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- Collections : un bandeau par collection, une tuile par saison. -->
+@for (collection of collections; track collection.id) {
+  <section class="ebooks-section pt-0" [attr.aria-labelledby]="collection.id + '-title'">
+    <div class="ebooks-wrap">
+      <div class="collection" [class.collection-wide]="collection.ebooks.length + collection.upcoming.length > 3">
+        <img
+          class="collection-cover"
+          [src]="'assets/' + collection.image"
+          width="720"
+          height="720"
+          alt=""
+          loading="lazy"
+        />
+        <div class="collection-body">
+          <span class="ebook-badge ebook-badge-light">{{ collection.badge }}</span>
+          <h2 class="collection-title" [id]="collection.id + '-title'">{{ collection.name }}</h2>
+          <p class="collection-desc">{{ collection.description }}</p>
+          <p class="collection-price">
+            <span class="sr-only">Tarif : </span>{{ collection.price }}<small> par saison</small>
+          </p>
+          <ul class="collection-points">
+            @for (feature of collection.features; track $index) {
+              <li><mat-icon aria-hidden="true">check</mat-icon>{{ feature }}</li>
             }
           </ul>
-          <div class="flex justify-center items-center my-5">
-            <a class="button" [routerLink]="['/e-books', ebook.slug]">
-              {{ ebook.card.cta }}@if (!ebook.free) {<span class="sr-only"> {{ ebook.title }}</span>}
-            </a>
-          </div>
-        </app-mini-card>
-      </li>
-    }
-  </ul>
-</section>
+        </div>
+
+        <ul class="season-list" aria-label="Choisir une saison">
+          @for (ebook of collection.ebooks; track ebook.slug) {
+            <li>
+              <a class="season" [routerLink]="['/e-books', ebook.slug]">
+                <img [src]="ebook.gallery[0].src" alt="" width="60" height="84" loading="lazy" />
+                <span class="season-text">
+                  <span class="season-name">{{ ebook.collection!.season }}</span>
+                  <span class="season-title">{{ ebook.title }}</span>
+                  <span class="season-price">{{ ebook.price }}</span>
+                </span>
+                <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+              </a>
+            </li>
+          }
+          @for (season of collection.upcoming; track season) {
+            <li>
+              <div class="season season-upcoming">
+                <span class="season-placeholder" aria-hidden="true"></span>
+                <span class="season-text">
+                  <span class="season-name">{{ season }}</span>
+                  <span class="season-title">Bientôt disponible</span>
+                </span>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+}
 
 <section class="light-section pt-10">
   <article class="w-4/5 mx-auto">

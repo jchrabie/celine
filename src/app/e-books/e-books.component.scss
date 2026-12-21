@@ -1,27 +1,339 @@
-// Blocs partagés (soft-box, cta-card) : src/styles/_page-blocks.scss.
+// Page /e-books. Blocs partagés (soft-box, cta-card) : src/styles/_page-blocks.scss.
 
-// 3 colonnes comme avant ; flex-wrap centré pour que la dernière ligne incomplète
-// (ex. 4 ou 5 e-books) soit centrée au lieu d'être alignée à gauche.
-.ebook-grid {
-  @apply mx-auto flex w-11/12 flex-wrap justify-center gap-10 list-none p-0 my-10;
+.ebooks-wrap {
+  @apply mx-auto w-11/12 max-w-6xl;
+}
 
-  > li {
-    @apply flex w-full justify-center;
+// ───── En-tête compact (remplace le bandeau photo) ─────
+// Les <section> ont une hauteur minimale globale de 400 px : ici la hauteur suit le contenu.
+.ebooks-hero,
+.ebooks-section {
+  min-height: 0;
+}
 
-    @screen md {
-      width: calc((100% - 2.5rem) / 2);
+.ebooks-hero {
+  @apply bg-secondary-light pb-8 pt-6;
+
+  h1 {
+    @apply mb-0 mt-6 text-2xl font-bold;
+
+    strong {
+      @apply text-primary;
     }
 
-    @screen lg {
-      width: calc((100% - 5rem) / 3);
+    @screen md {
+      @apply text-3xl;
     }
   }
 }
 
-.ebook-list {
-  @apply flex min-h-[10rem] flex-col gap-2 list-none p-0;
+// Texte à gauche, couvertures à droite (dès 1024 px) : plus de grand vide.
+.ebooks-hero-grid {
+  @apply grid items-center gap-x-10;
+
+  > nav {
+    @apply col-span-full;
+  }
+
+  @screen lg {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  }
+}
+
+.ebooks-hero-img {
+  @apply mx-auto mt-6 h-auto w-full max-w-md;
+
+  @screen lg {
+    @apply mt-0 max-w-none;
+  }
+}
+
+.ebooks-underline {
+  @apply my-2 w-60;
+}
+
+.ebooks-intro {
+  @apply mb-0 max-w-3xl text-lg;
+}
+
+.ebooks-section {
+  @apply py-12;
+}
+
+.ebooks-h2 {
+  @apply mb-8 mt-0;
+}
+
+// Pastille (toutes les cartes en ont une).
+.ebook-badge {
+  @apply inline-block self-start rounded-full bg-secondary/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-secondary-darker;
+}
+
+.ebook-badge-light {
+  @apply bg-white text-primary;
+}
+
+// ───── Guides : cartes horizontales ─────
+// Une ligne par guide : couverture | contenu | prix.
+.guide-list {
+  @apply m-0 grid list-none gap-5 p-0;
+}
+
+.guide {
+  @apply relative grid items-center gap-x-6 gap-y-3 rounded-2xl border border-secondary-light bg-white p-5 shadow-sm;
+  grid-template-columns: 6rem 1fr;
+
+  @screen md {
+    grid-template-columns: 7rem 1fr auto;
+  }
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+
+  // Toute la carte est cliquable : l'effet au survol est donc justifié.
+  &:hover {
+    @apply border-primary shadow-lg;
+    transform: translateY(-2px);
+
+    .guide-more mat-icon {
+      transform: translateX(3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &:hover {
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+.guide-cover {
+  @apply h-auto w-full self-start rounded-md object-cover shadow-md;
+}
+
+.guide-body {
+  @apply flex min-w-0 flex-1 flex-col gap-2;
+}
+
+.guide-title {
+  @apply m-0 text-lg leading-snug;
+}
+
+// Lien étiré sur toute la carte ; le focus clavier entoure la carte entière.
+.guide-link {
+  @apply text-primary no-underline;
+
+  &::after {
+    @apply absolute inset-0 rounded-2xl;
+    content: '';
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: 3px solid theme('colors.primary');
+      outline-offset: 3px;
+    }
+  }
+}
+
+.guide-points,
+.collection-points {
+  @apply m-0 flex list-none flex-col gap-1 p-0 text-sm;
+
+  @screen lg {
+    @apply grid grid-cols-3 gap-x-6;
+  }
 
   li {
-    @apply mx-2 grid grid-cols-[auto_1fr] gap-4;
+    @apply flex items-start gap-2;
   }
+
+  mat-icon {
+    @apply h-5 w-5 shrink-0 text-xl leading-5 text-secondary-darker;
+  }
+}
+
+.guide-foot {
+  @apply col-span-2 m-0 flex items-center justify-between gap-3 border-t border-secondary-light pt-3;
+
+  @screen md {
+    @apply col-span-1 flex-col items-end justify-center border-l border-t-0 pl-6 pt-0;
+    min-width: 9rem;
+  }
+}
+
+.guide-price {
+  @apply whitespace-nowrap text-2xl font-black;
+}
+
+.guide-more {
+  @apply flex items-center gap-1 font-semibold text-primary;
+
+  mat-icon {
+    @apply h-5 w-5 text-xl leading-5;
+    transition: transform 0.2s;
+  }
+}
+
+// ───── Collection : bandeau vert ─────
+.collection {
+  @apply grid gap-6 rounded-3xl bg-primary p-6 text-white;
+
+  // Le texte global est gris : on force le blanc dans le bandeau (contraste 5,3:1 sur le vert).
+  p,
+  li,
+  small,
+  .collection-body span:not(.ebook-badge) {
+    color: #fff;
+  }
+
+  @screen md {
+    @apply p-8;
+    grid-template-columns: 12rem 1fr;
+  }
+
+  @screen xl {
+    grid-template-columns: 14rem 1fr 20rem;
+    @apply items-center;
+  }
+}
+
+.collection-cover {
+  @apply mx-auto h-auto w-48 rounded-2xl bg-white/10;
+
+  @screen md {
+    @apply w-full;
+  }
+}
+
+.collection-body {
+  @apply flex flex-col gap-3;
+}
+
+.collection-title {
+  @apply m-0 text-2xl text-white;
+}
+
+.collection-desc {
+  @apply m-0;
+}
+
+.collection-price {
+  @apply m-0 text-3xl font-black;
+
+  small {
+    @apply text-base font-semibold;
+  }
+}
+
+.collection-points {
+  @screen sm {
+    @apply grid grid-cols-2 gap-x-6;
+  }
+
+  @screen lg {
+    @apply grid-cols-2;
+  }
+
+  mat-icon {
+    @apply text-white;
+  }
+}
+
+.season-list {
+  @apply m-0 grid list-none gap-3 p-0;
+
+  @screen md {
+    @apply col-span-2 grid-cols-3;
+  }
+
+  @screen xl {
+    @apply col-span-1 grid-cols-1;
+  }
+}
+
+// 4 saisons (ou plus) : 2 × 2 sur tablette, puis une rangée sous le texte sur grand écran.
+.collection-wide {
+  @screen xl {
+    grid-template-columns: 14rem 1fr;
+  }
+
+  .season-list {
+    @screen md {
+      @apply grid-cols-2;
+    }
+
+    @screen xl {
+      @apply col-span-2 grid-cols-4;
+    }
+  }
+}
+
+.season {
+  @apply flex h-full min-h-[44px] items-center gap-3 rounded-xl bg-white p-3 text-left text-gray-700 no-underline;
+  transition: box-shadow 0.2s, transform 0.2s;
+
+  img,
+  .season-placeholder {
+    @apply h-[84px] w-[60px] shrink-0 rounded object-cover shadow;
+  }
+
+  mat-icon {
+    @apply ml-auto shrink-0 text-primary;
+    transition: transform 0.2s;
+  }
+
+  &:is(a):hover,
+  &:is(a):focus-visible {
+    @apply no-underline shadow-lg;
+    transform: translateY(-2px);
+
+    mat-icon {
+      transform: translateX(3px);
+    }
+  }
+
+  &:is(a):focus-visible {
+    outline: 3px solid theme('colors.secondary-light');
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    mat-icon {
+      transform: none !important;
+      transition: none;
+    }
+  }
+}
+
+.season-upcoming {
+  @apply border-2 border-dashed border-white/60 bg-transparent text-white;
+
+  .season-placeholder {
+    @apply border-2 border-dashed border-white/60 shadow-none;
+  }
+
+  .season-name,
+  .season-title {
+    color: #fff;
+  }
+}
+
+.season-text {
+  @apply flex flex-col leading-tight;
+}
+
+.season-name {
+  @apply text-xs font-semibold uppercase tracking-wide text-secondary-darker;
+}
+
+.season-title {
+  @apply font-bold;
+}
+
+.season-price {
+  @apply text-sm font-semibold text-primary;
 }

@@ -1,11 +1,7 @@
 
 .mini-card {
   @apply max-w-xs p-6 bg-white rounded-lg shadow-2xl flex flex-col items-center bg-secondary-lighter justify-self-center h-full;
-  transition: .25s all ease-in-out;
-
-  &:hover {
-    @apply bg-secondary-light
-  }
+  // Pas d'effet au survol : la carte n'est pas cliquable (seuls ses liens/boutons le sont).
 
   @screen lg {
     @apply max-w-sm;

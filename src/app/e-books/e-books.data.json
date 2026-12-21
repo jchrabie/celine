@@ -12,6 +12,7 @@
     },
     "card": {
       "image": "e-book/1-thumb.webp",
+      "badge": "Offert",
       "features": [
         "À quoi sert la thyroïde ?",
         "Les signes qui peuvent évoquer une hypothyroïdie.",
@@ -85,11 +86,12 @@
     "free": false,
     "seo": {
       "title": "E-book Hashimoto : dompter la maladie | Céline Chrabie",
-      "description": "Un guide pratique pour mieux comprendre la maladie de Hashimoto et explorer des pistes autour de l’alimentation et de l’hygiène de vie.",
+      "description": "Un guide pratique pour mieux comprendre la maladie de Hashimoto et explorer des pistes autour de l'alimentation et de l'hygiène de vie.",
       "imageAlt": "E-book sur la maladie de Hashimoto"
     },
     "card": {
       "image": "e-book/ebook1-square.webp",
+      "badge": "Guide alimentaire",
       "features": [
         "Des repères pour équilibrer votre assiette.",
         "Les aliments à privilégier et ceux à limiter.",
@@ -200,6 +202,7 @@
     },
     "card": {
       "image": "e-book/ebook2-square.webp",
+      "badge": "15 jours de menus",
       "features": [
         "Un programme de menus sur 15 jours.",
         "Des recettes rapides, saines et gourmandes.",
@@ -284,13 +287,13 @@
   {
     "slug": "50-recettes-fraicheur",
     "title": "50 recettes fraîcheur",
-    "subtitle": "Des recettes fraîches, simples et adaptées à Hashimoto.",
+    "subtitle": "Des recettes d'été, fraîches, simples et adaptées à Hashimoto.",
     "breadcrumb": "50 recettes fraîcheur",
     "price": "4,90 €",
     "free": false,
     "seo": {
       "title": "50 recettes fraîcheur Hashimoto (e-book) | Céline Chrabie",
-      "description": "50 recettes fraîches, simples et gourmandes pour varier vos repas au quotidien tout en prenant soin de votre thyroïde. Un e-book de Céline Chrabie.",
+      "description": "50 recettes d'été fraîches, simples et gourmandes pour varier vos repas tout en prenant soin de votre thyroïde. Un e-book de Céline Chrabie.",
       "imageAlt": "E-book 50 recettes fraîcheur"
     },
     "card": {
@@ -364,6 +367,112 @@
     "purchase": {
       "type": "payfacile",
       "url": "https://www.payfacile.com/celine-naturopathe/si/50-recettes-fraicheur-ani-inflammatoire"
+    },
+    "collection": {
+      "id": "recettes-de-saison",
+      "season": "Été"
+    }
+  },
+  {
+    "slug": "50-recettes-automnales",
+    "title": "50 recettes automnales",
+    "subtitle": "Des recettes anti-inflammatoires de saison, pour l'automne.",
+    "breadcrumb": "50 recettes automnales",
+    "price": "4,90 €",
+    "free": false,
+    "collection": {
+      "id": "recettes-de-saison",
+      "season": "Automne"
+    },
+    "seo": {
+      "title": "50 recettes automnales anti-inflammatoires | Céline Chrabie",
+      "description": "50 recettes d'automne anti-inflammatoires, du petit-déjeuner aux douceurs sucrées : potimarron, châtaigne, céleri-rave… Un e-book de Céline Chrabie.",
+      "imageAlt": "Couverture de l'e-book 50 recettes automnales anti-inflammatoires"
+    },
+    "card": {
+      "image": "e-book/50-recettes-automnales/1.webp",
+      "features": [
+        "50 recettes anti-inflammatoires de saison.",
+        "5 chapitres : petit-déjeuner, entrées, plats, apéritifs et douceurs sucrées.",
+        "Des produits d'automne : potimarron, châtaigne, céleri-rave…",
+        "Des quantités indiquées pour 1 personne."
+      ],
+      "cta": "Découvrir l'e-book"
+    },
+    "facts": [],
+    "intro": [
+      "<strong>50 recettes automnales</strong> est le deuxième e-book de la collection <strong>Recettes de saison</strong>. Il rassemble des recettes <strong>anti-inflammatoires</strong> qui mettent à l'honneur les produits de l'automne."
+    ],
+    "sections": [
+      {
+        "heading": "Au sommaire :",
+        "items": [
+          "Petit-déjeuner",
+          "Entrées",
+          "Plats",
+          "Apéritifs",
+          "Douceurs sucrées"
+        ]
+      },
+      {
+        "heading": "Quelques recettes de l'e-book :",
+        "items": [
+          "Cake salé au potimarron",
+          "Marinade de dinde et purée de céleri-rave",
+          "Velouté de potimarron au lait de coco",
+          "Pancakes à la farine de châtaigne"
+        ]
+      }
+    ],
+    "outro": [
+      "Chaque recette indique les ingrédients illustrés, les quantités pour 1 personne et les étapes de préparation."
+    ],
+    "gallery": [
+      {
+        "id": "1",
+        "src": "/assets/e-book/50-recettes-automnales/1.webp",
+        "width": 570,
+        "height": 797,
+        "alt": "Couverture de l'e-book 50 recettes automnales anti-inflammatoires"
+      },
+      {
+        "id": "2",
+        "src": "/assets/e-book/50-recettes-automnales/2.webp",
+        "width": 280,
+        "height": 398,
+        "alt": "Sommaire de l'e-book : petit-déjeuner, entrées, plats, apéritifs et douceurs sucrées"
+      },
+      {
+        "id": "3",
+        "src": "/assets/e-book/50-recettes-automnales/3.webp",
+        "width": 283,
+        "height": 403,
+        "alt": "Recette Cake salé au potimarron"
+      },
+      {
+        "id": "4",
+        "src": "/assets/e-book/50-recettes-automnales/4.webp",
+        "width": 282,
+        "height": 397,
+        "alt": "Recette Marinade de dinde et purée de céleri-rave"
+      },
+      {
+        "id": "5",
+        "src": "/assets/e-book/50-recettes-automnales/5.webp",
+        "width": 280,
+        "height": 396,
+        "alt": "Recette Velouté de potimarron au lait de coco"
+      },
+      {
+        "id": "6",
+        "src": "/assets/e-book/50-recettes-automnales/6.webp",
+        "width": 280,
+        "height": 398,
+        "alt": "Recette Pancakes à la farine de châtaigne"
+      }
+    ],
+    "purchase": {
+      "type": "soon"
     }
   }
 ]

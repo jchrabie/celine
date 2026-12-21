@@ -5,7 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { BreadcrumbsComponent } from '../../shared/components/breadcrumbs/breadcrumbs.component';
 import { ImageGalleryComponent } from '../../shared/components/image-gallery/image-gallery.component';
 import { SafePipe } from '../../shared/pipes/safe.pipe';
-import { EBOOKS, EBook, getEBook } from '../e-books.data';
+import { COLLECTIONS, EBOOKS, EBook, collectionOf, getEBook, isForSale } from '../e-books.data';
 import { EBookRequestFormComponent } from './e-book-request-form.component';
 
 /**
@@ -29,7 +29,18 @@ export class EBookPageComponent {
   #document = inject(DOCUMENT);
 
   readonly ebook: EBook = getEBook(inject(ActivatedRoute).snapshot.data['ebook'])!;
-  readonly others = EBOOKS.filter(other => other.slug !== this.ebook.slug);
+  readonly forSale = isForSale(this.ebook);
+  readonly collection = this.ebook.collection ? COLLECTIONS[this.ebook.collection.id] : undefined;
+  /** Autres volumes de la même collection. */
+  readonly siblings = collectionOf(this.ebook).filter(other => other.slug !== this.ebook.slug);
+  /** E-books hors de cette collection. */
+  readonly others = EBOOKS.filter(
+    other => other.slug !== this.ebook.slug && (!this.collection || other.collection?.id !== this.collection.id),
+  );
+
+  priceLabel(ebook: EBook): string {
+    return isForSale(ebook) ? ebook.price : 'Bientôt disponible';
+  }
 
   selectedImage = this.ebook.gallery[0];
 

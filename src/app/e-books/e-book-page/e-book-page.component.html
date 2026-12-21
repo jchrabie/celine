@@ -4,6 +4,11 @@
   <nav app-breadcrumbs class="ebook-crumbs"></nav>
 
   <div class="ebook-summary">
+    @if (collection) {
+      <p class="ebook-collection">
+        Collection {{ collection.name }}<span aria-hidden="true"> · </span><span class="sr-only">, </span>{{ ebook.collection!.season }}
+      </p>
+    }
     <h1 class="ebook-title">
       {{ ebook.title }}
       @if (ebook.subtitle) {
@@ -11,15 +16,19 @@
       }
     </h1>
 
-    <p class="ebook-price">
-      <span class="sr-only">Tarif : </span>{{ ebook.price }}
-    </p>
+    @if (forSale) {
+      <p class="ebook-price">
+        <span class="sr-only">Tarif : </span>{{ ebook.price }}
+      </p>
+    } @else {
+      <p class="ebook-soon">Bientôt disponible</p>
+    }
 
     <ul class="ebook-facts">
       <li><mat-icon aria-hidden="true">menu_book</mat-icon>E-book numérique</li>
       @if (ebook.free) {
         <li><mat-icon aria-hidden="true">mail</mat-icon>Envoyé par e-mail</li>
-      } @else {
+      } @else if (forSale) {
         <li><mat-icon aria-hidden="true">credit_card</mat-icon>Paiement en ligne via PayFacile</li>
       }
       @for (fact of ebook.facts; track $index) {
@@ -30,8 +39,10 @@
     <button type="button" class="big ebook-cta" (click)="goToPurchase()">
       @if (ebook.free) {
         Recevoir l'e-book gratuitement
-      } @else {
+      } @else if (forSale) {
         Acheter l'e-book<span class="sr-only"> pour {{ ebook.price }}</span>
+      } @else {
+        Me prévenir de sa sortie
       }
     </button>
   </div>
@@ -79,8 +90,10 @@
     <h2 class="mx-auto mt-0 text-center" id="ebook-purchase-title" tabindex="-1">
       @if (ebook.free) {
         Recevoir <span class="strong">l'e-book gratuitement</span>
-      } @else {
+      } @else if (forSale) {
         Acheter <span class="strong">l'e-book</span>
+      } @else {
+        Bientôt <span class="strong">disponible</span>
       }
     </h2>
 
@@ -90,6 +103,15 @@
           Indiquez votre nom et votre adresse e-mail : je vous envoie « {{ ebook.title }} » dans les plus brefs délais.
         </p>
         <app-e-book-request-form [ebookTitle]="ebook.title"></app-e-book-request-form>
+      }
+      @case ('soon') {
+        <p class="text-center">
+          Le paiement en ligne de « {{ ebook.title }} » ({{ ebook.price }}) ouvre très prochainement.
+          En attendant, écrivez-moi pour le commander.
+        </p>
+        <p class="text-center">
+          <a class="button big inline-block" routerLink="/contact">Me contacter</a>
+        </p>
       }
       @case ('payfacile') {
         @if (ebook.purchase.type === 'payfacile') {
@@ -113,6 +135,31 @@
 <!-- 3. Maillage : autres e-books, autrice, prise de rendez-vous. -->
 <section class="ebook-more" aria-labelledby="ebook-more-title">
   <article class="mx-auto w-11/12 max-w-5xl">
+    @if (collection) {
+      <h2 id="ebook-collection-title">Dans la même <span class="strong">collection</span></h2>
+      <p>{{ collection.description }}</p>
+      <ul class="card-grid">
+        @for (volume of siblings; track volume.slug) {
+          <li>
+            <a class="link-card ebook-link" [routerLink]="['/e-books', volume.slug]">
+              <img [src]="'assets/' + volume.card.image" alt="" width="96" height="96" loading="lazy" />
+              <span class="flex flex-col gap-1">
+                <span class="ebook-season">{{ volume.collection!.season }}</span>
+                <span class="font-bold">{{ volume.title }}</span>
+                <span class="font-semibold text-primary">{{ priceLabel(volume) }}</span>
+              </span>
+            </a>
+          </li>
+        }
+        @for (season of collection.upcoming; track season) {
+          <li class="ebook-upcoming">
+            <span class="ebook-season">{{ season }}</span>
+            <span class="font-bold">Bientôt disponible</span>
+          </li>
+        }
+      </ul>
+    }
+
     <h2 id="ebook-more-title">Les autres <span class="strong">e-books</span></h2>
 
     <ul class="card-grid">
@@ -122,7 +169,7 @@
             <img [src]="'assets/' + other.card.image" alt="" width="96" height="96" loading="lazy" />
             <span class="flex flex-col gap-1">
               <span class="font-bold">{{ other.title }}</span>
-              <span class="font-semibold text-primary">{{ other.price }}</span>
+              <span class="font-semibold text-primary">{{ priceLabel(other) }}</span>
             </span>
           </a>
         </li>

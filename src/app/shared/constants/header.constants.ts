@@ -1,6 +1,6 @@
 import { Header } from '../models/seo';
 import { Link } from '../models';
-import { EBOOKS, priceAmount } from '../../e-books/e-books.data';
+import { EBOOKS, isForSale, priceAmount } from '../../e-books/e-books.data';
 import { HASHIMOTO_FAQ } from '../../hashimoto/hashimoto.faq';
 import { HYPOTHYROIDIE_FAQ } from '../../hypothyroidie/hypothyroidie.faq';
 
@@ -250,13 +250,16 @@ export const headers: Header[] = [
       canonical: `${BASE_URL}/e-books/${ebook.slug}`,
       enabled: false,
       clazz: `ebook-${ebook.slug}`,
-      seo: {
-        structuredData: {
-          type: 'Product',
-          name: ebook.title,
-          offer: { price: priceAmount(ebook), priceCurrency: 'EUR' },
-        },
-      },
+      // Pas de données Product sans prix (offre obligatoire pour Google).
+      seo: isForSale(ebook)
+        ? {
+            structuredData: {
+              type: 'Product',
+              name: ebook.title,
+              offer: { price: priceAmount(ebook), priceCurrency: 'EUR' },
+            },
+          }
+        : undefined,
     })
   ),
 
