@@ -21,7 +21,7 @@ Périmètre : `$ARGUMENTS` ; si vide, les templates modifiés (`git diff --name-
   `autocomplete` sur nom/email/téléphone.
 - **Navigation (12)** : ordre de tabulation logique, lien d'évitement, menu Material utilisable au clavier.
 - **Consultation (13)** : `prefers-reduced-motion`, pas de contenu qui bouge sans contrôle, zoom 200 %.
-- **Modale** (`christmas-gift-modal`) : `role="dialog"`, `aria-modal`, titre lié, focus piégé, Échap.
+- **Modale** : `role="dialog"`, `aria-modal`, titre lié, focus piégé, Échap.
 
 ## 3. Vérification en navigateur (si le serveur tourne : `npm start`)
 Ouvrir la page dans le navigateur intégré : parcours au clavier (Tab/Shift+Tab/Entrée/Échap), focus visible,

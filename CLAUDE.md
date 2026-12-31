@@ -92,7 +92,7 @@ Les tests Karma sont quasi inexistants : la vérification passe par le build + l
 - Focus visible obligatoire (`src/styles/_focus.scss`) ; ne jamais `outline: none` sans alternative.
 - Contrastes (sur blanc) : `primary #3d7661` ≈ 5,3:1 ✅ · `secondary-darker #7e654c` ≈ 5,4:1 ✅ ·
   `primary-light #699987` ≈ 3,2:1 (gros texte uniquement) · `secondary #d29e5b` ≈ 2,4:1 ❌ jamais pour du texte.
-- Landmarks : `<main>`, `<nav>`, `<footer>` ; sections avec titre. Modales (`christmas-gift-modal`) :
+- Landmarks : `<main>`, `<nav>`, `<footer>` ; sections avec titre. Modales :
   focus piégé, fermeture Échap, retour du focus.
 - Respecter `prefers-reduced-motion` pour les animations et le scroll `smooth`.
 - Page `/accessibilite` = déclaration d'accessibilité : la mettre à jour si le niveau de conformité change.

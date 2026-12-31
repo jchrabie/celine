@@ -1,6 +1,6 @@
 // `.h3` / `.h4` : niveau sémantique supérieur avec le style visuel d'un niveau inférieur
 // (ex. <h2 class="h3"> pour respecter la hiérarchie sans changer le rendu).
-// :where() n'ajoute aucune spécificité : les styles de composant (ex. modale de Noël) gardent la main.
+// :where() n'ajoute aucune spécificité : les styles de composant gardent la main.
 h2:not(.custom-header):where(:not(.h3)) {
   @apply
     font-bold

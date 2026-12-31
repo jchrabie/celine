@@ -8,7 +8,6 @@ import { getHeaderByType, getLinks } from './shared/constants/header.constants';
 import { TagService } from './shared/services/tag.service';
 import { CommonModule } from '@angular/common';
 import { FooterComponent, HeaderComponent } from './shared/layout';
-import { ChristmasGiftModalComponent } from './shared/components/christmas-gift-modal/christmas-gift-modal.component';
 
 @Component({
   selector: 'app-root',
@@ -19,8 +18,7 @@ import { ChristmasGiftModalComponent } from './shared/components/christmas-gift-
     CommonModule,
     FooterComponent,
     HeaderComponent,
-    RouterModule,
-    ChristmasGiftModalComponent
+    RouterModule
 ],
   standalone: true,
 })
